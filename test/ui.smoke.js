@@ -4,6 +4,7 @@
  */
 'use strict';
 
+const fs = require('fs');
 const path = require('path');
 const here = __dirname;
 
@@ -338,20 +339,28 @@ check('组字首键（keyCode 229）不作为普通字母处理', box.value === 
 
 // 14) 预留页面链接：未提供地址时点击给出提示
 const I = global.SetuI18n;
-const pendingLinks = pageLinks.filter(l => l.dataset.page !== 'log');
-check('预留链接初始化后标记为待提供',
+const pageKeys = Object.keys(global.SetuPages);
+const pendingKeys = pageKeys.filter(k => !global.SetuPages[k]);
+const providedKeys = pageKeys.filter(k => global.SetuPages[k]);
+const pendingLinks = pageLinks.filter(l => pendingKeys.indexOf(l.dataset.page) !== -1);
+const providedLinks = pageLinks.filter(l => providedKeys.indexOf(l.dataset.page) !== -1);
+check('未提供地址的链接初始化后标记为待提供',
   pendingLinks.every(l => l.attributes['data-page-pending'] === '1'),
   pendingLinks.map(l => l.attributes['data-page-pending']));
-check('已有页面的链接（协作日志）不再标记待提供，且指向真实文件',
-  pageLinks.filter(l => l.dataset.page === 'log')
-    .every(l => !l.attributes['data-page-pending'] && l.attributes.href === 'ai-log.html'),
-  pageLinks.filter(l => l.dataset.page === 'log').map(l => l.attributes.href));
+check('已提供页面的链接不再标记待提供，且指向真实文件',
+  providedLinks.length > 0 &&
+  providedLinks.every(l => !l.attributes['data-page-pending']
+    && l.attributes.href === global.SetuPages[l.dataset.page]),
+  providedLinks.map(l => l.attributes.href));
+check('已提供页面在磁盘上都存在',
+  providedKeys.every(k => fs.existsSync(path.join(here, '..', global.SetuPages[k]))),
+  providedKeys.map(k => global.SetuPages[k]));
 check('预留链接带有“稍后提供”的提示文字',
-  pageLinks[0].attributes.title === I.t('link.soon'), pageLinks[0].attributes.title);
+  pendingLinks[0].attributes.title === I.t('link.soon'), pendingLinks[0].attributes.title);
 
 let prevented = false;
 documentStub.dispatch('click', {
-  target: pageLinks[0],
+  target: pendingLinks[0],
   preventDefault() { prevented = true; }
 });
 check('点击待提供的链接时被拦截并给出提示',
@@ -363,7 +372,7 @@ global.SetuPages.download = 'download.html';
 prevented = false;
 els.toast.textContent = '';
 documentStub.dispatch('click', {
-  target: pageLinks[0],
+  target: pendingLinks[0],
   preventDefault() { prevented = true; }
 });
 check('填上地址后点击不再被拦截', prevented === false && els.toast.textContent === '');

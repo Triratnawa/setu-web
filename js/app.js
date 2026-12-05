@@ -15,7 +15,7 @@
    * 页面上所有带 data-page 的链接会自动生效，无需改动 HTML。 */
   var PAGES = {
     download: '',
-    readme: '',
+    readme: 'readme.html',      // README 页（目标用户 / 用法 / AI 工具 / 用户反馈）
     log: 'ai-log.html'          // AI 协作日志（已提供）
   };
 

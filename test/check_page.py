@@ -161,5 +161,44 @@ fields_ok = all(
 check("协作日志至少 3 轮迭代，每轮含问题 / 做法 / 人工判断 / 验收",
       len(rounds) >= 3 and fields_ok, rounds)
 
+# 9) README 页（readme.html）：链接、标签、双语结构、入口
+readme_page = re.search(r"readme:\s*'([^']*)'", app_js)
+check("首页「文档」链接指向存在的页面",
+      bool(readme_page) and bool(readme_page.group(1))
+      and (web / readme_page.group(1)).exists(),
+      readme_page.group(1) if readme_page else None)
+
+readme_html = (web / "readme.html").read_text(encoding="utf-8")
+
+readme_refs = re.findall(r'(?:src|href)="([^"]+)"', readme_html)
+readme_missing = [r for r in readme_refs
+                  if not r.startswith(("http", "#")) and not (web / r).exists()]
+check("readme.html 引用的本地文件都存在", not readme_missing, readme_missing)
+
+readme_parser = Balance()
+readme_parser.feed(readme_html)
+check("readme.html 标签基本闭合",
+      not readme_parser.errors and not readme_parser.stack,
+      (readme_parser.errors[:3], readme_parser.stack[:3]))
+
+check("readme.html 含中英双语锚点",
+      'id="zh"' in readme_html and 'id="en"' in readme_html,
+      ('#zh' if 'id="zh"' in readme_html else '-',
+       '#en' if 'id="en"' in readme_html else '-'))
+
+readme_sections = ["为谁做", "怎么用", "AI 工具", "真实用户反馈", "已知限制",
+                   "Who it is for", "How to use", "AI tools",
+                   "Real user feedback", "Known limitations"]
+readme_missing_sections = [s for s in readme_sections if s not in readme_html]
+check("readme.html 覆盖必需的说明章节（中英各五项）",
+      not readme_missing_sections, readme_missing_sections)
+
+check("readme.html 留有两处署名占位",
+      readme_html.count("Attribution placeholder") >= 2,
+      readme_html.count("Attribution placeholder"))
+
+check("readme.html 链回首页与协作日志",
+      'href="index.html"' in readme_html and 'href="ai-log.html"' in readme_html)
+
 print(f"\n{total - failed}/{total} 通过")
 sys.exit(1 if failed else 0)

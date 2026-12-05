@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梵桥 Setu —— README</title>
+<meta name="description" content="梵桥 Setu 的 README：目标用户与实际问题、使用方法与快捷键、AI 工具与人工分工、真实用户反馈与相应改进，中英双语。">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .readme-hero { padding: 44px 0 4px; }
+  .readme-hero h1 { margin-bottom: 10px; }
+  .readme-meta {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--line-strong);
+  }
+  .readme-placeholder {
+    margin: 16px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line-strong);
+    padding-top: 10px;
+  }
+  .readme-jump { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 0; }
+  .readme-jump span { font-size: 13px; color: var(--muted); }
+
+  .readme h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--indigo);
+  }
+  .readme h2 .lang-tag {
+    font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+  .readme h3 {
+    margin: 26px 0 10px;
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--terracotta);
+  }
+  .readme .panel > h3:first-child { margin-top: 0; }
+  .readme p { margin: 0 0 12px; }
+  .readme p:last-child { margin-bottom: 0; }
+  .readme ul, .readme ol { margin: 0 0 12px; padding-left: 22px; }
+  .readme li { margin: 6px 0; }
+  .readme code {
+    font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+    font-size: 13px;
+    background: var(--paper-deep);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  .readme .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", serif; }
+  .readme table.readme-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .readme table.readme-table th,
+  .readme table.readme-table td {
+    text-align: left;
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(195, 166, 120, 0.5);
+    vertical-align: top;
+  }
+  .readme table.readme-table thead th { background: var(--paper-deep); color: var(--indigo); }
+  .readme table.readme-table tbody tr:nth-child(even) { background: rgba(239, 224, 193, 0.32); }
+  .readme .feedback-item { border-left: 4px solid var(--gold); padding-left: 14px; margin: 18px 0; }
+  .readme .feedback-item h4 {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-size: 16.5px;
+    color: var(--indigo);
+  }
+  .readme .feedback-item .open-issue { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+  .readme-en { border-top: 3px double var(--line-strong); }
+  .readme .link-list { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
+  .readme .link-list a { border-bottom: 1px dashed rgba(168, 67, 42, 0.5); }
+
+  @media (max-width: 640px) {
+    .readme h2 { font-size: 22px; }
+    .readme .panel { padding: 18px 16px; }
+    .readme table.readme-table th, .readme table.readme-table td { padding: 6px 8px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#22335c"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="#bf9b30" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="#d98324" stroke-width="1.2"/>
+        <g fill="#f7ecd6">
+          <ellipse cx="32" cy="19" rx="4.2" ry="7.4"/>
+          <ellipse cx="45" cy="32" rx="7.4" ry="4.2"/>
+          <ellipse cx="32" cy="45" rx="4.2" ry="7.4"/>
+          <ellipse cx="19" cy="32" rx="7.4" ry="4.2"/>
+        </g>
+        <circle cx="32" cy="32" r="3.4" fill="#a8432a"/>
+      </svg>
+      <span>
+        <span class="brand-name">梵桥 Setu</span><br>
+        <span class="brand-tag">README</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="sections">
+      <a href="index.html">在线试用 · Try it</a>
+      <a href="ai-log.html">协作日志 · Log</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="language">
+      <a href="#zh" style="padding:6px 12px;font-size:13px;color:var(--indigo);text-decoration:none;">中文</a>
+      <a href="#en" style="padding:6px 12px;font-size:13px;color:var(--indigo);text-decoration:none;border-left:1px solid var(--line-strong);">English</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="readme-hero wrap">
+    <span class="kicker">README</span>
+    <h1>梵桥 Setu —— 一页读完</h1>
+    <p class="readme-meta">
+      本页内容：为谁而做、解决什么问题、怎么用、AI 工具与人工分工、真实用户反馈与相应改进。
+      完整手册见仓库的 <a href="https://github.com/Triratnawa/setu/blob/main/README.md">README.md</a>。
+    </p>
+    <p class="readme-meta" style="margin-top:10px;">
+      On this page: who it is for, the problem it solves, how to use it, the AI tools and human
+      decisions behind it, and the real feedback that changed it. The full manual is
+      <a href="https://github.com/Triratnawa/setu/blob/main/README.md">README.md</a> in the repository.
+    </p>
+    <p class="readme-placeholder">（署名占位 · Attribution placeholder）</p>
+    <div class="readme-jump">
+      <span>直达 · Jump to</span>
+      <a class="btn btn-ghost btn-small" href="#zh">中文</a>
+      <a class="btn btn-ghost btn-small" href="#en">English</a>
+      <a class="btn btn-primary btn-small" href="index.html">在线试用 · Try it</a>
+    </div>
+  </section>
+
+  <!-- ==================== 中文 ==================== -->
+  <section class="section wrap readme" id="zh">
+    <h2>中文说明 <span class="lang-tag">ZH</span></h2>
+
+    <div class="panel">
+      <h3>为谁做，解决什么问题</h3>
+      <p>
+        为中文母语、正在学梵语或读梵语文献的人：语言与宗教学、印度学、佛典研究、
+        跨文化翻译的学生与研究者。他们真正的困难不是“不会转写”，而是三件具体的事：
+      </p>
+      <ul>
+        <li>正文里要混排罗马字与天城文，只能靠查表、复制、拼贴，慢而且容易错；</li>
+        <li>一旦切到天城文键盘或输入法，中文输入就被打断，思路也跟着断；</li>
+        <li>天城文的连字、元音附标与词尾形态没法手搭，稍不注意就写出错形。</li>
+      </ul>
+      <p>
+        梵桥 Setu 的做法是：<strong>把键盘留在英文状态</strong>，你按平常习惯敲拉丁字母，
+        命中规则的序列会就地换成 IAST / ISO 15919 罗马字，或者直接换成天城文——
+        写进当前程序，不需要拷贝到别的工具里。
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>怎么用</h3>
+      <ol>
+        <li><strong>下载并解压</strong>桌面版（Windows；需要 Python 3）。</li>
+        <li><strong>双击 <code>Start-Setu.bat</code></strong>：托盘出现「梵」字图标，设置面板自动打开。</li>
+        <li><strong>键盘留在英文状态，直接打</strong>：<code>raama</code> → <span class="deva">राम</span>、
+            <code>k.sa</code> → <span class="deva">क्ष</span>、<code>j,,naana</code> → <span class="deva">ज्ञान</span>。</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="readme-table">
+          <thead><tr><th>快捷键</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td><code>Ctrl+Alt+I</code></td><td>启用 / 停用实时转写</td></tr>
+            <tr><td><code>Ctrl+Alt+D</code></td><td>切换输出模式（罗马字 / 天城文）</td></tr>
+            <tr><td><code>Ctrl+Alt+T</code></td><td>开关「选中文本自动转写」（默认关闭）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>两个进阶用法</h3>
+      <ul>
+        <li><strong>改键位</strong>：设置面板 → <code>编辑规则…</code>，增删改规则并预览天城文，保存即时生效，自动保留滚动备份。</li>
+        <li><strong>拖选即转写</strong>：用鼠标选中一段天城文或罗马字，松手后原地换写；只产生一次编辑动作，按一次 <code>Ctrl+Z</code> 即可撤销。</li>
+      </ul>
+      <p>不想先装软件？<a href="index.html">在线试用版</a>用的是同一套规则与同一套渲染算法，浏览器里直接试。</p>
+    </div>
+
+    <div class="panel">
+      <h3>AI 工具与人工分工</h3>
+      <p>
+        代码与文档在 <strong>DeepSeek-V41-Flash</strong> 模型与 <strong>DeepSeek Harness</strong>
+        的协助下编写与迭代；<strong>需求取舍、键位方案、验收标准由作者人工确认</strong>。
+      </p>
+      <ul>
+        <li>人工负责：确定要做什么、改哪一处、哪种结果才算对；逐项验收每次改动。</li>
+        <li>AI 负责：按需求给出实现与测试，生成可复跑的自检脚本。</li>
+        <li>可复跑的验收：<code>python -m iast.iso15919_check</code>（ISO 15919 覆盖 67 项 + 大小写 18 项）、
+            <code>python -m iast.devanagari</code>（54 项渲染用例）、
+            <code>python -m iast.rule_store</code>、<code>python -m iast.transcribe_check</code>，
+            网页版另有 944 条逐字对拍向量。</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>真实用户反馈与相应改进</h3>
+      <p>
+        下面三条是收到最多的反馈。每条按「现象 → 现在的处理 → 仍未解决的边界」写；
+        引述为要点归纳，不是逐字引用。
+      </p>
+
+      <div class="feedback-item">
+        <h4>1. 组合快捷键与其他软件冲突</h4>
+        <p><strong>现象</strong>：<code>Ctrl+Alt+I</code> 被别的软件占用，按下后两边同时响应；或者反过来，本程序抢走别的软件的同名快捷键。</p>
+        <p><strong>处理</strong>：只拦截命中的那一个按键，<code>Ctrl</code>、<code>Alt</code> 照常传递，<code>Ctrl+Click</code>、<code>Ctrl+C/V</code> 不受影响；三个热键都能在设置面板用 <code>录制…</code> 换键；也可以关掉「热键命中时拦截按键」，让两边同时收到。</p>
+        <p class="open-issue">仍未解决：以管理员权限运行的程序收不到注入；少数独占键盘钩子的程序（部分游戏、远程桌面）可能先一步吃掉按键。</p>
+      </div>
+
+      <div class="feedback-item">
+        <h4>2. 快速输入时不总是转写</h4>
+        <p><strong>现象</strong>：手速极快时，个别序列没有转换，或已转出的字符顺序乱了。</p>
+        <p><strong>处理</strong>：回环保护改为「按键名 + 时效」记账，只吞本程序注入的那几个键；同时把日志写盘移出回调（每行约 427 µs → 约 10 µs），竞争窗口显著变小。</p>
+        <p class="open-issue">仍未解决：注入事件只能排到系统输入队列末尾；正常手速（中位间隔 166 ms）不会遇到，持续极快输入时偶见。</p>
+      </div>
+
+      <div class="feedback-item">
+        <h4>3. 与中文输入法冲突</h4>
+        <p><strong>现象</strong>：中文输入法组字时拼音被打断、候选词消失，或转换把组字内容切碎。</p>
+        <p><strong>处理</strong>：新增 IME 感知开关（默认关闭），从输入法转换模式的原生位读取状态，取不到时退回兼容接口；该开关同时作用于实时转换与「选中文本自动转写」。</p>
+        <p class="open-issue">仍未解决：少数新式应用无法被探测输入法状态，此时需手动用 <code>Ctrl+Alt+I</code> 停用。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>已知限制</h3>
+      <ul>
+        <li>仅适配 Windows；以管理员权限运行的程序收不到注入。</li>
+        <li>少数新式应用探测不到输入法状态，可手动停用转换。</li>
+        <li>Word 等富文本编辑器会把天城文字形簇当作整体回删，替换位置可能需要按一次 <code>Ctrl+Z</code> 重来；建议先在记事本或浏览器中验证。</li>
+      </ul>
+    </div>
+
+    <div class="panel links-panel">
+      <h2>相关资料</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/Triratnawa/setu">桌面版仓库</a></li>
+        <li><a href="https://github.com/Triratnawa/setu/blob/main/README.md">完整手册</a></li>
+        <li><a href="ai-log.html">AI 协作日志</a></li>
+        <li><a href="index.html">在线试用</a></li>
+        <li>许可：MIT</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== English ==================== -->
+  <section class="section wrap readme readme-en" id="en">
+    <h2>README <span class="lang-tag">EN</span></h2>
+
+    <div class="panel">
+      <h3>Who it is for, and what it solves</h3>
+      <p>
+        For people whose first language is Chinese and who learn Sanskrit or read Sanskrit texts:
+        students and researchers in language and religious studies, Indology, Buddhist studies and
+        intercultural translation. Their real difficulty is not the transliteration itself but three
+        practical things:
+      </p>
+      <ul>
+        <li>Roman and Devanagari have to sit side by side in one document, so text is looked up, copied and pasted — slow, and easy to get wrong;</li>
+        <li>switching to a Devanagari keyboard or input method interrupts Chinese input, and with it the train of thought;</li>
+        <li>conjuncts, vowel signs and word-final forms cannot be assembled by hand without mistakes.</li>
+      </ul>
+      <p>
+        Setu takes a different route: <strong>leave the keyboard in English</strong>, type Latin letters
+        as you always do, and sequences that match a rule are rewritten in place into IAST / ISO 15919
+        Roman text — or straight into Devanagari — inside whatever program you are using, with nothing
+        to copy between tools.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>How to use it</h3>
+      <ol>
+        <li><strong>Download and unzip</strong> the desktop app (Windows; Python 3 required).</li>
+        <li><strong>Double-click <code>Start-Setu.bat</code></strong>: the tray icon appears and the settings panel opens.</li>
+        <li><strong>Keep the keyboard in English and just type</strong>: <code>raama</code> → <span class="deva">राम</span>,
+            <code>k.sa</code> → <span class="deva">क्ष</span>, <code>j,,naana</code> → <span class="deva">ज्ञान</span>.</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="readme-table">
+          <thead><tr><th>Hotkey</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>Ctrl+Alt+I</code></td><td>Enable / pause live conversion</td></tr>
+            <tr><td><code>Ctrl+Alt+D</code></td><td>Switch output mode (Roman / Devanagari)</td></tr>
+            <tr><td><code>Ctrl+Alt+T</code></td><td>Toggle auto-transcription of a selection (off by default)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Two things worth knowing</h3>
+      <ul>
+        <li><strong>Change the keys</strong>: settings panel → <code>Rule editor…</code>; add, edit or delete rules with a Devanagari preview, applied on save, with rolling backups kept.</li>
+        <li><strong>Select and rewrite</strong>: drag-select Devanagari or Roman text in any program and it is rewritten in place on release; it is a single edit, so one <code>Ctrl+Z</code> undoes it.</li>
+      </ul>
+      <p>No install needed? The <a href="index.html">browser demo</a> runs the same rules and the same rendering algorithm right here.</p>
+    </div>
+
+    <div class="panel">
+      <h3>AI tools and what people did</h3>
+      <p>
+        Code and documentation were written and iterated with the help of the <strong>DeepSeek-V41-Flash</strong>
+        model and <strong>DeepSeek Harness</strong>; the <strong>requirements, the key layout and the acceptance
+        criteria were decided and checked by the author</strong>.
+      </p>
+      <ul>
+        <li>Human: decide what to build, which part to change, what counts as correct; verify every change.</li>
+        <li>AI: implement and test each requirement, and produce self-checks that can be re-run.</li>
+        <li>Re-runnable checks: <code>python -m iast.iso15919_check</code> (67 characters + 18 case forms),
+            <code>python -m iast.devanagari</code> (54 rendering cases),
+            <code>python -m iast.rule_store</code>, <code>python -m iast.transcribe_check</code>; the web page
+            adds 944 character-by-character parity vectors.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Real user feedback and what changed</h3>
+      <p>
+        These three came up most often. Each is written as “symptom → what we did → what is still open”;
+        the wording is a summary of the points made, not a verbatim quotation.
+      </p>
+
+      <div class="feedback-item">
+        <h4>1. Hotkeys clashing with other software</h4>
+        <p><strong>Symptom</strong>: <code>Ctrl+Alt+I</code> was already used by another program, so both reacted; or Setu took the hotkey away from that program.</p>
+        <p><strong>What we did</strong>: swallow only the one key that was hit and let <code>Ctrl</code> and <code>Alt</code> pass through, so <code>Ctrl+Click</code> and <code>Ctrl+C/V</code> keep working; all three hotkeys can be re-recorded in the settings panel; the swallowing can also be turned off so both programs receive the key.</p>
+        <p class="open-issue">Still open: windows running as administrator do not receive injected keys; a few programs with exclusive keyboard hooks (some games, remote desktops) may consume the key first.</p>
+      </div>
+
+      <div class="feedback-item">
+        <h4>2. Not always converting when typing fast</h4>
+        <p><strong>Symptom</strong>: at very high typing speed, an occasional sequence was not converted, or the characters came out in the wrong order.</p>
+        <p><strong>What we did</strong>: the loop guard now accounts by key name with a time window, so only the keys this program injected are swallowed; log writing moved out of the hook callback (about 427 µs → about 10 µs per line), shrinking the race window.</p>
+        <p class="open-issue">Still open: injected events can only queue behind whatever is already pending; normal typing (median gap 166 ms) does not hit it, sustained very fast typing occasionally does.</p>
+      </div>
+
+      <div class="feedback-item">
+        <h4>3. Conflicts with Chinese input methods</h4>
+        <p><strong>Symptom</strong>: while composing with a Chinese IME, the pinyin string was interrupted, candidates vanished, or the composition got sliced up by conversions.</p>
+        <p><strong>What we did</strong>: an IME-aware switch (off by default) reads the native conversion-mode bit, falling back to the compatible API when unavailable; it pauses both live conversion and auto-transcription.</p>
+        <p class="open-issue">Still open: a few modern apps do not expose the IME state; pause conversion manually with <code>Ctrl+Alt+I</code> there.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Known limitations</h3>
+      <ul>
+        <li>Windows only; windows running as administrator do not receive injected keys.</li>
+        <li>A few modern apps do not expose the IME state, so conversion must be paused by hand.</li>
+        <li>Rich-text editors such as Word delete a Devanagari cluster as one unit, so the replacement may land off by a few characters; press <code>Ctrl+Z</code> once and retry — test in Notepad or a browser first.</li>
+      </ul>
+    </div>
+
+    <div class="panel links-panel">
+      <h2>Links</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/Triratnawa/setu">Desktop repository</a></li>
+        <li><a href="https://github.com/Triratnawa/setu/blob/main/README.md">Full manual</a></li>
+        <li><a href="ai-log.html">AI collaboration log</a></li>
+        <li><a href="index.html">Browser demo</a></li>
+        <li>License: MIT</li>
+      </ul>
+    </div>
+
+    <p class="readme-placeholder">（署名占位 · Attribution placeholder）</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="log-foot-note" style="margin-bottom:10px;">
+      梵桥 Setu · 页面同样可以离线保存后打开；本页不含追踪脚本。
+    </p>
+    <p class="link-row" style="margin:0;">
+      <a class="btn btn-ghost btn-small" href="index.html">在线试用 · Try it</a>
+      <a class="btn btn-ghost btn-small" href="ai-log.html">协作日志 · Log</a>
+      <a class="btn btn-ghost btn-small" href="https://github.com/Triratnawa/setu">桌面版仓库 · Repo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
