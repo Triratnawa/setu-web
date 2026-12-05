@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梵桥 Setu —— AI 协作日志</title>
+<meta name="description" content="梵桥 Setu 的 AI 协作日志：记录五轮真正塑造了桌面版主要功能的迭代——要解决什么、怎么做的、人工判断与验收。">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* 协作日志：沿用首页的纸色与纹样，只在信息组织上另加一层 */
+  .log-hero { padding: 46px 0 6px; }
+  .log-hero h1 { margin-bottom: 12px; }
+  .log-note {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--line-strong);
+  }
+
+  .log-list { display: grid; gap: 18px; }
+
+  .log-item {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+  }
+  .log-item:nth-child(even) { border-left-color: var(--terracotta); }
+
+  .log-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .log-badge {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    color: #fdf7e9;
+    background: var(--indigo);
+    border-radius: 999px;
+    padding: 3px 12px;
+    flex: none;
+  }
+  .log-item:nth-child(even) .log-badge { background: var(--teal); }
+  .log-item h2 {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.35;
+    margin: 0;
+    color: var(--terracotta);
+  }
+
+  .log-block { margin-top: 15px; }
+  .log-label {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+    margin-bottom: 7px;
+  }
+  .log-block p { margin: 0; }
+  .log-block ul { margin: 0; padding-left: 20px; }
+  .log-block li { margin: 5px 0; }
+  .log-block code {
+    font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+    font-size: 13px;
+    background: var(--paper-deep);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+
+  .log-block--judgement {
+    background: rgba(191, 155, 48, 0.13);
+    border-radius: 10px;
+    padding: 12px 14px 13px;
+  }
+  .log-block--judgement .log-label {
+    color: #8a6b12;
+    border-bottom-color: var(--gold);
+  }
+  .log-block--check p { font-size: 14px; color: var(--muted); }
+
+  .log-foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; }
+  .log-foot-note { font-size: 13px; color: var(--muted); margin: 0; max-width: 720px; }
+
+  @media (max-width: 640px) {
+    /* 首页在窄屏会隐藏 .nav；本页只有“回到首页”一个入口，保留它 */
+    .topbar-inner .nav { display: flex; }
+    .log-item { padding: 18px 16px 20px; }
+    .log-item h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#22335c"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="#bf9b30" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="#d98324" stroke-width="1.2"/>
+        <g fill="#f7ecd6">
+          <ellipse cx="32" cy="19" rx="4.2" ry="7.4"/>
+          <ellipse cx="45" cy="32" rx="7.4" ry="4.2"/>
+          <ellipse cx="32" cy="45" rx="4.2" ry="7.4"/>
+          <ellipse cx="19" cy="32" rx="7.4" ry="4.2"/>
+        </g>
+        <circle cx="32" cy="32" r="3.4" fill="#a8432a"/>
+      </svg>
+      <span>
+        <span class="brand-name">梵桥 Setu</span><br>
+        <span class="brand-tag" data-i18n="brand.tagline">梵语输入助手</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="sections">
+      <a href="index.html" data-i18n="log.back">← 回到首页</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="language">
+      <button type="button" data-lang="zh" data-i18n="lang.zh">中文</button>
+      <button type="button" data-lang="en" data-i18n="lang.en">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero log-hero wrap">
+    <span class="kicker" data-i18n="log.kicker">AI 协作日志</span>
+    <h1 data-i18n="log.title">把这几项主要功能一个个做出来。</h1>
+    <p class="hero-sub" data-i18n="log.lead"></p>
+    <p class="log-note" data-i18n="log.note"></p>
+  </section>
+
+  <section class="section wrap" id="rounds">
+    <div class="log-list">
+
+      <!-- 第 1 轮 -->
+      <article class="log-item">
+        <div class="log-head">
+          <span class="log-badge" data-i18n="log.round" data-num="1">第 1 轮</span>
+          <h2 data-i18n="log.r1.title">实时转写：什么时候该换</h2>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.problem">要解决的问题</span>
+          <div data-i18n-html="log.r1.problem"></div>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.change">怎么做的</span>
+          <div data-i18n-html="log.r1.change"></div>
+        </div>
+        <div class="log-block log-block--judgement">
+          <span class="log-label" data-i18n="log.label.judgement">人工判断</span>
+          <p data-i18n-html="log.r1.judgement"></p>
+        </div>
+        <div class="log-block log-block--check">
+          <span class="log-label" data-i18n="log.label.check">验收</span>
+          <p data-i18n-html="log.r1.check"></p>
+        </div>
+      </article>
+
+      <!-- 第 2 轮 -->
+      <article class="log-item">
+        <div class="log-head">
+          <span class="log-badge" data-i18n="log.round" data-num="2">第 2 轮</span>
+          <h2 data-i18n="log.r2.title">天城文输出：让字母长成连字</h2>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.problem">要解决的问题</span>
+          <div data-i18n-html="log.r2.problem"></div>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.change">怎么做的</span>
+          <div data-i18n-html="log.r2.change"></div>
+        </div>
+        <div class="log-block log-block--judgement">
+          <span class="log-label" data-i18n="log.label.judgement">人工判断</span>
+          <p data-i18n-html="log.r2.judgement"></p>
+        </div>
+        <div class="log-block log-block--check">
+          <span class="log-label" data-i18n="log.label.check">验收</span>
+          <p data-i18n-html="log.r2.check"></p>
+        </div>
+      </article>
+
+      <!-- 第 3 轮 -->
+      <article class="log-item">
+        <div class="log-head">
+          <span class="log-badge" data-i18n="log.round" data-num="3">第 3 轮</span>
+          <h2 data-i18n="log.r3.title">选中文本自动转写：一次编辑、一步撤销</h2>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.problem">要解决的问题</span>
+          <div data-i18n-html="log.r3.problem"></div>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.change">怎么做的</span>
+          <div data-i18n-html="log.r3.change"></div>
+        </div>
+        <div class="log-block log-block--judgement">
+          <span class="log-label" data-i18n="log.label.judgement">人工判断</span>
+          <p data-i18n-html="log.r3.judgement"></p>
+        </div>
+        <div class="log-block log-block--check">
+          <span class="log-label" data-i18n="log.label.check">验收</span>
+          <p data-i18n-html="log.r3.check"></p>
+        </div>
+      </article>
+
+      <!-- 第 4 轮 -->
+      <article class="log-item">
+        <div class="log-head">
+          <span class="log-badge" data-i18n="log.round" data-num="4">第 4 轮</span>
+          <h2 data-i18n="log.r4.title">规则文件与图形化编辑器</h2>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.problem">要解决的问题</span>
+          <div data-i18n-html="log.r4.problem"></div>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.change">怎么做的</span>
+          <div data-i18n-html="log.r4.change"></div>
+        </div>
+        <div class="log-block log-block--judgement">
+          <span class="log-label" data-i18n="log.label.judgement">人工判断</span>
+          <p data-i18n-html="log.r4.judgement"></p>
+        </div>
+        <div class="log-block log-block--check">
+          <span class="log-label" data-i18n="log.label.check">验收</span>
+          <p data-i18n-html="log.r4.check"></p>
+        </div>
+      </article>
+
+      <!-- 第 5 轮 -->
+      <article class="log-item">
+        <div class="log-head">
+          <span class="log-badge" data-i18n="log.round" data-num="5">第 5 轮</span>
+          <h2 data-i18n="log.r5.title">默认键位方案：让每个符号都有规律</h2>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.problem">要解决的问题</span>
+          <div data-i18n-html="log.r5.problem"></div>
+        </div>
+        <div class="log-block">
+          <span class="log-label" data-i18n="log.label.change">怎么做的</span>
+          <div data-i18n-html="log.r5.change"></div>
+        </div>
+        <div class="log-block log-block--judgement">
+          <span class="log-label" data-i18n="log.label.judgement">人工判断</span>
+          <p data-i18n-html="log.r5.judgement"></p>
+        </div>
+        <div class="log-block log-block--check">
+          <span class="log-label" data-i18n="log.label.check">验收</span>
+          <p data-i18n-html="log.r5.check"></p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="log-foot-note" data-i18n="log.foot.note"></p>
+    <div class="log-foot">
+      <span data-i18n="log.foot.more">想看看它到底怎么用？</span>
+      <a class="hero-link" href="index.html" data-i18n="log.foot.back">回到在线试用</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script>
+(function () {
+  'use strict';
+  var I = window.SetuI18n;
+
+  function paramsFor(node) {
+    return node.dataset.num === undefined ? null : { n: node.dataset.num };
+  }
+
+  function apply() {
+    var lang = I.lang();
+    document.documentElement.lang = lang;
+    document.title = I.t('log.doc.title');
+    document.querySelectorAll('[data-i18n]').forEach(function (node) {
+      node.textContent = I.t(node.dataset.i18n, paramsFor(node));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (node) {
+      node.innerHTML = I.t(node.dataset.i18nHtml, paramsFor(node));
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      I.setLang(btn.dataset.lang);
+      apply();
+    });
+  });
+
+  I.setLang(I.detect());
+  apply();
+})();
+</script>
+</body>
+</html>
