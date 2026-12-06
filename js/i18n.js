@@ -147,7 +147,8 @@
       'log.doc.title': '梵桥 Setu —— AI 协作日志',
       'log.back': '← 回到首页',
       'log.kicker': 'AI 协作日志',
-      'log.title': '把这几项主要功能一个个做出来。',
+      'log.title': '梵桥 Setu',
+      'log.tagline': '梵桥 Setu —— 梵语输入助手',
       'log.lead': '这里记下五轮真正塑造了桌面版的迭代，每轮对应工具的一项主要功能：要解决什么、怎么做的、谁来拍板、最后怎么验收。',
       'log.note': '原始提问与讨论已精简合并为要点，不是逐字引用；引用的自检数字都来自当时的真实运行结果。',
       'log.round': '第 {n} 轮',
@@ -165,7 +166,7 @@
       'log.r2.title': '天城文输出：让字母长成连字',
       'log.r2.problem': '<ul><li>目标：同一套键位，屏幕上直接出天城文，而且打字过程要能看见元音附标、连字、半字母逐步成形。</li><li>天城文不是逐字符替换：<code>ka</code> → क，<code>kaa</code> → का（元音变附标），<code>k.sa</code> → क्ष（隐式连字），<code>karma</code> → कर्म（r 变上浮的 repha）。</li><li>退格也麻烦：一个有附标的字由“辅音 + 组合符号”多个码位组成，必须整字回退，连字也要一次删干净。</li></ul>',
       'log.r2.change': '<ul><li>渲染器按“辅音 + 元音附标 + 连字 + repha + 词尾 virama”的规则把罗马字文本（IAST 或 ISO 15919 写法）重排成天城文。</li><li>状态机每键<b>重排整词、只回删差异部分</b>（最小回删），退格按字形簇回退。</li><li>另有显式控制键处理排版细节：<code>_</code> 强制 virama、反斜杠断开连字、撇号写 avagraha、<code>|</code> / <code>||</code> 写 daṇḍa。</li><li>另做一套天城文 → 罗马字的反向转换，两套方向共用同一份字符表。</li></ul>',
-      'log.r2.judgement': '选择“整词重排 + 最小回删”，而不是逐字符往后追加：追加实现更简单，但改一个元音就会留下多余符号，撤销也不干净。同时把边界写清楚——Word 会自己重排字形，天城文模式建议先在记事本或浏览器里验证。',
+      'log.r2.judgement': '选择“整词重排 + 最小回删”，而不是逐字符往后追加：追加实现更简单，但改一个元音就会留下多余符号，撤销也不干净。同时把边界写清楚——部分软件可能会自己重排字形，天城文模式建议先在记事本或浏览器里验证。',
       'log.r2.check': '<code>python -m iast.devanagari</code> 54 项渲染用例；<code>deva_converter</code> 的状态机用例覆盖 repha、virama 与连字回删；网页端用同一批向量逐字对拍。',
 
       'log.r3.title': '选中文本自动转写：一次编辑、一步撤销',
@@ -181,8 +182,8 @@
       'log.r4.check': '<code>python -m iast.rule_store</code> 28 项：载入、序列化幂等、增删改、重复标记、备份与迁移；另有一组界面回归脚本覆盖编辑器的四条主路径。',
 
       'log.r5.title': '默认键位方案：让每个符号都有规律',
-      'log.r5.problem': '<ul><li>目标：整套转写键位重排为“下加点用单句点、上加点用双句点、下加其他符号用逗号、上加其他符号用双逗号、长音就双写”，并作为桌面版与网页版的默认。</li><li>旧键位安排稍显混乱：上加点用逗号，下加圈却用双句点，两个吠陀 h 变体还和加点符号挤在同一组；同类符号的写法不统一，既不好记也不好查。</li><li><code>.h</code> 与 <code>.hh</code> 首尾重叠，每次打 <code>ḥ</code> 都得等下一个键确认，输入节奏被打断。</li><li>改默认键位要同步四处数据（桌面默认、网页默认、对拍向量、文档），手改容易脱节。</li></ul>',
-      'log.r5.change': '<ul><li>按“符号在哪 / 是点还是别的 / 单写还是双写”归成五组：下加点、上加点、下加其他符号、上加其他符号、长音；长音的扩展只是“引导键 + 双写”（<code>.rr</code>、<code>,ll</code>）。</li><li>同类符号于是落在同一条规律下：记住“点用句点、别的用逗号；下方单写、上方双写”，一整组的键位都能自己推出来。</li><li>两个吠陀 h 变体挪进逗号组（<code>,h</code> / <code>,hh</code>），<code>.h</code> 因此立即生效。</li><li>加了一个生成脚本：改完规则跑一次，同步网页默认规则并按原有按键序列重算对拍向量。</li></ul>',
+      'log.r5.problem': '<ul><li>目标：整套转写键位重排为“下加点用单句点、上加点用双句点、下加其他符号用逗号、上加其他符号用双逗号、长音就双写”，并作为桌面版与网页版的默认。</li><li>同类符号的写法不统一，两个吠陀 h 变体还和加点符号挤在同一组，既不好记也不好查。</li><li>改默认键位要同步四处数据（桌面默认、网页默认、对拍向量、文档），手改容易脱节。</li></ul>',
+      'log.r5.change': '<ul><li>按“符号在哪 / 是点还是别的 / 单写还是双写”归成五组：下加点、上加点、下加其他符号、上加其他符号、长音；长音的扩展只是“引导键 + 双写”（<code>.rr</code>、<code>,ll</code>）。</li><li>同类符号于是落在同一条规律下：记住“点用句点、别的用逗号；下方单写、上方双写”，一整组的键位都能自己推出来。</li><li>两个吠陀 h 变体挪进逗号组（<code>,h</code> / <code>,hh</code>），并只保留一处特殊规则：jihvāmūlīya 写作 <code>,hh</code>，多写一个 <code>h</code> 只为与 upadhmanīya（<code>,h</code>）区分，<b>不代表长音</b>。</li><li>加了一个生成脚本：改完规则跑一次，同步网页默认规则并按原有按键序列重算对拍向量。</li></ul>',
       'log.r5.judgement': '原则是“整齐优先”：宁可按规律把整套键位重排一遍，也不沿用参差不齐的旧安排——同一条规律管住一整组字母，学起来、查起来都快。',
       'log.r5.check': '网页一致性向量 944 条逐字比对；ISO 15919 覆盖 67 项字符 + 18 项大小写；桌面 8 组自检全绿。',
 
@@ -334,7 +335,8 @@
       'log.doc.title': 'Setu — AI collaboration log',
       'log.back': '← Back to the page',
       'log.kicker': 'AI collaboration log',
-      'log.title': 'Building the main features, one round at a time.',
+      'log.title': '梵桥 Setu',
+      'log.tagline': 'Setu — Sanskrit input assistant',
       'log.lead': 'Five iterations that really shaped the desktop app. Each round maps to one main feature of the tool: what had to be solved, how it was built, who made the call, and how it was verified.',
       'log.note': 'The original requests and discussions are condensed into points rather than quoted word for word; the test counts quoted come from the real runs at the time.',
       'log.round': 'Round {n}',
@@ -352,7 +354,7 @@
       'log.r2.title': 'Devanagari output: letting letters grow into ligatures',
       'log.r2.problem': '<ul><li>Goal: the same keys can also write Devanagari on screen, and while typing you should see vowel signs, conjuncts and half letters take shape.</li><li>Devanagari is not a character-by-character replacement: <code>ka</code> → क, <code>kaa</code> → का (the vowel becomes a sign), <code>k.sa</code> → क्ष (an implicit conjunct), <code>karma</code> → कर्म (the r becomes a repha above).</li><li>Backspace is tricky too: one letter with a vowel sign spans several code points, so it must be deleted as a unit, and conjuncts must go in one press.</li></ul>',
       'log.r2.change': '<ul><li>A renderer re-lays out Roman text (IAST or ISO 15919 spellings) as “consonant + vowel sign + conjunct + repha + word-final virama”.</li><li>On every key the state machine <b>re-lays out the whole word and deletes only the difference</b> (minimal backspace), and Backspace removes one glyph cluster.</li><li>Explicit control keys handle the details: <code>_</code> forces a virama, a backslash breaks a ligature, an apostrophe gives avagraha, <code>|</code> / <code>||</code> write daṇḍa.</li><li>A reverse Devanagari → Roman converter shares the same character table.</li></ul>',
-      'log.r2.judgement': '“Re-lay out the word, delete the minimum” won over “append character by character”: appending is simpler, but changing one vowel leaves stray signs behind and undo is not clean. The boundary is written down as well — Word re-shapes glyphs on its own, so Devanagari mode is best verified in Notepad or a browser first.',
+      'log.r2.judgement': '“Re-lay out the word, delete the minimum” won over “append character by character”: appending is simpler, but changing one vowel leaves stray signs behind and undo is not clean. The boundary is written down as well — some programs may re-shape glyphs on their own, so Devanagari mode is best verified in Notepad or a browser first.',
       'log.r2.check': '<code>python -m iast.devanagari</code> runs 54 rendering cases; the <code>deva_converter</code> cases cover repha, virama and conjunct deletion; the web build is compared character by character on the same vectors.',
 
       'log.r3.title': 'Auto-transcribe a selection: one edit, one undo',
@@ -368,8 +370,8 @@
       'log.r4.check': '<code>python -m iast.rule_store</code> runs 28 checks: loading, idempotent serialisation, add/change/delete, duplicate marking, backup and migration; a window-level regression script covers the editor’s four main paths.',
 
       'log.r5.title': 'The default key layout: a rule behind every sign',
-      'log.r5.problem': '<ul><li>Goal: re-lay out the whole key map as “single period for dots below, double period for dots above, comma for other marks below, double comma for other marks above, doubled letter for length”, and make it the default for desktop and web.</li><li>The old layout was a little untidy: a comma for dots above, yet two periods for rings below, and both Vedic h-variants squeezed in among the dot marks. Marks of the same kind were written in different ways, which is hard to remember and hard to look up.</li><li><code>.h</code> and <code>.hh</code> overlapped, so every <code>ḥ</code> waited for one more key and the typing rhythm broke.</li><li>Changing the defaults means four copies must agree — desktop default, web default, the cross-check vectors and the documentation — and hand edits drift apart.</li></ul>',
-      'log.r5.change': '<ul><li>Grouped into five families by “where the mark sits / dot or something else / single or doubled”: dots below, dots above, other marks below, other marks above, and length; length on top of a leading key is just doubling (<code>.rr</code>, <code>,ll</code>).</li><li>Marks of the same kind now fall under one rule: remember “period for a dot, comma for anything else; one key below, two above” and the whole family follows.</li><li>Both Vedic h-variants moved into the comma group (<code>,h</code> / <code>,hh</code>), so <code>.h</code> now converts immediately.</li><li>A generator script keeps the web default and the cross-check vectors in step with the desktop rules in one run.</li></ul>',
+      'log.r5.problem': '<ul><li>Goal: re-lay out the whole key map as “single period for dots below, double period for dots above, comma for other marks below, double comma for other marks above, doubled letter for length”, and make it the default for desktop and web.</li><li>Marks of the same kind were written in different ways, and both Vedic h-variants were squeezed in among the dot marks — hard to remember and hard to look up.</li><li>Changing the defaults means four copies must agree — desktop default, web default, the cross-check vectors and the documentation — and hand edits drift apart.</li></ul>',
+      'log.r5.change': '<ul><li>Grouped into five families by “where the mark sits / dot or something else / single or doubled”: dots below, dots above, other marks below, other marks above, and length; length on top of a leading key is just doubling (<code>.rr</code>, <code>,ll</code>).</li><li>Marks of the same kind now fall under one rule: remember “period for a dot, comma for anything else; one key below, two above” and the whole family follows.</li><li>Both Vedic h-variants moved into the comma group (<code>,h</code> / <code>,hh</code>), with exactly one special rule kept: jihvāmūlīya is written <code>,hh</code>, where the extra <code>h</code> only keeps it apart from upadhmanīya (<code>,h</code>) and <b>does not mean length</b>.</li><li>A generator script keeps the web default and the cross-check vectors in step with the desktop rules in one run.</li></ul>',
       'log.r5.judgement': 'The principle is “tidy first”: re-lay out the whole key map by a rule rather than keep an uneven arrangement — one rule now covers a whole family of letters, which makes it easier both to learn and to look up.',
       'log.r5.check': 'Web parity vectors 944 cases compared character by character; ISO 15919 coverage 67 characters + 18 capitalisation cases; all 8 desktop self-checks green.',
 
