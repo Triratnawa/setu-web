@@ -352,31 +352,42 @@ check('已提供页面的链接不再标记待提供，且指向真实文件',
   providedLinks.every(l => !l.attributes['data-page-pending']
     && l.attributes.href === global.SetuPages[l.dataset.page]),
   providedLinks.map(l => l.attributes.href));
-check('已提供页面在磁盘上都存在',
-  providedKeys.every(k => fs.existsSync(path.join(here, '..', global.SetuPages[k]))),
+const isLocal = v => !/^https?:/i.test(v);
+check('已提供页面在磁盘上都存在（站内路径）',
+  providedKeys.filter(k => isLocal(global.SetuPages[k]))
+    .every(k => fs.existsSync(path.join(here, '..', global.SetuPages[k]))),
   providedKeys.map(k => global.SetuPages[k]));
-check('预留链接带有“稍后提供”的提示文字',
-  pendingLinks[0].attributes.title === I.t('link.soon'), pendingLinks[0].attributes.title);
 
-let prevented = false;
-documentStub.dispatch('click', {
-  target: pendingLinks[0],
-  preventDefault() { prevented = true; }
-});
-check('点击待提供的链接时被拦截并给出提示',
-  prevented && els.toast.textContent === I.t('link.soon'),
-  els.toast.textContent);
+if (pendingLinks.length) {
+  check('未提供地址的链接初始化后标记为待提供',
+    pendingLinks.every(l => l.attributes['data-page-pending'] === '1'),
+    pendingLinks.map(l => l.attributes['data-page-pending']));
+  check('预留链接带有“稍后提供”的提示文字',
+    pendingLinks[0].attributes.title === I.t('link.soon'), pendingLinks[0].attributes.title);
 
-// 15) 填上地址后链接正常放行
-global.SetuPages.download = 'download.html';
-prevented = false;
-els.toast.textContent = '';
-documentStub.dispatch('click', {
-  target: pendingLinks[0],
-  preventDefault() { prevented = true; }
-});
-check('填上地址后点击不再被拦截', prevented === false && els.toast.textContent === '');
-global.SetuPages.download = '';
+  let prevented = false;
+  documentStub.dispatch('click', {
+    target: pendingLinks[0],
+    preventDefault() { prevented = true; }
+  });
+  check('点击待提供的链接时被拦截并给出提示',
+    prevented && els.toast.textContent === I.t('link.soon'),
+    els.toast.textContent);
+
+  // 15) 填上地址后链接正常放行
+  global.SetuPages[pendingKeys[0]] = 'download.html';
+  prevented = false;
+  els.toast.textContent = '';
+  documentStub.dispatch('click', {
+    target: pendingLinks[0],
+    preventDefault() { prevented = true; }
+  });
+  check('填上地址后点击不再被拦截', prevented === false && els.toast.textContent === '');
+  global.SetuPages[pendingKeys[0]] = '';
+} else {
+  check('所有预留链接都已提供地址，不再有待提供的提示',
+    pageLinks.every(l => !l.attributes['data-page-pending']));
+}
 
 console.log(`\n${total - failed}/${total} 通过`);
 process.exit(failed ? 1 : 0);
