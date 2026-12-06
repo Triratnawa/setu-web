@@ -211,6 +211,21 @@ check("readme.html 沿用站点版面（hero + section-head + 每章一张 panel
       (readme_html.count('class="section-head"'),
        readme_html.count('class="panel readme-doc readme-chapter"')))
 
+toc_blocks = re.findall(r'<nav class="panel readme-doc readme-toc".*?</nav>',
+                        readme_html, re.S)
+check("readme.html 中英文各有一份目录，条目覆盖各章",
+      len(toc_blocks) == 2 and all(b.count("<li>") >= 15 for b in toc_blocks),
+      [b.count("<li>") for b in toc_blocks])
+
+check("readme.html 目录链接都能落到正文锚点",
+      all(('id="%s"' % href) in readme_html
+          for href in re.findall(r'readme-toc.*?<a href="#([^"]+)"', readme_html, re.S)),
+      re.findall(r'readme-toc.*?<a href="#([^"]+)"', readme_html, re.S)[:3])
+
+check("readme.html 有滚动出现的回到顶部按钮",
+      'class="to-top"' in readme_html and "getElementById('to-top')" in readme_html
+      and "window.scrollY > 520" in readme_html)
+
 check("readme.html 无残留 Markdown 标记",
       "**" not in readme_html and "](" not in readme_html)
 

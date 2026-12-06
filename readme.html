@@ -59,6 +59,25 @@
 </section>
 <section class="section wrap">
 <div class="section-head"><h2 id="中文">中文</h2><span class="divider"></span></div>
+<nav class="panel readme-doc readme-toc" aria-label="目录"><p class="readme-toc-title">目录</p><ol>
+<li><a href="#一这是什么">一、这是什么</a></li>
+<li><a href="#二主要特性">二、主要特性</a></li>
+<li><a href="#三与同类工具的比较">三、与同类工具的比较</a></li>
+<li><a href="#四默认规则的设计">四、默认规则的设计</a></li>
+<li><a href="#五启动与退出">五、启动与退出</a></li>
+<li><a href="#六开启-停用转换切换输出模式">六、开启 / 停用转换、切换输出模式</a></li>
+<li><a href="#七转换规则速查">七、转换规则速查</a></li>
+<li><a href="#八iso-15919-覆盖自检">八、ISO 15919 覆盖自检</a></li>
+<li><a href="#九天城文输出模式">九、天城文输出模式</a></li>
+<li><a href="#十选中文本自动转写">十、选中文本自动转写</a></li>
+<li><a href="#十一设置面板与规则编辑器">十一、设置面板与规则编辑器</a></li>
+<li><a href="#十二工作原理">十二、工作原理</a></li>
+<li><a href="#十三常见问题faq">十三、常见问题（FAQ）</a></li>
+<li><a href="#十四文件清单">十四、文件清单</a></li>
+<li><a href="#十五已知限制">十五、已知限制</a></li>
+<li><a href="#十六真实用户反馈及改进">十六、真实用户反馈及改进</a></li>
+<li><a href="#十七致谢与来源">十七、致谢与来源</a></li>
+</ol></nav>
 <article class="panel readme-doc readme-chapter">
 <h3 id="一这是什么">一、这是什么</h3>
 <p>梵桥 Setu 是一个常驻 Windows 的轻量梵语输入助手。你把键盘留在英文（拉丁字母）状态，它就按你熟悉的转写习惯，把键入的字母序列即时换成<strong>罗马字</strong>（IAST 与 ISO 15919 两种规范）或<strong>天城文</strong>，直接写进当前正在使用的程序——Word、浏览器、VS Code、终端都可以。</p>
@@ -101,9 +120,9 @@
 <article class="panel readme-doc readme-chapter">
 <h3 id="四默认规则的设计">四、默认规则的设计</h3>
 <p>默认键位按符号的形态与位置成组：先把标记分成“点”与“其他符号”，再看它加在下方还是上方；长音则把同一个字母写两遍。规则存在 <code>rules.json</code>（由图形界面维护），出厂基线是同目录的 <code>rules.default.json</code>。</p>
-<div class="doc-table"><table><thead><tr><th style="text-align:left">记号</th><th style="text-align:left">引导键</th><th style="text-align:left">覆盖的字母</th></tr></thead><tbody><tr><td style="text-align:left">下加点</td><td style="text-align:left">前置单句点 <code>.</code></td><td style="text-align:left">ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ</td></tr><tr><td style="text-align:left">下加点 + 双写</td><td style="text-align:left"><code>.</code> 后接双写</td><td style="text-align:left">ṝ ḹ（<code>.rr</code>、<code>.ll</code>）</td></tr><tr><td style="text-align:left">上加点</td><td style="text-align:left">前置双句点 <code>..</code></td><td style="text-align:left">ṅ ṁ</td></tr><tr><td style="text-align:left">下加其他符号</td><td style="text-align:left">前置单逗号 <code>,</code></td><td style="text-align:left">r̥ l̥ ḫ ẖ</td></tr><tr><td style="text-align:left">下加其他符号 + 双写</td><td style="text-align:left"><code>,</code> 后接双写</td><td style="text-align:left">r̥̄ l̥̄（<code>,rr</code>、<code>,ll</code>）</td></tr><tr><td style="text-align:left">上加其他符号</td><td style="text-align:left">前置双逗号 <code>,,</code></td><td style="text-align:left">ñ ś m̐</td></tr><tr><td style="text-align:left">长音</td><td style="text-align:left">双写字母</td><td style="text-align:left">ā ī ū ē ō</td></tr></tbody></table></div>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">记号</th><th style="text-align:left">引导键</th><th style="text-align:left">覆盖的字母</th></tr></thead><tbody><tr><td style="text-align:left">下加点</td><td style="text-align:left">前置单句点 <code>.</code></td><td style="text-align:left">ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ</td></tr><tr><td style="text-align:left">下加点 + 双写</td><td style="text-align:left"><code>.</code> 后接双写</td><td style="text-align:left">ṝ ḹ</td></tr><tr><td style="text-align:left">上加点</td><td style="text-align:left">前置双句点 <code>..</code></td><td style="text-align:left">ṅ ṁ</td></tr><tr><td style="text-align:left">下加其他符号</td><td style="text-align:left">前置单逗号 <code>,</code></td><td style="text-align:left">r̥ l̥ ḫ ẖ</td></tr><tr><td style="text-align:left">下加其他符号 + 双写</td><td style="text-align:left"><code>,</code> 后接双写</td><td style="text-align:left">r̥̄ l̥̄</td></tr><tr><td style="text-align:left">上加其他符号</td><td style="text-align:left">前置双逗号 <code>,,</code></td><td style="text-align:left">ñ ś m̐</td></tr><tr><td style="text-align:left">长音</td><td style="text-align:left">双写字母</td><td style="text-align:left">ā ī ū ē ō</td></tr></tbody></table></div>
 <p>引导键可以继续“套”在长音上，前缀不变：<code>.rr</code> → ṝ、<code>.ll</code> → ḹ（下加点 + 双写），<code>,rr</code> → r̥̄、<code>,ll</code> → l̥̄（下加其他符号 + 双写）。</p>
-<p>两个 <code>h</code> 的连声变体归在“下加其他符号”一组、用逗号引导：<code>,h</code> → ḫ（upadhmanīya）、<code>,hh</code> → ẖ（jihvāmūlīya）。<strong>整套规则唯一的例外是 jihvāmūlīya 的双写</strong>——多写一个 <code>h</code> 只为与 upadhmanīya 区分，<strong>不代表长音</strong>。（<code>h</code> 的下加点位置已由 visarga <code>ḥ</code>，即 <code>.h</code>，占用，因此这一组不会写成 <code>.h</code>。）</p>
+<p>两个 <code>h</code> 的连声变体归在“下加其他符号”一组、用逗号引导：<code>,h</code> → ḫ（upadhmanīya）、<code>,hh</code> → ẖ（jihvāmūlīya）。<strong>整套规则唯一的例外是 jihvāmūlīya 的双写</strong>——多写一个 <code>h</code> 只为与 upadhmanīya 区分，<strong>不代表长音</strong>。</p>
 <p>本程序在此之上提供的功能：</p>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">功能</th><th style="text-align:left">内容</th></tr></thead><tbody><tr><td style="text-align:left">第二种输出</td><td style="text-align:left">同一套键位可直接输出天城文</td></tr><tr><td style="text-align:left">吠陀符号</td><td style="text-align:left"><code>,h</code> → <code>ḫ</code>（upadhmanīya，天城文 <code>ᳶ</code>）、<code>,hh</code> → <code>ẖ</code>（jihvāmūlīya，天城文 <code>ᳵ</code>）</td></tr><tr><td style="text-align:left">标点与符号</td><td style="text-align:left">avagraha <code>'</code> → <code>ऽ</code>、daṇḍa <code>|</code> <code>||</code> → <code>।</code> <code>॥</code>、candrabindu <code>,,m</code> → <code>ँ</code>、天城文数字 <code>०-९</code></td></tr><tr><td style="text-align:left">ISO 15919 补齐</td><td style="text-align:left">按 ISO 15919 的梵语字母表逐项核对（<code>python -m iast.iso15919_check</code>），组合符号与 IAST 的下加点写法分开处理</td></tr><tr><td style="text-align:left">可编辑性</td><td style="text-align:left">规则是可编辑、可版本管理的纯文本，并附带图形化编辑器与自动备份</td></tr><tr><td style="text-align:left">前缀消歧</td><td style="text-align:left"><code>.r</code> / <code>.rr</code>、<code>,r</code> / <code>,rr</code>、<code>,h</code> / <code>,hh</code> 这类前缀重叠序列会自动等待下一键，避免误转</td></tr></tbody></table></div>
 <p><strong>前缀消歧不是写死给内置规则的</strong>：引擎每次都按“当前规则集”重新计算谁有资格等待下一键，所以你自己新增或修改的规则同样参与——例如新增 <code>qq</code> 与 <code>qqq</code> 两条后，输入 <code>qq</code> 会先等待，再按第三个键决定走 <code>qqq</code>、按空格则冲账为 <code>qq</code> 的结果；把 <code>qqq</code> 删掉，<code>qq</code> 立刻变成立即转换。</p>
@@ -150,7 +169,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <h4 id="5-下加其他符号-长音前置逗号-双写">5. 下加其他符号 + 长音（前置逗号 + 双写）</h4>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,rr</code></td><td style="text-align:left">r̥̄</td><td style="text-align:left"><code>,ll</code></td><td style="text-align:left">l̥̄</td></tr></tbody></table></div>
 <h4 id="6-吠陀-h-变体前置逗号-h-双写-h">6. 吠陀 h 变体（前置逗号 + h / 双写 h）</h4>
-<p><code>h</code> 的下加点位置已被 visarga <code>ḥ</code>（<code>.h</code>）占掉，两个连声变体因此归到“下加其他符号”一组、用逗号引导；jihvāmūlīya 多写一个 <code>h</code> 与 upadhmanīya 区分。这层双写<strong>不代表长音</strong>。</p>
+<p><code>,h</code> → ḫ（upadhmanīya，天城文 <code>ᳶ</code>）、<code>,hh</code> → ẖ（jihvāmūlīya，天城文 <code>ᳵ</code>）：jihvāmūlīya 多写一个 <code>h</code> 与 upadhmanīya 区分，这层双写<strong>不代表长音</strong>。</p>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">天城文</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>,h</code></td><td style="text-align:left">ḫ</td><td style="text-align:left">ᳶ</td><td style="text-align:left">upadhmanīya（出现在 प / फ 前）</td></tr><tr><td style="text-align:left"><code>,hh</code></td><td style="text-align:left">ẖ</td><td style="text-align:left">ᳵ</td><td style="text-align:left">jihvāmūlīya（出现在 क / ख 前）</td></tr></tbody></table></div>
 <h4 id="7-上加其他符号两个前置逗号">7. 上加其他符号（两个前置逗号 <code>,,</code>）</h4>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,,n</code></td><td style="text-align:left">ñ</td><td style="text-align:left"><code>,,s</code></td><td style="text-align:left">ś</td><td style="text-align:left"><code>,,m</code></td><td style="text-align:left">m̐</td></tr></tbody></table></div>
@@ -358,6 +377,25 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 </section>
 <section class="section wrap">
 <div class="section-head"><h2 id="english">English</h2><span class="divider"></span></div>
+<nav class="panel readme-doc readme-toc" aria-label="Contents"><p class="readme-toc-title">Contents</p><ol>
+<li><a href="#1-what-this-is">1. What this is</a></li>
+<li><a href="#2-highlights">2. Highlights</a></li>
+<li><a href="#3-how-it-compares-with-similar-tools">3. How it compares with similar tools</a></li>
+<li><a href="#4-how-the-default-rules-are-designed">4. How the default rules are designed</a></li>
+<li><a href="#5-starting-and-quitting">5. Starting and quitting</a></li>
+<li><a href="#6-enabling-pausing-conversion-switching-output-mode">6. Enabling / pausing conversion, switching output mode</a></li>
+<li><a href="#7-conversion-rules-at-a-glance">7. Conversion rules at a glance</a></li>
+<li><a href="#8-iso-15919-coverage-self-check">8. ISO 15919 coverage self-check</a></li>
+<li><a href="#9-devanagari-output-mode">9. Devanagari output mode</a></li>
+<li><a href="#10-auto-transcribe-the-selection">10. Auto-transcribe the selection</a></li>
+<li><a href="#11-settings-panel-and-rule-editor">11. Settings panel and rule editor</a></li>
+<li><a href="#12-how-it-works">12. How it works</a></li>
+<li><a href="#13-faq">13. FAQ</a></li>
+<li><a href="#14-file-list">14. File list</a></li>
+<li><a href="#15-known-limitations">15. Known limitations</a></li>
+<li><a href="#16-real-user-feedback-and-what-we-changed">16. Real user feedback and what we changed</a></li>
+<li><a href="#17-credits-and-sources">17. Credits and sources</a></li>
+</ol></nav>
 <article class="panel readme-doc readme-chapter">
 <h3 id="1-what-this-is">1. What this is</h3>
 <p>梵桥 Setu is a lightweight Sanskrit input assistant that stays out of the way on Windows. You keep your keyboard in English (Latin) mode; it converts the letter sequences you type into <strong>Roman transliteration</strong> (either the IAST or the ISO 15919 convention) or <strong>Devanagari</strong>, straight into whatever program you are using — Word, a browser, VS Code, a terminal.</p>
@@ -400,9 +438,9 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <article class="panel readme-doc readme-chapter">
 <h3 id="4-how-the-default-rules-are-designed">4. How the default rules are designed</h3>
 <p>The default keys follow the form and position of each mark: first whether it is a dot or some other mark, then whether it sits below or above; a long vowel is the same letter written twice. The rules live in <code>rules.json</code> (maintained through the GUI); the factory baseline is <code>rules.default.json</code>.</p>
-<div class="doc-table"><table><thead><tr><th style="text-align:left">Mark</th><th style="text-align:left">Leading key</th><th style="text-align:left">Letters</th></tr></thead><tbody><tr><td style="text-align:left">dot below</td><td style="text-align:left">one leading period <code>.</code></td><td style="text-align:left">ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ</td></tr><tr><td style="text-align:left">dot below + doubled</td><td style="text-align:left"><code>.</code> followed by the letter twice</td><td style="text-align:left">ṝ ḹ (<code>.rr</code>, <code>.ll</code>)</td></tr><tr><td style="text-align:left">dot above</td><td style="text-align:left">two leading periods <code>..</code></td><td style="text-align:left">ṅ ṁ</td></tr><tr><td style="text-align:left">other mark below</td><td style="text-align:left">one leading comma <code>,</code></td><td style="text-align:left">r̥ l̥ ḫ ẖ</td></tr><tr><td style="text-align:left">other mark below + doubled</td><td style="text-align:left"><code>,</code> followed by the letter twice</td><td style="text-align:left">r̥̄ l̥̄ (<code>,rr</code>, <code>,ll</code>)</td></tr><tr><td style="text-align:left">other mark above</td><td style="text-align:left">two leading commas <code>,,</code></td><td style="text-align:left">ñ ś m̐</td></tr><tr><td style="text-align:left">length</td><td style="text-align:left">the letter written twice</td><td style="text-align:left">ā ī ū ē ō</td></tr></tbody></table></div>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Mark</th><th style="text-align:left">Leading key</th><th style="text-align:left">Letters</th></tr></thead><tbody><tr><td style="text-align:left">dot below</td><td style="text-align:left">one leading period <code>.</code></td><td style="text-align:left">ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ</td></tr><tr><td style="text-align:left">dot below + doubled</td><td style="text-align:left"><code>.</code> followed by the letter twice</td><td style="text-align:left">ṝ ḹ</td></tr><tr><td style="text-align:left">dot above</td><td style="text-align:left">two leading periods <code>..</code></td><td style="text-align:left">ṅ ṁ</td></tr><tr><td style="text-align:left">other mark below</td><td style="text-align:left">one leading comma <code>,</code></td><td style="text-align:left">r̥ l̥ ḫ ẖ</td></tr><tr><td style="text-align:left">other mark below + doubled</td><td style="text-align:left"><code>,</code> followed by the letter twice</td><td style="text-align:left">r̥̄ l̥̄</td></tr><tr><td style="text-align:left">other mark above</td><td style="text-align:left">two leading commas <code>,,</code></td><td style="text-align:left">ñ ś m̐</td></tr><tr><td style="text-align:left">length</td><td style="text-align:left">the letter written twice</td><td style="text-align:left">ā ī ū ē ō</td></tr></tbody></table></div>
 <p>The leading keys stack on top of doubling with the prefix unchanged: <code>.rr</code> → ṝ, <code>.ll</code> → ḹ (dot below + doubling) and <code>,rr</code> → r̥̄, <code>,ll</code> → l̥̄ (other mark below + doubling).</p>
-<p>The two sandhi variants of <code>h</code> belong to the “other mark below” group and take a comma: <code>,h</code> → ḫ (upadhmanīya) and <code>,hh</code> → ẖ (jihvāmūlīya). <strong>The only exception in the whole scheme is the doubling in jihvāmūlīya</strong> — the extra <code>h</code> exists only to keep it apart from upadhmanīya and <strong>has nothing to do with length</strong>. (<code>h</code>'s dot-below slot is already taken by the visarga ḥ, i.e. <code>.h</code>, so this group never uses <code>.h</code>.)</p>
+<p>The two sandhi variants of <code>h</code> belong to the “other mark below” group and take a comma: <code>,h</code> → ḫ (upadhmanīya) and <code>,hh</code> → ẖ (jihvāmūlīya). <strong>The only exception in the whole scheme is the doubling in jihvāmūlīya</strong> — the extra <code>h</code> exists only to keep it apart from upadhmanīya and <strong>has nothing to do with length</strong>.</p>
 <p>On top of this design the program adds:</p>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">Addition</th><th style="text-align:left">What it is</th></tr></thead><tbody><tr><td style="text-align:left">A second output</td><td style="text-align:left">The same keys can emit Devanagari</td></tr><tr><td style="text-align:left">Vedic signs</td><td style="text-align:left"><code>,h</code> → <code>ḫ</code> (upadhmanīya, Devanagari <code>ᳶ</code>), <code>,hh</code> → <code>ẖ</code> (jihvāmūlīya, Devanagari <code>ᳵ</code>)</td></tr><tr><td style="text-align:left">Punctuation and signs</td><td style="text-align:left">avagraha <code>'</code> → <code>ऽ</code>, daṇḍa <code>|</code> <code>||</code> → <code>।</code> <code>॥</code>, candrabindu <code>,,m</code> → <code>ँ</code>, Devanagari digits <code>०-९</code></td></tr><tr><td style="text-align:left">ISO 15919 coverage</td><td style="text-align:left">The Sanskrit subset of ISO 15919 is checked item by item (<code>python -m iast.iso15919_check</code>); combining forms are handled separately from the IAST dot-below spellings</td></tr><tr><td style="text-align:left">Editability</td><td style="text-align:left">The rules became an editable, version-controllable text file with a graphical editor and automatic backups</td></tr><tr><td style="text-align:left">Prefix disambiguation</td><td style="text-align:left">Overlapping prefixes such as <code>.r</code> / <code>.rr</code>, <code>,r</code> / <code>,rr</code> and <code>,h</code> / <code>,hh</code> wait for one more key instead of converting too early</td></tr></tbody></table></div>
 <p><strong>Prefix disambiguation is computed from the current rule set</strong>, not hard-coded for the built-in rules: any rule you add or edit takes part at once. Add <code>qq</code> and <code>qqq</code> and typing <code>qq</code> waits for one more key (a third <code>q</code> uses <code>qqq</code>, a space flushes <code>qq</code>'s result); delete <code>qqq</code> and <code>qq</code> converts immediately again.</p>
@@ -449,7 +487,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 <h4 id="5-other-marks-below-plus-length-leading-comma-doubling">5. Other marks below plus length (leading comma + doubling)</h4>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,rr</code></td><td style="text-align:left">r̥̄</td><td style="text-align:left"><code>,ll</code></td><td style="text-align:left">l̥̄</td></tr></tbody></table></div>
 <h4 id="6-vedic-h-variants-leading-comma-h-doubled-h">6. Vedic h-variants (leading comma + h / doubled h)</h4>
-<p><code>h</code> already spends its dot-below slot on the visarga ḥ (<code>.h</code>), so the two sandhi variants join the “other mark below” group and take a comma; jihvāmūlīya doubles the <code>h</code> to keep the two apart. This doubling is <strong>not</strong> length.</p>
+<p><code>,h</code> → ḫ (upadhmanīya, Devanagari <code>ᳶ</code>) and <code>,hh</code> → ẖ (jihvāmūlīya, <code>ᳵ</code>): jihvāmūlīya doubles the <code>h</code> to keep the two apart, and this doubling is <strong>not</strong> length.</p>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Devanagari</th><th style="text-align:left">Notes</th></tr></thead><tbody><tr><td style="text-align:left"><code>,h</code></td><td style="text-align:left">ḫ</td><td style="text-align:left">ᳶ</td><td style="text-align:left">upadhmanīya (before प / फ)</td></tr><tr><td style="text-align:left"><code>,hh</code></td><td style="text-align:left">ẖ</td><td style="text-align:left">ᳵ</td><td style="text-align:left">jihvāmūlīya (before क / ख)</td></tr></tbody></table></div>
 <h4 id="7-other-marks-above-two-leading-commas">7. Other marks above (two leading commas <code>,,</code>)</h4>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,,n</code></td><td style="text-align:left">ñ</td><td style="text-align:left"><code>,,s</code></td><td style="text-align:left">ś</td><td style="text-align:left"><code>,,m</code></td><td style="text-align:left">m̐</td></tr></tbody></table></div>
@@ -669,6 +707,32 @@ pythonw main.py    # silent background, no console window (quit via the tray men
     </p>
   </div>
 </footer>
+
+<button class="to-top" id="to-top" type="button"
+        aria-label="回到顶部 · Back to top" title="回到顶部 · Back to top" hidden>↑</button>
+
+<script>
+(function () {
+  var btn = document.getElementById('to-top');
+  if (!btn) { return; }
+  var reduce = !!(window.matchMedia
+                  && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function sync() {
+    if (window.scrollY > 520) {
+      btn.hidden = false;
+      btn.classList.add('is-visible');
+    } else {
+      btn.classList.remove('is-visible');
+      btn.hidden = true;
+    }
+  }
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+})();
+</script>
 
 </body>
 </html>
