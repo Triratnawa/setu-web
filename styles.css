@@ -541,8 +541,9 @@ footer p { margin: 0 0 6px; }
   table.grid .col-action { width: 12%; }
 }
 
-/* ---------- README 文档页正文（由仓库 README.md 生成） ---------- */
-.readme-hero { padding: 44px 0 4px; }
+/* ---------- README 文档页（由仓库 README.md 生成） ---------- */
+.readme-hero { padding: 46px 0 6px; }
+.readme-hero h1 { margin-bottom: 12px; }
 .readme-meta {
   font-size: 13px;
   color: var(--muted);
@@ -551,9 +552,15 @@ footer p { margin: 0 0 6px; }
   padding-left: 12px;
   border-left: 3px solid var(--line-strong);
 }
+.readme-meta + .readme-meta { margin-top: 10px; }
 .readme-jump { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 0; }
 .readme-jump span { font-size: 13px; color: var(--muted); }
-.readme-doc { max-width: 940px; }
+.readme-front { margin-top: 20px; font-size: 14px; }
+.readme-front blockquote:first-child { margin-top: 0; }
+.readme-front blockquote:last-child { margin-bottom: 0; }
+.readme-doc { max-width: none; }
+.readme-chapter { padding: 22px 26px; border-left: 4px solid rgba(191, 155, 48, 0.55); }
+.readme-chapter > h3:first-child { margin-top: 0; }
 .readme-doc > h1:first-child { margin-top: 0; }
 .readme-doc h1 {
   font-family: var(--serif);

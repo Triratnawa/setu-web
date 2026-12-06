@@ -204,6 +204,13 @@ check("readme.html 由完整手册生成（表格与代码块都已渲染）",
       and "</table>" in readme_html,
       (readme_html.count("<table>"), readme_html.count("<pre>")))
 
+check("readme.html 沿用站点版面（hero + section-head + 每章一张 panel 卡片）",
+      'class="hero wrap readme-hero"' in readme_html
+      and readme_html.count('class="section-head"') >= 2
+      and readme_html.count('class="panel readme-doc readme-chapter"') >= 30,
+      (readme_html.count('class="section-head"'),
+       readme_html.count('class="panel readme-doc readme-chapter"')))
+
 check("readme.html 无残留 Markdown 标记",
       "**" not in readme_html and "](" not in readme_html)
 
