@@ -26,7 +26,7 @@
 
       'verse.text': 'वागर्थाविव संपृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥',
       'verse.iast': 'vāgarthāviva saṃpṛktau vāgarthapratipattaye |\njagataḥ pitarau vande pārvatīparameśvarau ||',
-      'verse.gloss': '语言与义相即不离；为通晓语言与义，我礼敬世间的双亲——雪山神女与自在天。（迦梨陀娑《罗怙世系》开篇）',
+      'verse.gloss': '为通晓语言与意义，我礼敬世间的双亲——雪山神女与自在天；二位神祗相即不离，语言与意义亦如是。（迦梨陀娑《罗怙世系》开篇）',
 
       'intro.title': '这是什么',
       'intro.body1': '梵桥 Setu 是一个帮你轻松打出梵语的小工具。键盘保持在英文状态，你敲出的字母会自动变成**罗马字转写**或**天城文**——不需要安装新键盘，也不需要切换输入法。',
@@ -214,7 +214,7 @@
 
       'verse.text': 'वागर्थाविव संपृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥',
       'verse.iast': 'vāgarthāviva saṃpṛktau vāgarthapratipattaye |\njagataḥ pitarau vande pārvatīparameśvarau ||',
-      'verse.gloss': 'Words and their meaning, inseparable; to master both, I bow to the parents of the world — Pārvatī and the Supreme Lord. (Kālidāsa, Raghuvaṃśa 1.1)',
+      'verse.gloss': 'To master words and their meaning, I bow to the parents of the world — Pārvatī and the Supreme Lord; the two are inseparable, and so are words and their meaning. (Kālidāsa, Raghuvaṃśa 1.1)',
 
       'intro.title': 'What this is',
       'intro.body1': '梵桥 Setu is a small tool that makes typing Sanskrit easy. Keep your keyboard in English and the letters you type turn into **Roman transliteration** or **Devanagari** — no new keyboard to install, no input method to switch.',
