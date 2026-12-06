@@ -184,7 +184,7 @@ a:hover { color: var(--saffron); }
   margin: 0 0 8px;
   white-space: pre-line;
 }
-.verse-gloss { font-size: 13.5px; color: #c3b393; margin: 0; }
+.verse-gloss { font-size: 13.5px; color: #c3b393; margin: 0; white-space: pre-line; }
 
 /* ---------- 分区 ---------- */
 .section { padding: 44px 0; }
@@ -235,6 +235,12 @@ a:hover { color: var(--saffron); }
 }
 .name-origin h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 17px; color: var(--indigo); }
 .name-origin p { margin: 0; font-size: 14.5px; color: #4a3626; }
+.name-origin p.name-credit {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
 
 /* ---------- 优点 ---------- */
 .adv-grid {

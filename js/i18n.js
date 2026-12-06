@@ -23,6 +23,7 @@
       'hero.cta2': '看看它的特性',
       'hero.nameTitle': '名字的来历',
       'hero.nameBody': '「梵桥」取意梵语与拉丁字母之间的一座桥。英文名 Setu 是梵语 सेतु 的转写，意为「桥」——罗摩桥（Rama Setu）在《罗摩衍那》中连接印度与楞伽，这个小工具则连接两种书写。',
+      'hero.developer': '本工具由【署名占位】开发。',
 
       'verse.text': 'वागर्थाविव संपृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥',
       'verse.iast': 'vāgarthāviva saṃpṛktau vāgarthapratipattaye |\njagataḥ pitarau vande pārvatīparameśvarau ||',
@@ -102,6 +103,7 @@
 
       'rules.title': '自定义你的按键',
       'rules.lead': '哪一组按键不合你的习惯，就在下面改掉它。改动只保存在你自己的浏览器里，不会上传；点「恢复默认规则」随时可以重来。',
+      'rules.note': '默认按键按加点位置与长音排布，全部可以改。',
       'rules.col.seq': '按键组合',
       'rules.col.result': '得到',
       'rules.col.deva': '天城文',
@@ -135,11 +137,10 @@
       'link.short.log': '日志',
       'link.soon': '链接稍后提供',
       'links.title': '相关资料',
-      'links.note': 'AI 协作日志已经可以打开；桌面版下载与使用手册还在整理，链接稍后补上。',
+      'links.note': '桌面版下载、使用手册与 AI 协作日志都已就绪。',
 
       'foot.title': '关于这个页面',
       'foot.body': '本页只演示转换与改键位。真正「写进任何程序」的是桌面版：它在任何窗口里都能用，还能把你选中的文字就地换写。',
-      'foot.rules': '默认按键按加点位置与长音排布，全部可以改。',
       'foot.credit': '代码与文档在 DeepSeek-V41-Flash 与 DeepSeek Harness 协助下编写。',
       'foot.engine': '本页与桌面版使用同一套转换逻辑，结果逐字一致。',
       'foot.attribution': '（署名占位 · Attribution placeholder）',
@@ -211,10 +212,11 @@
       'hero.cta2': 'See what it does',
       'hero.nameTitle': 'Where the name comes from',
       'hero.nameBody': '梵桥 means a bridge for Sanskrit. The English name Setu is the transliteration of Sanskrit सेतु, “bridge”: Rama Setu links India and Laṅkā in the Rāmāyaṇa, and this little tool links two ways of writing.',
+      'hero.developer': 'Developed by [Attribution placeholder].',
 
       'verse.text': 'वागर्थाविव संपृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥',
       'verse.iast': 'vāgarthāviva saṃpṛktau vāgarthapratipattaye |\njagataḥ pitarau vande pārvatīparameśvarau ||',
-      'verse.gloss': 'To master words and their meaning, I bow to the parents of the world — Pārvatī and the Supreme Lord; the two are inseparable, and so are words and their meaning. (Kālidāsa, Raghuvaṃśa 1.1)',
+      'verse.gloss': 'To master words and their meaning, I bow to the parents of the world — Pārvatī and the Supreme Lord;\nthe two are inseparable, and so are words and their meaning. (Kālidāsa, Raghuvaṃśa 1.1)',
 
       'intro.title': 'What this is',
       'intro.body1': '梵桥 Setu is a small tool that makes typing Sanskrit easy. Keep your keyboard in English and the letters you type turn into **Roman transliteration** or **Devanagari** — no new keyboard to install, no input method to switch.',
@@ -290,6 +292,7 @@
 
       'rules.title': 'Make the keys your own',
       'rules.lead': 'If a combination does not suit you, change it below. Your edits stay in your own browser and are never uploaded; “Restore default rules” starts over at any time.',
+      'rules.note': 'The default keys follow where each mark sits — and every one can be changed.',
       'rules.col.seq': 'Keys',
       'rules.col.result': 'Result',
       'rules.col.deva': 'Devanagari',
@@ -323,11 +326,10 @@
       'link.short.log': 'Log',
       'link.soon': 'Link coming soon',
       'links.title': 'Resources',
-      'links.note': 'The AI collaboration log is ready to open; the desktop download and the manual are still being prepared, with links to follow.',
+      'links.note': 'The desktop download, the manual and the AI collaboration log are all ready to open.',
 
       'foot.title': 'About this page',
       'foot.body': 'This page shows conversion and key editing. Writing into any program is what the desktop version does: it works in every window, and it can rewrite a selection in place.',
-      'foot.rules': 'The default keys follow where each mark sits — and every one can be changed.',
       'foot.credit': 'Code and documentation were written with the help of DeepSeek-V41-Flash and DeepSeek Harness.',
       'foot.engine': 'This page and the desktop version share the same conversion, character for character.',
       'foot.attribution': '(Attribution placeholder)',
