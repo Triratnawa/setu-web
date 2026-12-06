@@ -23,7 +23,7 @@
       'hero.cta2': '看看它的特性',
       'hero.nameTitle': '名字的来历',
       'hero.nameBody': '「梵桥」取意梵语与拉丁字母之间的一座桥。英文名 Setu 是梵语 सेतु 的转写，意为「桥」——罗摩桥（Rama Setu）在《罗摩衍那》中连接印度与楞伽，这个小工具则连接两种书写。',
-      'intro.developer': '本工具由【署名占位】开发。',
+      'intro.developer': '本工具由YANG Huaizhe开发。',
 
       'verse.text': 'वागर्थाविव संपृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥',
       'verse.iast': 'vāgarthāviva saṃpṛktau vāgarthapratipattaye |\njagataḥ pitarau vande pārvatīparameśvarau ||',
@@ -141,7 +141,7 @@
       'foot.body': '本页只演示转换与改键位。真正「写进任何程序」的是桌面版：它在任何窗口里都能用，还能把你选中的文字就地换写。',
       'foot.credit': '代码与文档在 DeepSeek-V41-Flash 与 DeepSeek Harness 协助下编写。',
       'foot.engine': '本页与桌面版使用同一套转换逻辑，结果逐字一致。',
-      'foot.attribution': '（署名占位 · Attribution placeholder）',
+      'foot.attribution': '<strong>YANG Huaizhe</strong><br><br><strong>YANG Huaizhe</strong>',
       /* ---- 协作日志页（ai-log.html）：与首页共用语言开关 ---- */
       'log.doc.title': '梵桥 Setu —— AI 协作日志',
       'log.back': '← 回到首页',
@@ -210,7 +210,7 @@
       'hero.cta2': 'See what it does',
       'hero.nameTitle': 'Where the name comes from',
       'hero.nameBody': '梵桥 means a bridge for Sanskrit. The English name Setu is the transliteration of Sanskrit सेतु, “bridge”: Rama Setu links India and Laṅkā in the Rāmāyaṇa, and this little tool links two ways of writing.',
-      'intro.developer': 'Developed by [Attribution placeholder].',
+      'intro.developer': 'Developed by YANG Huaizhe.',
 
       'verse.text': 'वागर्थाविव संपृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥',
       'verse.iast': 'vāgarthāviva saṃpṛktau vāgarthapratipattaye |\njagataḥ pitarau vande pārvatīparameśvarau ||',
@@ -329,7 +329,7 @@
       'foot.body': 'This page shows conversion and key editing. Writing into any program is what the desktop version does: it works in every window, and it can rewrite a selection in place.',
       'foot.credit': 'Code and documentation were written with the help of DeepSeek-V41-Flash and DeepSeek Harness.',
       'foot.engine': 'This page and the desktop version share the same conversion, character for character.',
-      'foot.attribution': '(Attribution placeholder)',
+      'foot.attribution': '<strong>YANG Huaizhe</strong><br><br><strong>YANG Huaizhe</strong>',
       /* ---- AI-log page (ai-log.html): shares the language switch with the home page ---- */
       'log.doc.title': 'Setu — AI collaboration log',
       'log.back': '← Back to the page',

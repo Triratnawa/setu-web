@@ -229,8 +229,8 @@ check("readme.html 有滚动出现的回到顶部按钮",
 check("readme.html 无残留 Markdown 标记",
       "**" not in readme_html and "](" not in readme_html)
 
-check("readme.html 保留署名占位",
-      "Attribution placeholder" in readme_html)
+check("readme.html 保留署名与说明区（.readme-front）",
+      "readme-front" in readme_html and "<blockquote>" in readme_html)
 
 check("readme.html 链回首页与协作日志",
       'href="index.html"' in readme_html and 'href="ai-log.html"' in readme_html)
