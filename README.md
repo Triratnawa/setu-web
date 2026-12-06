@@ -6,6 +6,8 @@
 本仓库是「梵桥 Setu」（梵语输入助手）的**网页试用页**，纯静态、无后端、无追踪脚本：
 加载之后不再发出任何网络请求，不上传任何文字，改过的按键只存在你自己的浏览器里。
 
+在线地址：<https://triratnawa.github.io/setu-web/>（试用页、`readme.html`、`ai-log.html`）
+
 桌面版（任意程序里直接打梵语、鼠标拖选就地换写）在另一个仓库：**`setu`**。
 
 ---
@@ -13,6 +15,8 @@
 This repository is the **browser demo** of *Setu* (梵桥), a Sanskrit input assistant.
 It is a plain static page: no backend, no analytics, no tracking — after the page loads it
 makes no network requests, uploads no text, and your edited keys stay in your own browser.
+
+Live site: <https://triratnawa.github.io/setu-web/> (demo, `readme.html`, `ai-log.html`)
 
 The desktop app (type Sanskrit in any program, rewrite a mouse selection in place) lives in
 the **`setu`** repository.

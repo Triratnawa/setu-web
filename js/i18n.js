@@ -222,7 +222,7 @@
 
       'adv.title': 'Features',
       'adv.lead': 'Here are its main strengths — the ones you can try on this page come first.',
-      'adv.note': 'Items marked “desktop” need the Windows program; everything else you can try on this page.',
+      'adv.note': 'Items marked “desktop” need the desktop app; everything else you can try on this page.',
       'adv.tag': 'desktop',
 
       'adv.1.title': 'Two ways of writing',
@@ -240,7 +240,7 @@
       'adv.7.title': 'Sanskrit in any program',
       'adv.7.body': 'No keyboard to install and no input method to change: type Sanskrit straight into Word, a browser, VS Code or a terminal.',
       'adv.8.title': 'Small and offline',
-      'adv.8.body': 'The desktop app is a small program you open and leave running in the tray; it runs entirely offline — no network, no account, and no text ever leaves the machine.',
+      'adv.8.body': 'The desktop app is small: open it once and it stays in the tray; it runs entirely offline — no network, no account, and no text ever leaves the machine.',
 
       'try.title': 'Try it',
       'try.lead': 'Just type in the box below. Letters that match a rule become Sanskrit, everything else stays as you typed it. You can also select some text with the mouse and press Backspace to delete it.',
@@ -314,7 +314,7 @@
       'status.overridden': 'Not used',
       'letters.title': 'Common letters',
 
-      'link.download': 'Download the app',
+      'link.download': 'Download the desktop app',
       'link.readme': 'Read the manual',
       'link.log': 'AI collaboration log',
       'link.short.download': 'Download',
