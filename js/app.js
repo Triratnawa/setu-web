@@ -641,6 +641,8 @@
   /* ---------------- 文案应用 ---------------- */
   function formatHtml(text) {
     var out = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    /* 只放行少数几个无属性的行内标签（署名块要用 <strong>/<br>），其余一律转义 */
+    out = out.replace(/&lt;(\/?)(strong|b|em|i|br)&gt;/gi, '<$1$2>');
     out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener">$1</a>');

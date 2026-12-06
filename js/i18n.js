@@ -141,7 +141,7 @@
       'foot.body': '本页只演示转换与改键位。真正「写进任何程序」的是桌面版：它在任何窗口里都能用，还能把你选中的文字就地换写。',
       'foot.credit': '代码与文档在 DeepSeek-V41-Flash 与 DeepSeek Harness 协助下编写。',
       'foot.engine': '本页与桌面版使用同一套转换逻辑，结果逐字一致。',
-      'foot.attribution': '<strong>YANG Huaizhe</strong><br><br><strong>YANG Huaizhe</strong>',
+      'foot.attribution': '<strong>YANG Huaizhe</strong>',
       /* ---- 协作日志页（ai-log.html）：与首页共用语言开关 ---- */
       'log.doc.title': '梵桥 Setu —— AI 协作日志',
       'log.back': '← 回到首页',
@@ -329,7 +329,7 @@
       'foot.body': 'This page shows conversion and key editing. Writing into any program is what the desktop version does: it works in every window, and it can rewrite a selection in place.',
       'foot.credit': 'Code and documentation were written with the help of DeepSeek-V41-Flash and DeepSeek Harness.',
       'foot.engine': 'This page and the desktop version share the same conversion, character for character.',
-      'foot.attribution': '<strong>YANG Huaizhe</strong><br><br><strong>YANG Huaizhe</strong>',
+      'foot.attribution': '<strong>YANG Huaizhe</strong>',
       /* ---- AI-log page (ai-log.html): shares the language switch with the home page ---- */
       'log.doc.title': 'Setu — AI collaboration log',
       'log.back': '← Back to the page',
