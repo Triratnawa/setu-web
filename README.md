@@ -27,17 +27,20 @@ the **`setu`** repository.
 
 ## 与桌面版保持一致 / Staying in sync
 
-前端默认规则 `js/rules-data.js` 与一致性向量 `test/vectors.json` 都由**桌面仓库**的
-`tools/gen_vectors.py` 从 `rules.json` 生成（`rules.json` 在本仓库留一份镜像，供静态检查比对）。
-本页的 `readme.html` 也是生成的：由桌面仓库的 `tools/build_readme_html.py` 从仓库 `README.md`
-渲染而来（页面顶部保留指向仓库 README.md 的链接），改手册请改 README.md 后重新生成。
+本仓库只放**可部署的静态产物**。其中三个文件是生成出来的，已随仓库提交：
 
-```bash
-# 在桌面仓库（setu/）目录下执行，产物写入同级的 setu-web/
-python tools/gen_vectors.py --rules   # 只更新 js/rules-data.js
-python tools/gen_vectors.py           # 同时重算 test/vectors.json 的全部期望值
-python tools/build_readme_html.py     # 重新生成 readme.html
-```
+| 文件 | 生成方式 |
+|---|---|
+| `js/rules-data.js` | 由桌面版 `rules.json` 生成（`rules.json` 在本仓库留一份镜像，供静态检查比对） |
+| `test/vectors.json` | 由同一套规则按固定按键序列重算出的逐字对拍向量 |
+| `readme.html` | 由桌面仓库的 `README.md` 渲染成的完整版手册（页面顶部保留指向仓库 README.md 的链接） |
+
+生成这三个文件的脚本属于**开发工具，不随任何仓库分发**。要改规则或改手册时：先改桌面仓库的
+`rules.json` / `README.md`，再由维护者在本地重新生成、提交到本仓库。不要直接手改生成文件。
+
+The three generated files are committed here as deployable artifacts; the scripts that produce them
+are development-only and are not distributed. Change `rules.json` / `README.md` in the desktop
+repository first, then regenerate locally and commit the result here — never edit them by hand.
 
 检查 / Checks：
 

@@ -1,4 +1,4 @@
-/* 默认转换规则（与桌面版 rules.default.json 一致，由 web/test/gen_vectors.py 生成）。
+/* 默认转换规则（与桌面版 rules.default.json 一致，由开发脚本从 rules.json 生成）。
  * 浏览器内可增删改，改动存在 localStorage，不会回写本文件。 */
 (function (root) {
   'use strict';

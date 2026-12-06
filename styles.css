@@ -541,7 +541,7 @@ footer p { margin: 0 0 6px; }
   table.grid .col-action { width: 12%; }
 }
 
-/* ---------- README 文档页正文（由 tools/build_readme_html.py 生成的 HTML） ---------- */
+/* ---------- README 文档页正文（由仓库 README.md 生成） ---------- */
 .readme-hero { padding: 44px 0 4px; }
 .readme-meta {
   font-size: 13px;
