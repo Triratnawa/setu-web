@@ -4,96 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>梵桥 Setu —— README</title>
-<meta name="description" content="梵桥 Setu 的 README：目标用户与实际问题、使用方法与快捷键、AI 工具与人工分工、真实用户反馈与相应改进，中英双语。">
+<meta name="description" content="梵桥 Setu 的完整 README（中英双语）：这是什么、主要特性、规则设计、使用方法、快捷键、FAQ、文件清单、已知限制与用户反馈。">
 <link rel="canonical" href="https://triratnawa.github.io/setu-web/readme.html">
 <link rel="stylesheet" href="styles.css">
-<style>
-  .readme-hero { padding: 44px 0 4px; }
-  .readme-hero h1 { margin-bottom: 10px; }
-  .readme-meta {
-    font-size: 13px;
-    color: var(--muted);
-    max-width: 760px;
-    margin: 0;
-    padding-left: 12px;
-    border-left: 3px solid var(--line-strong);
-  }
-  .readme-placeholder {
-    margin: 16px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-    border-top: 1px dashed var(--line-strong);
-    padding-top: 10px;
-  }
-  .readme-jump { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 0; }
-  .readme-jump span { font-size: 13px; color: var(--muted); }
-
-  .readme h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 0 0 14px;
-    font-family: var(--serif);
-    font-size: 26px;
-    color: var(--indigo);
-  }
-  .readme h2 .lang-tag {
-    font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    padding: 2px 10px;
-  }
-  .readme h3 {
-    margin: 26px 0 10px;
-    font-family: var(--serif);
-    font-size: 19px;
-    color: var(--terracotta);
-  }
-  .readme .panel > h3:first-child { margin-top: 0; }
-  .readme p { margin: 0 0 12px; }
-  .readme p:last-child { margin-bottom: 0; }
-  .readme ul, .readme ol { margin: 0 0 12px; padding-left: 22px; }
-  .readme li { margin: 6px 0; }
-  .readme code {
-    font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
-    font-size: 13px;
-    background: var(--paper-deep);
-    border-radius: 5px;
-    padding: 1px 5px;
-  }
-  .readme .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", serif; }
-  .readme table.readme-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .readme table.readme-table th,
-  .readme table.readme-table td {
-    text-align: left;
-    padding: 7px 12px;
-    border-bottom: 1px solid rgba(195, 166, 120, 0.5);
-    vertical-align: top;
-  }
-  .readme table.readme-table thead th { background: var(--paper-deep); color: var(--indigo); }
-  .readme table.readme-table tbody tr:nth-child(even) { background: rgba(239, 224, 193, 0.32); }
-  .readme .feedback-item { border-left: 4px solid var(--gold); padding-left: 14px; margin: 18px 0; }
-  .readme .feedback-item h4 {
-    margin: 0 0 6px;
-    font-family: var(--serif);
-    font-size: 16.5px;
-    color: var(--indigo);
-  }
-  .readme .feedback-item .open-issue { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
-  .readme-en { border-top: 3px double var(--line-strong); }
-  .readme .link-list { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
-  .readme .link-list a { border-bottom: 1px dashed rgba(168, 67, 42, 0.5); }
-
-  @media (max-width: 640px) {
-    .readme h2 { font-size: 22px; }
-    .readme .panel { padding: 18px 16px; }
-    .readme table.readme-table th, .readme table.readme-table td { padding: 6px 8px; font-size: 13px; }
-  }
-</style>
 </head>
 <body>
 
@@ -122,8 +35,8 @@
       <a href="ai-log.html">协作日志 · Log</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="language">
-      <a href="#zh" style="padding:6px 12px;font-size:13px;color:var(--indigo);text-decoration:none;">中文</a>
-      <a href="#en" style="padding:6px 12px;font-size:13px;color:var(--indigo);text-decoration:none;border-left:1px solid var(--line-strong);">English</a>
+      <a href="#中文" style="padding:6px 12px;font-size:13px;color:var(--indigo);text-decoration:none;">中文</a>
+      <a href="#english" style="padding:6px 12px;font-size:13px;color:var(--indigo);text-decoration:none;border-left:1px solid var(--line-strong);">English</a>
     </div>
   </div>
 </header>
@@ -132,260 +45,569 @@
 
   <section class="readme-hero wrap">
     <span class="kicker">README</span>
-    <h1>梵桥 Setu —— 一页读完</h1>
     <p class="readme-meta">
-      本页内容：为谁而做、解决什么问题、怎么用、AI 工具与人工分工、真实用户反馈与相应改进。
-      完整手册见仓库的 <a href="https://github.com/Triratnawa/setu/blob/main/README.md">README.md</a>。
+      本页与仓库的 <a href="https://github.com/Triratnawa/setu/blob/main/README.md">README.md</a> 同源（由 <code>tools/build_readme_html.py</code> 从该文件生成），
+      内容为完整版手册；需要原文、提交修改或查看历史时，请到仓库里的 README.md。
     </p>
     <p class="readme-meta" style="margin-top:10px;">
-      On this page: who it is for, the problem it solves, how to use it, the AI tools and human
-      decisions behind it, and the real feedback that changed it. The full manual is
-      <a href="https://github.com/Triratnawa/setu/blob/main/README.md">README.md</a> in the repository.
+      This page is generated from <a href="https://github.com/Triratnawa/setu/blob/main/README.md">README.md</a> in the repository by
+      <code>tools/build_readme_html.py</code> and carries the complete manual; the source of truth
+      is that README.md — edit there, then regenerate this page.
     </p>
-    <p class="readme-placeholder">（署名占位 · Attribution placeholder）</p>
     <div class="readme-jump">
       <span>直达 · Jump to</span>
-      <a class="btn btn-ghost btn-small" href="#zh">中文</a>
-      <a class="btn btn-ghost btn-small" href="#en">English</a>
+      <a class="btn btn-ghost btn-small" href="#中文">中文</a>
+      <a class="btn btn-ghost btn-small" href="#english">English</a>
       <a class="btn btn-primary btn-small" href="index.html">在线试用 · Try it</a>
+      <a class="btn btn-ghost btn-small" href="https://github.com/Triratnawa/setu/blob/main/README.md">仓库 README.md · Repo</a>
     </div>
   </section>
 
-  <!-- ==================== 中文 ==================== -->
-  <section class="section wrap readme" id="zh">
-    <h2>中文说明 <span class="lang-tag">ZH</span></h2>
-
-    <div class="panel">
-      <h3>为谁做，解决什么问题</h3>
-      <p>
-        为中文母语、正在学梵语或读梵语文献的人：语言与宗教学、印度学、佛典研究、
-        跨文化翻译的学生与研究者。他们真正的困难不是“不会转写”，而是三件具体的事：
-      </p>
-      <ul>
-        <li>正文里要混排罗马字与天城文，只能靠查表、复制、拼贴，慢而且容易错；</li>
-        <li>一旦切到天城文键盘或输入法，中文输入就被打断，思路也跟着断；</li>
-        <li>天城文的连字、元音附标与词尾形态没法手搭，稍不注意就写出错形。</li>
-      </ul>
-      <p>
-        梵桥 Setu 的做法是：<strong>把键盘留在英文状态</strong>，你按平常习惯敲拉丁字母，
-        命中规则的序列会就地换成 IAST / ISO 15919 罗马字，或者直接换成天城文——
-        写进当前程序，不需要拷贝到别的工具里。
-      </p>
-    </div>
-
-    <div class="panel">
-      <h3>怎么用</h3>
-      <ol>
-        <li><strong>下载并解压</strong>桌面版（Windows；需要 Python 3）。</li>
-        <li><strong>双击 <code>Start-Setu.bat</code></strong>：托盘出现「梵」字图标，设置面板自动打开。</li>
-        <li><strong>键盘留在英文状态，直接打</strong>：<code>raama</code> → <span class="deva">राम</span>、
-            <code>k.sa</code> → <span class="deva">क्ष</span>、<code>j,,naana</code> → <span class="deva">ज्ञान</span>。</li>
-      </ol>
-      <div class="table-wrap">
-        <table class="readme-table">
-          <thead><tr><th>快捷键</th><th>作用</th></tr></thead>
-          <tbody>
-            <tr><td><code>Ctrl+Alt+I</code></td><td>启用 / 停用实时转写</td></tr>
-            <tr><td><code>Ctrl+Alt+D</code></td><td>切换输出模式（罗马字 / 天城文）</td></tr>
-            <tr><td><code>Ctrl+Alt+T</code></td><td>开关「选中文本自动转写」（默认关闭）</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>两个进阶用法</h3>
-      <ul>
-        <li><strong>改键位</strong>：设置面板 → <code>编辑规则…</code>，增删改规则并预览天城文，保存即时生效，自动保留滚动备份。</li>
-        <li><strong>拖选即转写</strong>：用鼠标选中一段天城文或罗马字，松手后原地换写；只产生一次编辑动作，按一次 <code>Ctrl+Z</code> 即可撤销。</li>
-      </ul>
-      <p>不想先装软件？<a href="index.html">在线试用版</a>用的是同一套规则与同一套渲染算法，浏览器里直接试。</p>
-    </div>
-
-    <div class="panel">
-      <h3>AI 工具与人工分工</h3>
-      <p>
-        代码与文档在 <strong>DeepSeek-V41-Flash</strong> 模型与 <strong>DeepSeek Harness</strong>
-        的协助下编写与迭代；<strong>需求取舍、键位方案、验收标准由作者人工确认</strong>。
-      </p>
-      <ul>
-        <li>人工负责：确定要做什么、改哪一处、哪种结果才算对；逐项验收每次改动。</li>
-        <li>AI 负责：按需求给出实现与测试，生成可复跑的自检脚本。</li>
-        <li>可复跑的验收：<code>python -m iast.iso15919_check</code>（ISO 15919 覆盖 67 项 + 大小写 18 项）、
-            <code>python -m iast.devanagari</code>（54 项渲染用例）、
-            <code>python -m iast.rule_store</code>、<code>python -m iast.transcribe_check</code>，
-            网页版另有 944 条逐字对拍向量。</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h3>真实用户反馈与相应改进</h3>
-      <p>
-        下面三条是收到最多的反馈。每条按「现象 → 现在的处理 → 仍未解决的边界」写；
-        引述为要点归纳，不是逐字引用。
-      </p>
-
-      <div class="feedback-item">
-        <h4>1. 组合快捷键与其他软件冲突</h4>
-        <p><strong>现象</strong>：<code>Ctrl+Alt+I</code> 被别的软件占用，按下后两边同时响应；或者反过来，本程序抢走别的软件的同名快捷键。</p>
-        <p><strong>处理</strong>：只拦截命中的那一个按键，<code>Ctrl</code>、<code>Alt</code> 照常传递，<code>Ctrl+Click</code>、<code>Ctrl+C/V</code> 不受影响；三个热键都能在设置面板用 <code>录制…</code> 换键；也可以关掉「热键命中时拦截按键」，让两边同时收到。</p>
-        <p class="open-issue">仍未解决：以管理员权限运行的程序收不到注入；少数独占键盘钩子的程序（部分游戏、远程桌面）可能先一步吃掉按键。</p>
-      </div>
-
-      <div class="feedback-item">
-        <h4>2. 快速输入时不总是转写</h4>
-        <p><strong>现象</strong>：手速极快时，个别序列没有转换，或已转出的字符顺序乱了。</p>
-        <p><strong>处理</strong>：回环保护改为「按键名 + 时效」记账，只吞本程序注入的那几个键；同时把日志写盘移出回调（每行约 427 µs → 约 10 µs），竞争窗口显著变小。</p>
-        <p class="open-issue">仍未解决：注入事件只能排到系统输入队列末尾；正常手速（中位间隔 166 ms）不会遇到，持续极快输入时偶见。</p>
-      </div>
-
-      <div class="feedback-item">
-        <h4>3. 与中文输入法冲突</h4>
-        <p><strong>现象</strong>：中文输入法组字时拼音被打断、候选词消失，或转换把组字内容切碎。</p>
-        <p><strong>处理</strong>：新增 IME 感知开关（默认关闭），从输入法转换模式的原生位读取状态，取不到时退回兼容接口；该开关同时作用于实时转换与「选中文本自动转写」。</p>
-        <p class="open-issue">仍未解决：少数新式应用无法被探测输入法状态，此时需手动用 <code>Ctrl+Alt+I</code> 停用。</p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>已知限制</h3>
-      <ul>
-        <li>仅适配 Windows；以管理员权限运行的程序收不到注入。</li>
-        <li>少数新式应用探测不到输入法状态，可手动停用转换。</li>
-        <li>Word 等富文本编辑器会把天城文字形簇当作整体回删，替换位置可能需要按一次 <code>Ctrl+Z</code> 重来；建议先在记事本或浏览器中验证。</li>
-      </ul>
-    </div>
-
-    <div class="panel links-panel">
-      <h2>相关资料</h2>
-      <ul class="link-list">
-        <li><a href="https://github.com/Triratnawa/setu">桌面版仓库</a></li>
-        <li><a href="https://github.com/Triratnawa/setu/blob/main/README.md">完整手册</a></li>
-        <li><a href="ai-log.html">AI 协作日志</a></li>
-        <li><a href="index.html">在线试用</a></li>
-        <li>许可：MIT</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ==================== English ==================== -->
-  <section class="section wrap readme readme-en" id="en">
-    <h2>README <span class="lang-tag">EN</span></h2>
-
-    <p class="readme-placeholder" style="margin-top:0;border-top:0;padding-top:0;">
-      （署名占位 · Attribution placeholder）
-    </p>
-
-    <div class="panel">
-      <h3>Who it is for, and what it solves</h3>
-      <p>
-        For people whose first language is Chinese and who learn Sanskrit or read Sanskrit texts:
-        students and researchers in language and religious studies, Indology, Buddhist studies and
-        intercultural translation. Their real difficulty is not the transliteration itself but three
-        practical things:
-      </p>
-      <ul>
-        <li>Roman and Devanagari have to sit side by side in one document, so text is looked up, copied and pasted — slow, and easy to get wrong;</li>
-        <li>switching to a Devanagari keyboard or input method interrupts Chinese input, and with it the train of thought;</li>
-        <li>conjuncts, vowel signs and word-final forms cannot be assembled by hand without mistakes.</li>
-      </ul>
-      <p>
-        Setu takes a different route: <strong>leave the keyboard in English</strong>, type Latin letters
-        as you always do, and sequences that match a rule are rewritten in place into IAST / ISO 15919
-        Roman text — or straight into Devanagari — inside whatever program you are using, with nothing
-        to copy between tools.
-      </p>
-    </div>
-
-    <div class="panel">
-      <h3>How to use it</h3>
-      <ol>
-        <li><strong>Download and unzip</strong> the desktop app (Windows; Python 3 required).</li>
-        <li><strong>Double-click <code>Start-Setu.bat</code></strong>: the tray icon appears and the settings panel opens.</li>
-        <li><strong>Keep the keyboard in English and just type</strong>: <code>raama</code> → <span class="deva">राम</span>,
-            <code>k.sa</code> → <span class="deva">क्ष</span>, <code>j,,naana</code> → <span class="deva">ज्ञान</span>.</li>
-      </ol>
-      <div class="table-wrap">
-        <table class="readme-table">
-          <thead><tr><th>Hotkey</th><th>What it does</th></tr></thead>
-          <tbody>
-            <tr><td><code>Ctrl+Alt+I</code></td><td>Enable / pause live conversion</td></tr>
-            <tr><td><code>Ctrl+Alt+D</code></td><td>Switch output mode (Roman / Devanagari)</td></tr>
-            <tr><td><code>Ctrl+Alt+T</code></td><td>Toggle auto-transcription of a selection (off by default)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Two things worth knowing</h3>
-      <ul>
-        <li><strong>Change the keys</strong>: settings panel → <code>Rule editor…</code>; add, edit or delete rules with a Devanagari preview, applied on save, with rolling backups kept.</li>
-        <li><strong>Select and rewrite</strong>: drag-select Devanagari or Roman text in any program and it is rewritten in place on release; it is a single edit, so one <code>Ctrl+Z</code> undoes it.</li>
-      </ul>
-      <p>No install needed? The <a href="index.html">browser demo</a> runs the same rules and the same rendering algorithm right here.</p>
-    </div>
-
-    <div class="panel">
-      <h3>AI tools and what people did</h3>
-      <p>
-        Code and documentation were written and iterated with the help of the <strong>DeepSeek-V41-Flash</strong>
-        model and <strong>DeepSeek Harness</strong>; the <strong>requirements, the key layout and the acceptance
-        criteria were decided and checked by the author</strong>.
-      </p>
-      <ul>
-        <li>Human: decide what to build, which part to change, what counts as correct; verify every change.</li>
-        <li>AI: implement and test each requirement, and produce self-checks that can be re-run.</li>
-        <li>Re-runnable checks: <code>python -m iast.iso15919_check</code> (67 characters + 18 case forms),
-            <code>python -m iast.devanagari</code> (54 rendering cases),
-            <code>python -m iast.rule_store</code>, <code>python -m iast.transcribe_check</code>; the web page
-            adds 944 character-by-character parity vectors.</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h3>Real user feedback and what changed</h3>
-      <p>
-        These three came up most often. Each is written as “symptom → what we did → what is still open”;
-        the wording is a summary of the points made, not a verbatim quotation.
-      </p>
-
-      <div class="feedback-item">
-        <h4>1. Hotkeys clashing with other software</h4>
-        <p><strong>Symptom</strong>: <code>Ctrl+Alt+I</code> was already used by another program, so both reacted; or Setu took the hotkey away from that program.</p>
-        <p><strong>What we did</strong>: swallow only the one key that was hit and let <code>Ctrl</code> and <code>Alt</code> pass through, so <code>Ctrl+Click</code> and <code>Ctrl+C/V</code> keep working; all three hotkeys can be re-recorded in the settings panel; the swallowing can also be turned off so both programs receive the key.</p>
-        <p class="open-issue">Still open: windows running as administrator do not receive injected keys; a few programs with exclusive keyboard hooks (some games, remote desktops) may consume the key first.</p>
-      </div>
-
-      <div class="feedback-item">
-        <h4>2. Not always converting when typing fast</h4>
-        <p><strong>Symptom</strong>: at very high typing speed, an occasional sequence was not converted, or the characters came out in the wrong order.</p>
-        <p><strong>What we did</strong>: the loop guard now accounts by key name with a time window, so only the keys this program injected are swallowed; log writing moved out of the hook callback (about 427 µs → about 10 µs per line), shrinking the race window.</p>
-        <p class="open-issue">Still open: injected events can only queue behind whatever is already pending; normal typing (median gap 166 ms) does not hit it, sustained very fast typing occasionally does.</p>
-      </div>
-
-      <div class="feedback-item">
-        <h4>3. Conflicts with Chinese input methods</h4>
-        <p><strong>Symptom</strong>: while composing with a Chinese IME, the pinyin string was interrupted, candidates vanished, or the composition got sliced up by conversions.</p>
-        <p><strong>What we did</strong>: an IME-aware switch (off by default) reads the native conversion-mode bit, falling back to the compatible API when unavailable; it pauses both live conversion and auto-transcription.</p>
-        <p class="open-issue">Still open: a few modern apps do not expose the IME state; pause conversion manually with <code>Ctrl+Alt+I</code> there.</p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>Known limitations</h3>
-      <ul>
-        <li>Windows only; windows running as administrator do not receive injected keys.</li>
-        <li>A few modern apps do not expose the IME state, so conversion must be paused by hand.</li>
-        <li>Rich-text editors such as Word delete a Devanagari cluster as one unit, so the replacement may land off by a few characters; press <code>Ctrl+Z</code> once and retry — test in Notepad or a browser first.</li>
-      </ul>
-    </div>
-
-    <div class="panel links-panel">
-      <h2>Links</h2>
-      <ul class="link-list">
-        <li><a href="https://github.com/Triratnawa/setu">Desktop repository</a></li>
-        <li><a href="https://github.com/Triratnawa/setu/blob/main/README.md">Full manual</a></li>
-        <li><a href="ai-log.html">AI collaboration log</a></li>
-        <li><a href="index.html">Browser demo</a></li>
-        <li>License: MIT</li>
-      </ul>
-    </div>
-
+  <section class="section wrap">
+    <article class="readme-doc">
+<h1 id="梵桥-setu">梵桥 Setu</h1>
+<p><strong>梵桥 Setu —— 梵语输入助手</strong></p>
+<p><strong>Setu —— Sanskrit input assistant</strong></p>
+<p><a href="#中文">中文</a> · <a href="#english">English</a></p>
+<blockquote>
+<p><strong>（署名占位 · Attribution placeholder）</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>本手册描述的是桌面版</strong>（Windows 上的常驻小工具）。网页试用页 <code>https://triratnawa.github.io/setu-web/</code> 用同一套规则、同一套渲染算法复现了它的<strong>大部分主要功能</strong>（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。</p>
+<p><strong>This manual describes the desktop app</strong> (the small resident tool for Windows). The browser demo <code>https://triratnawa.github.io/setu-web/</code> reproduces <strong>most of its main features</strong> with the same rules and the same rendering algorithms (try typing, converting, the key reference, editing rules); a few desktop-only abilities — writing into any program, rewriting a selection in place, reading the IME state — are not available in the browser, and the demo page says so itself.</p>
+<p><strong>Repository layout</strong> — the browser demo (<code>web/</code>) lives in its own repository, <code>setu-web</code>, and is published at <code>https://triratnawa.github.io/setu-web/</code>; this repository contains the desktop app only. Wherever this manual mentions <code>web/…</code> paths, it is describing files in that repository.</p>
+</blockquote>
+<hr>
+<h2 id="中文">中文</h2>
+<h3 id="一这是什么">一、这是什么</h3>
+<p>梵桥 Setu 是一个常驻 Windows 的轻量梵语输入助手。你把键盘留在英文（拉丁字母）状态，它就按你熟悉的转写习惯，把键入的字母序列即时换成<strong>罗马字</strong>（IAST 与 ISO 15919 两种规范）或<strong>天城文</strong>，直接写进当前正在使用的程序——Word、浏览器、VS Code、终端都可以。</p>
+<p>它有两个基本取舍：</p>
+<ul>
+<li><strong>不接管输入法。</strong> 程序不安装键盘布局、不装驱动，只被动监听按键：命中规则的序列就地替换，其余按键原样通过。所以 <code>hello</code> 仍然是 <code>hello</code>，中文输入法也照常工作。</li>
+<li><strong>规则在图形界面里维护。</strong> 所有键位都存在 <code>rules.json</code> 里，由内置的「转换规则编辑器」增删改、保存即生效；不需要打开任何文本文件，也不需要手工编辑规则语法。</li>
+</ul>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输出模式</th><th style="text-align:left">键入</th><th style="text-align:left">得到</th></tr></thead><tbody><tr><td style="text-align:left">罗马字（默认）</td><td style="text-align:left"><code>aa</code> / <code>.r</code> / <code>,r</code></td><td style="text-align:left"><code>ā</code> / <code>ṛ</code> / <code>r̥</code></td></tr><tr><td style="text-align:left">天城文</td><td style="text-align:left"><code>raama</code> / <code>k.sa</code> / <code>j,,naana</code></td><td style="text-align:left">राम / क्ष / ज्ञान</td></tr></tbody></table></div>
+<p>两种模式共用同一套键位，按 <code>Ctrl+Alt+D</code> 随时切换。</p>
+<blockquote>
+<p><strong>网页试用</strong>：不想先装软件？网页试用版在 <code>https://triratnawa.github.io/setu-web/</code>（仓库 <code>setu-web</code>），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则——见第十四章。</p>
+</blockquote>
+<h3 id="二主要特性">二、主要特性</h3>
+<ul>
+<li><strong>零干扰</strong>：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换（例如 <code>hello</code> 这样没有命中规则的拼写不会被改动）。</li>
+<li><strong>双输出、双规范</strong>：同一套键位既能写罗马字，也能写天城文；罗马字既支持 IAST，也支持 ISO 15919（含 <code>r̥</code> <code>l̥</code> <code>r̥̄</code> <code>l̥̄</code> 这类组合符号写法）。</li>
+<li><strong>连声细节可见</strong>：能如实写出 upadhmanīya（<code>ḫ</code> / 天城文 <code>ᳶ</code>）与 jihvāmūlīya（<code>ẖ</code> / <code>ᳵ</code>）这类连声写法——它们分别是词末 visarga 出现在 p/ph 与 k/kh 之前的变体（键位 <code>,h</code> / <code>,hh</code>，见第七章第 6 节）；天城文模式还会逐键重排整词，让元音附标、隐式连字、半字母与词尾 virama 实时成形，ISO 的组合写法也与 IAST 各自区分。</li>
+<li><strong>写全 Unicode</strong>：下加点、上加横线、上加点、下加圈、candrabindu、avagraha、daṇḍa、吠陀符号 <code>ᳶ</code> <code>ᳵ</code>、天城文数字 <code>०-९</code> 都在键位表里，不必查码位。</li>
+<li><strong>就地反向转写</strong>：用鼠标拖选任意程序里的天城文或罗马字，松手后原地换成另一种书写系统（一次性粘贴，按一次 <code>Ctrl+Z</code> 即可撤销）。</li>
+<li><strong>规则可定制</strong>：<code>rules.json</code> 是唯一数据源，<code>编辑规则…</code> 里可以新增、修改、删除规则并预览天城文，保存即时生效，且自动保留滚动备份（<code>backups/</code> 目录，最多 5 份，不落根目录）。</li>
+<li><strong>轻量离线</strong>：纯 Python + Tkinter 实现，只依赖 <code>keyboard</code>、<code>pystray</code>、<code>Pillow</code> 三个库；不联网、不需要账户、不上传任何文本。</li>
+<li><strong>与中文输入法和谐共存</strong>：可选的 IME 感知开启后，检测到输入法处于中文模式就自动暂停转换，避免打断你正在输入的内容（该开关位于设置面板，<strong>默认关闭</strong>，需要手动勾选）。</li>
+</ul>
+<h3 id="三与同类工具的比较">三、与同类工具的比较</h3>
+<p>下表按公开资料整理（2026 年 12 月检索），各工具都在持续演进，具体以官方文档为准：</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">工具</th><th style="text-align:left">形态</th><th style="text-align:left">输出</th><th style="text-align:left">规则可改</th><th style="text-align:left">反向转写</th><th style="text-align:left">需安装</th></tr></thead><tbody><tr><td style="text-align:left"><strong>梵桥 Setu</strong></td><td style="text-align:left">Windows 常驻小工具</td><td style="text-align:left">罗马字（IAST / ISO 15919）+ 天城文，写进任意程序</td><td style="text-align:left">是（图形界面编辑，存 <code>rules.json</code>）</td><td style="text-align:left">是（拖选即转）</td><td style="text-align:left">否（无需驱动、无需键盘布局）</td></tr><tr><td style="text-align:left"><a href="https://abkai.net/en/online-keyboard/online-keyboard-iast/">太清在线输入法 · IAST</a></td><td style="text-align:left">网页</td><td style="text-align:left">仅罗马字（IAST、ISO 15919 等），页面明确说明不输出天城文</td><td style="text-align:left">否</td><td style="text-align:left">否</td><td style="text-align:left">免安装，但只能在浏览器页面里输入</td></tr><tr><td style="text-align:left"><a href="https://www.aksharamukha.com/">Aksharamukha</a></td><td style="text-align:left">网页 / Python 库</td><td style="text-align:left">多脚本互转（天城文、IAST、ISO、泰文等）</td><td style="text-align:left">否（预设固定）</td><td style="text-align:left">是（以粘贴文本转换为主）</td><td style="text-align:left">免安装，但属转换工具，不是常驻输入法</td></tr><tr><td style="text-align:left"><a href="https://help.keyman.com/keyboard/itrans_devanagari_sanskrit_vedic">Keyman · ITRANS / KaGaPa 语音键盘</a></td><td style="text-align:left">系统级键盘</td><td style="text-align:left">天城文</td><td style="text-align:left">否</td><td style="text-align:left">否</td><td style="text-align:left">需安装 Keyman 引擎与键盘包</td></tr><tr><td style="text-align:left"><a href="https://www.google.com/inputtools/">Google 输入工具</a></td><td style="text-align:left">浏览器扩展 / 云端输入法</td><td style="text-align:left">天城文（以词库联想为主，面向印地语）</td><td style="text-align:left">否</td><td style="text-align:left">否</td><td style="text-align:left">需安装扩展并联网</td></tr></tbody></table></div>
+<p>相比之下，梵桥 Setu 的侧重是<strong>在任意程序里顺手打梵语</strong>，而不是“打开一个网页做文本转换”：</p>
+<ul>
+<li><strong>轻量化</strong>：一个 bat 启动，没有键盘驱动、没有系统级输入法注册，也不联网；资源占用只有一个托盘图标。</li>
+<li><strong>双输出合一</strong>：同一套键位写罗马字或写天城文，按 <code>Ctrl+Alt+D</code> 现场切换，不必在两套工具间搬运文本。</li>
+<li><strong>灵活可改</strong>：键位不是写死的表单，而是一份可编辑的规则文件；改名、加符号、换一套自己的转写习惯都可以，改完即时生效。</li>
+<li><strong>连声细节可见</strong>：upadhmanīya（<code>ḫ</code> / <code>ᳶ</code>）、jihvāmūlīya（<code>ẖ</code> / <code>ᳵ</code>）这类通常被工具略去的连声写法都能如实写出；天城文模式还会逐键显示连字与半字母的成形过程。</li>
+<li><strong>反向就地转写</strong>：选中已有天城文或罗马字直接换写，不必复制到别的工具再粘回来；且只产生一次编辑动作，撤销干净。</li>
+<li><strong>离线与私密</strong>：全部本地运算，选中文本只经剪贴板短暂中转并立即还原，不发送任何内容。</li>
+</ul>
+<h3 id="四默认规则的设计">四、默认规则的设计</h3>
+<p>默认键位按符号的形态与位置成组：先把标记分成“点”与“其他符号”，再看它加在下方还是上方；长音则把同一个字母写两遍。规则存在 <code>rules.json</code>（由图形界面维护），出厂基线是同目录的 <code>rules.default.json</code>。</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">记号</th><th style="text-align:left">引导键</th><th style="text-align:left">覆盖的字母</th></tr></thead><tbody><tr><td style="text-align:left">下加点</td><td style="text-align:left">前置单句点 <code>.</code></td><td style="text-align:left">ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ</td></tr><tr><td style="text-align:left">下加点 + 双写</td><td style="text-align:left"><code>.</code> 后接双写</td><td style="text-align:left">ṝ ḹ（<code>.rr</code>、<code>.ll</code>）</td></tr><tr><td style="text-align:left">上加点</td><td style="text-align:left">前置双句点 <code>..</code></td><td style="text-align:left">ṅ ṁ</td></tr><tr><td style="text-align:left">下加其他符号</td><td style="text-align:left">前置单逗号 <code>,</code></td><td style="text-align:left">r̥ l̥ ḫ ẖ</td></tr><tr><td style="text-align:left">下加其他符号 + 双写</td><td style="text-align:left"><code>,</code> 后接双写</td><td style="text-align:left">r̥̄ l̥̄（<code>,rr</code>、<code>,ll</code>）</td></tr><tr><td style="text-align:left">上加其他符号</td><td style="text-align:left">前置双逗号 <code>,,</code></td><td style="text-align:left">ñ ś m̐</td></tr><tr><td style="text-align:left">长音</td><td style="text-align:left">双写字母</td><td style="text-align:left">ā ī ū ē ō</td></tr></tbody></table></div>
+<p>引导键可以继续“套”在长音上，前缀不变：<code>.rr</code> → ṝ、<code>.ll</code> → ḹ（下加点 + 双写），<code>,rr</code> → r̥̄、<code>,ll</code> → l̥̄（下加其他符号 + 双写）。</p>
+<p>两个 <code>h</code> 的连声变体归在“下加其他符号”一组、用逗号引导：<code>,h</code> → ḫ（upadhmanīya）、<code>,hh</code> → ẖ（jihvāmūlīya）。<strong>整套规则唯一的例外是 jihvāmūlīya 的双写</strong>——多写一个 <code>h</code> 只为与 upadhmanīya 区分，<strong>不代表长音</strong>。（<code>h</code> 的下加点位置已由 visarga <code>ḥ</code>，即 <code>.h</code>，占用，因此这一组不会写成 <code>.h</code>。）</p>
+<p>本程序在此之上提供的功能：</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">功能</th><th style="text-align:left">内容</th></tr></thead><tbody><tr><td style="text-align:left">第二种输出</td><td style="text-align:left">同一套键位可直接输出天城文</td></tr><tr><td style="text-align:left">吠陀符号</td><td style="text-align:left"><code>,h</code> → <code>ḫ</code>（upadhmanīya，天城文 <code>ᳶ</code>）、<code>,hh</code> → <code>ẖ</code>（jihvāmūlīya，天城文 <code>ᳵ</code>）</td></tr><tr><td style="text-align:left">标点与符号</td><td style="text-align:left">avagraha <code>'</code> → <code>ऽ</code>、daṇḍa <code>|</code> <code>||</code> → <code>।</code> <code>॥</code>、candrabindu <code>,,m</code> → <code>ँ</code>、天城文数字 <code>०-९</code></td></tr><tr><td style="text-align:left">ISO 15919 补齐</td><td style="text-align:left">按 ISO 15919 的梵语字母表逐项核对（<code>python -m iast.iso15919_check</code>），组合符号与 IAST 的下加点写法分开处理</td></tr><tr><td style="text-align:left">可编辑性</td><td style="text-align:left">规则是可编辑、可版本管理的纯文本，并附带图形化编辑器与自动备份</td></tr><tr><td style="text-align:left">前缀消歧</td><td style="text-align:left"><code>.r</code> / <code>.rr</code>、<code>,r</code> / <code>,rr</code>、<code>,h</code> / <code>,hh</code> 这类前缀重叠序列会自动等待下一键，避免误转</td></tr></tbody></table></div>
+<p><strong>前缀消歧不是写死给内置规则的</strong>：引擎每次都按“当前规则集”重新计算谁有资格等待下一键，所以你自己新增或修改的规则同样参与——例如新增 <code>qq</code> 与 <code>qqq</code> 两条后，输入 <code>qq</code> 会先等待，再按第三个键决定走 <code>qqq</code>、按空格则冲账为 <code>qq</code> 的结果；把 <code>qqq</code> 删掉，<code>qq</code> 立刻变成立即转换。</p>
+<p>唯一保留的边界项是 <strong>ळ（ISO 的 <code>ḷ</code>）</strong>：本程序按 IAST 习惯把 <code>ḷ</code> 用作 ऌ，而 <code>ळ</code> 不在古典梵语字母表内（见于部分吠陀文本与马拉地语），需要时补一条规则即可。</p>
+<h3 id="五启动与退出">五、启动与退出</h3>
+<p><strong>启动</strong>：双击项目目录下的 <code>Start-Setu.bat</code>。启动后会出现一个控制台窗口、系统托盘（屏幕右下角）中的红色「梵」字图标，并<strong>自动弹出设置面板</strong>，可以直接配置或试打。</p>
+<ul>
+<li>关掉设置面板只是回到托盘运行状态；<strong>保持控制台窗口开启（可最小化）程序就持续运行，关闭该窗口即终止程序。</strong></li>
+<li>控制台每行都同时给出中文与英文：首行是双语定位语，其后的快捷键、输出模式、规则条数等也是中英各一行。</li>
+<li>不想每次启动都弹窗，把 <code>config.json</code> 的 <code>open_settings_on_start</code> 设为 <code>false</code>。</li>
+<li>程序有单实例保护：重复启动只提示“已在运行中”，不会叠加（互斥体名为 <code>Setu_SingleInstance</code>，同时占用旧名 <code>IAST_Assistant_SingleInstance</code>，因此升级期间新旧版本也不会双开）。</li>
+</ul>
+<p>也可以用命令行启动（效果相同）：</p>
+<pre><code class="language-powershell">python main.py     # 显示控制台
+pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘菜单）</code></pre>
+<p><strong>退出</strong>：关闭控制台窗口、右键托盘图标选 <strong>退出</strong>、或在控制台按 <code>Ctrl+C</code>。</p>
+<h3 id="六开启-停用转换切换输出模式">六、开启 / 停用转换、切换输出模式</h3>
+<p>转换默认开启，且<strong>每次启动都会自动恢复到开启状态</strong>（不沿用上次退出时的状态）。两种控制方式：</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">方式</th><th style="text-align:left">操作</th></tr></thead><tbody><tr><td style="text-align:left">全局快捷键</td><td style="text-align:left">按 <strong><code>Ctrl+Alt+I</code></strong> 在“启用 / 停用”间切换（快捷键可改）</td></tr><tr><td style="text-align:left">系统托盘菜单</td><td style="text-align:left">右键托盘图标 → 勾选 / 取消 <strong>启用转换</strong></td></tr></tbody></table></div>
+<p>停用期间程序完全不碰键盘输入，托盘图标变灰，随时可以再启用。</p>
+<p>输出模式（罗马字 / 天城文）是独立的第二个开关，默认罗马字：</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">方式</th><th style="text-align:left">操作</th></tr></thead><tbody><tr><td style="text-align:left">全局快捷键</td><td style="text-align:left">按 <strong><code>Ctrl+Alt+D</code></strong> 在“罗马字 / 天城文”间切换</td></tr><tr><td style="text-align:left">系统托盘菜单</td><td style="text-align:left">右键托盘图标 → <strong>输出模式</strong> → 选一项</td></tr></tbody></table></div>
+<p>模式选择会被记住，下次启动沿用。天城文模式见第九章。</p>
+<p>默认情况下这两个热键都会<strong>拦截命中的那个按键</strong>：热键里的字母不会送到前台程序，因此不会触发别的软件的 <code>Ctrl+Alt+I</code> / <code>Ctrl+Alt+D</code>，也不会在文档里多出字符；<code>Ctrl</code>、<code>Alt</code> 本身照常传递，<code>Ctrl+Click</code>、<code>Ctrl+滚轮</code>、<code>Ctrl+C/V</code> 都不受影响。该行为可在设置面板关闭。</p>
+<p>「选中文本自动转写」是第三个独立开关（默认关闭），默认热键 <code>Ctrl+Alt+T</code>，见第十章。</p>
+<h4 id="快捷键对照">快捷键对照</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">快捷键 Hotkey</th><th style="text-align:left">功能 Function</th><th style="text-align:left">可修改 Configurable</th></tr></thead><tbody><tr><td style="text-align:left"><code>Ctrl+Alt+I</code></td><td style="text-align:left">启用 / 停用实时键盘转写</td><td style="text-align:left">可（设置面板 → <code>录制…</code>）</td></tr><tr><td style="text-align:left"><code>Ctrl+Alt+D</code></td><td style="text-align:left">切换输出模式（罗马字 / 天城文）</td><td style="text-align:left">可</td></tr><tr><td style="text-align:left"><code>Ctrl+Alt+T</code></td><td style="text-align:left">开关“选中文本自动转写”</td><td style="text-align:left">可</td></tr></tbody></table></div>
+<h3 id="七转换规则速查">七、转换规则速查</h3>
+<p>规则来源：项目目录下的 <code>rules.json</code>（设计原则见第四章），全部通过设置面板的 <strong>编辑规则…</strong> 图形界面增删改（见第十一章）。<strong>两种输出模式共用这套键位</strong>：罗马字模式直接写出罗马字；天城文模式把解码出的 IAST 文本再转写为天城文（见第九章）。下面小节的顺序就是默认规则文件里的顺序。</p>
+<h4 id="1-下加点前置句点">1. 下加点（前置句点 <code>.</code>）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>.r</code></td><td style="text-align:left">ṛ</td><td style="text-align:left"><code>.l</code></td><td style="text-align:left">ḷ</td><td style="text-align:left"><code>.t</code></td><td style="text-align:left">ṭ</td><td style="text-align:left"><code>.d</code></td><td style="text-align:left">ḍ</td></tr><tr><td style="text-align:left"><code>.n</code></td><td style="text-align:left">ṇ</td><td style="text-align:left"><code>.s</code></td><td style="text-align:left">ṣ</td><td style="text-align:left"><code>.m</code></td><td style="text-align:left">ṃ</td><td style="text-align:left"><code>.h</code></td><td style="text-align:left">ḥ</td></tr></tbody></table></div>
+<h4 id="2-下加点-长音前置句点-双写">2. 下加点 + 长音（前置句点 + 双写）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>.rr</code></td><td style="text-align:left">ṝ</td><td style="text-align:left"><code>.ll</code></td><td style="text-align:left">ḹ</td></tr></tbody></table></div>
+<h4 id="3-上加点两个前置句点">3. 上加点（两个前置句点 <code>..</code>）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>..n</code></td><td style="text-align:left">ṅ</td><td style="text-align:left"><code>..m</code></td><td style="text-align:left">ṁ</td></tr></tbody></table></div>
+<h4 id="4-下加其他符号前置逗号">4. 下加其他符号（前置逗号 <code>,</code>）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,r</code></td><td style="text-align:left">r̥</td><td style="text-align:left"><code>,l</code></td><td style="text-align:left">l̥</td></tr></tbody></table></div>
+<h4 id="5-下加其他符号-长音前置逗号-双写">5. 下加其他符号 + 长音（前置逗号 + 双写）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,rr</code></td><td style="text-align:left">r̥̄</td><td style="text-align:left"><code>,ll</code></td><td style="text-align:left">l̥̄</td></tr></tbody></table></div>
+<h4 id="6-吠陀-h-变体前置逗号-h-双写-h">6. 吠陀 h 变体（前置逗号 + h / 双写 h）</h4>
+<p><code>h</code> 的下加点位置已被 visarga <code>ḥ</code>（<code>.h</code>）占掉，两个连声变体因此归到“下加其他符号”一组、用逗号引导；jihvāmūlīya 多写一个 <code>h</code> 与 upadhmanīya 区分。这层双写<strong>不代表长音</strong>。</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">天城文</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>,h</code></td><td style="text-align:left">ḫ</td><td style="text-align:left">ᳶ</td><td style="text-align:left">upadhmanīya（出现在 प / फ 前）</td></tr><tr><td style="text-align:left"><code>,hh</code></td><td style="text-align:left">ẖ</td><td style="text-align:left">ᳵ</td><td style="text-align:left">jihvāmūlīya（出现在 क / ख 前）</td></tr></tbody></table></div>
+<h4 id="7-上加其他符号两个前置逗号">7. 上加其他符号（两个前置逗号 <code>,,</code>）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,,n</code></td><td style="text-align:left">ñ</td><td style="text-align:left"><code>,,s</code></td><td style="text-align:left">ś</td><td style="text-align:left"><code>,,m</code></td><td style="text-align:left">m̐</td></tr></tbody></table></div>
+<h4 id="8-长音双写字母">8. 长音（双写字母）</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>aa</code></td><td style="text-align:left">ā</td><td style="text-align:left"><code>ii</code></td><td style="text-align:left">ī</td><td style="text-align:left"><code>uu</code></td><td style="text-align:left">ū</td><td style="text-align:left"><code>ee</code></td><td style="text-align:left">ē</td><td style="text-align:left"><code>oo</code></td><td style="text-align:left">ō</td></tr></tbody></table></div>
+<h4 id="9-大小写规则">9. 大小写规则</h4>
+<p>多字母序列中，<strong>第一个字母的大小写决定输出的大小写</strong>（序列中其余字母大小写不限）：</p>
+<ul>
+<li><code>Aa</code> → <strong>Ā</strong>、<code>aA</code> → ā</li>
+<li><code>.R</code> → <strong>Ṛ</strong>、<code>.RR</code> → <strong>Ṝ</strong>、<code>,R</code> → <strong>R̥</strong></li>
+<li><code>..N</code> → <strong>Ṅ</strong>、<code>,,S</code> → <strong>Ś</strong>、<code>,H</code> → <strong>Ḫ</strong>、<code>Aai</code> → <strong>Ā</strong>i</li>
+</ul>
+<h4 id="10-输入示例">10. 输入示例</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">键入</th><th style="text-align:left">罗马字输出</th><th style="text-align:left">天城文输出</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>sa.mskaara</code></td><td style="text-align:left">saṃskāra</td><td style="text-align:left">संस्कार</td><td style="text-align:left">长音与 anusvāra（<code>.m</code>）</td></tr><tr><td style="text-align:left"><code>k.satriya</code></td><td style="text-align:left">kṣatriya</td><td style="text-align:left">क्षत्रिय</td><td style="text-align:left">下加点 + 隐式连字</td></tr><tr><td style="text-align:left"><code>j,,naana</code></td><td style="text-align:left">jñāna</td><td style="text-align:left">ज्ञान</td><td style="text-align:left">两个逗号 + 连字</td></tr><tr><td style="text-align:left"><code>.r.si</code></td><td style="text-align:left">ṛṣi</td><td style="text-align:left">ऋषि</td><td style="text-align:left">下加点落在词首</td></tr><tr><td style="text-align:left"><code>sa.msk.rta</code></td><td style="text-align:left">saṃskṛta</td><td style="text-align:left">संस्कृत</td><td style="text-align:left">一个词里既有下加点也有上加点</td></tr><tr><td style="text-align:left"><code>tapa,hphalam</code></td><td style="text-align:left">tapaḫphalam</td><td style="text-align:left">तपᳶफलम्</td><td style="text-align:left">upadhmanīya（<code>,h</code>）</td></tr><tr><td style="text-align:left"><code>du,hhkha</code></td><td style="text-align:left">duẖkha</td><td style="text-align:left">दुᳵख</td><td style="text-align:left">jihvāmūlīya（<code>,hh</code>）</td></tr><tr><td style="text-align:left"><code>raama</code></td><td style="text-align:left">rāma</td><td style="text-align:left">राम</td><td style="text-align:left">最简单的词</td></tr></tbody></table></div>
+<h4 id="11-吠陀符号与标点">11. 吠陀符号与标点</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">键入</th><th style="text-align:left">罗马字（IAST / ISO）</th><th style="text-align:left">天城文</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>,h</code></td><td style="text-align:left">ḫ</td><td style="text-align:left">ᳶ</td><td style="text-align:left">upadhmanīya（见第 6 条）</td></tr><tr><td style="text-align:left"><code>,hh</code></td><td style="text-align:left">ẖ</td><td style="text-align:left">ᳵ</td><td style="text-align:left">jihvāmūlīya（见第 6 条）</td></tr><tr><td style="text-align:left"><code>'</code></td><td style="text-align:left">'</td><td style="text-align:left">ऽ</td><td style="text-align:left">avagraha</td></tr><tr><td style="text-align:left"><code>|</code> / <code>||</code></td><td style="text-align:left">| / ||</td><td style="text-align:left">। / ॥</td><td style="text-align:left">daṇḍa / 双 daṇḍa</td></tr><tr><td style="text-align:left"><code>,,m</code></td><td style="text-align:left">m̐</td><td style="text-align:left">ँ</td><td style="text-align:left">candrabindu</td></tr><tr><td style="text-align:left"><code>0</code>–<code>9</code></td><td style="text-align:left">0–9</td><td style="text-align:left">०–९</td><td style="text-align:left">天城文数字</td></tr></tbody></table></div>
+<h4 id="12-天城文模式的显式控制键">12. 天城文模式的显式控制键</h4>
+<p>输入过程中还可以用几个控制字符微调排版：</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">控制字符</th><th style="text-align:left">作用</th></tr></thead><tbody><tr><td style="text-align:left"><code>_</code></td><td style="text-align:left">强制插入 virama（如 <code>k_s</code> → क् + ष 分开）</td></tr><tr><td style="text-align:left"><code>\</code></td><td style="text-align:left">断开隐式连字（插入 ZWNJ，如 <code>k\.sa</code>）</td></tr><tr><td style="text-align:left"><code>'</code></td><td style="text-align:left">avagraha ऽ</td></tr><tr><td style="text-align:left"><code>|</code> / <code>||</code></td><td style="text-align:left">daṇḍa । / ॥</td></tr></tbody></table></div>
+<h3 id="八iso-15919-覆盖自检">八、ISO 15919 覆盖自检</h3>
+<p><code>python -m iast.iso15919_check</code> 会逐项检查 ISO 15919 梵语部分的写法是否都能由键位产出，共 67 项字符检查与 18 项大小写检查。它同时是“两套规范是否被混淆”的回归测试：IAST 的 <code>ṛ ṝ ḷ ḹ ṃ</code> 与 ISO 的 <code>r̥ r̥̄ l̥ l̥̄ ṁ</code> 各自独立验证。</p>
+<p>其他自检命令：<code>python -m iast.devanagari</code>、<code>python -m iast.rule_engine</code>、<code>python -m iast.rule_store</code>、<code>python -m iast.transcribe_check</code>、<code>python -m iast.i18n</code>、<code>python -m iast.win_ime</code>、<code>python -m iast.converter</code>、<code>python -m iast.deva_converter</code>、<code>python -m iast.inject_guard</code>。</p>
+<h3 id="九天城文输出模式">九、天城文输出模式</h3>
+<p>这是本程序的第二个输出模式：<strong>用罗马字直接打出天城文</strong>。键位仍是 <code>rules.json</code> 里的那套方案（<code>aa</code>→ā、<code>.r</code>→ṛ、<code>,r</code>→r̥、<code>,,s</code>→ś 等），只是屏幕上写出的是天城文。</p>
+<h4 id="1-打开方式">1. 打开方式</h4>
+<p>按 <code>Ctrl+Alt+D</code>，或托盘菜单 → <strong>输出模式</strong> → <strong>天城文</strong>，或设置面板里选“天城文”。</p>
+<h4 id="2-排版机制自动完成">2. 排版机制（自动完成）</h4>
+<ul>
+<li><strong>元音附标</strong>：元音跟在辅音后自动变成附标（<code>ka</code> → क，<code>kaa</code> → का，<code>ki</code> → कि）。</li>
+<li><strong>隐式连字</strong>：辅音簇自动组成连字（<code>k.sa</code> → क्ष，<code>tra</code> → त्र，<code>j,,naana</code> → ज्ञान）。</li>
+<li><strong>半字母</strong>：需要半字形时自动选用（<code>sarva</code> → सर्व）。</li>
+<li><strong>词尾 virama</strong>：遇到空格、标点、数字时给未接元音的辅音补 virama（<code>raam</code> → राम्）。</li>
+<li><strong>数字与标点</strong>：<code>0-9</code> → ०-९，<code>|</code> / <code>||</code> → । / ॥，<code>'</code> → ऽ。</li>
+</ul>
+<p>因为整词反复重排，输入过程中会短暂看到未转换的拉丁字符（例如打到 <code>k</code> 时显示 क，紧跟待定字母时显示 कa），下一个按键或空格后即变成最终形态。这是“回删替换”式输入法的固有现象，不是错误——也正是它让连字与半字母的成形过程可见。</p>
+<h4 id="3-显式控制键">3. 显式控制键</h4>
+<p>见第七章第 8 节的表格（<code>_</code> 强制 virama、<code>\</code> 断开连字等）。</p>
+<h4 id="4-智能回删">4. 智能回删</h4>
+<p>在天城文模式下按退格，回退量按显示宽度计算（一个字形簇算一格），不会把连字拆坏。</p>
+<h4 id="5-输入示例">5. 输入示例</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">键入</th><th style="text-align:left">天城文</th></tr></thead><tbody><tr><td style="text-align:left"><code>raama</code></td><td style="text-align:left">राम</td></tr><tr><td style="text-align:left"><code>k.sa</code></td><td style="text-align:left">क्ष</td></tr><tr><td style="text-align:left"><code>j,,naana</code></td><td style="text-align:left">ज्ञान</td></tr><tr><td style="text-align:left"><code>sa.mskaara</code></td><td style="text-align:left">संस्कार</td></tr><tr><td style="text-align:left"><code>raama|</code></td><td style="text-align:left">राम।</td></tr></tbody></table></div>
+<h4 id="6-关于-rephaरफ与字形显示">6. 关于 repha（रेफ）与字形显示</h4>
+<p>元音之后的 <code>r</code> 会自动转写成上标形式的 repha（<code>dharma</code> → धर्म），这是天城文排版规则，不需要额外操作。个别字体对 repha 与连字的显示略有差异，属字体问题而非字符错误。</p>
+<h4 id="7-已知限制天城文模式">7. 已知限制（天城文模式）</h4>
+<ul>
+<li>词边界只按空格、标点、数字判定；按 Enter 直接换行不会补词尾 virama。</li>
+<li>富文本编辑器（Word 等）可能把字形簇整体回删，导致替换位置偏移（见第十五章）。</li>
+<li>吠陀符号 <code>ᳶ</code> <code>ᳵ</code> 属 Unicode Vedic Extensions 区，部分字体没有字形（显示为方框），字符本身是正确的。</li>
+</ul>
+<h3 id="十选中文本自动转写">十、选中文本自动转写</h3>
+<p>用鼠标拖选一段文字，松手后本程序把选区<strong>原地换成另一种书写系统</strong>：天城文 → 罗马字，罗马字 → 天城文。功能默认关闭，按 <code>Ctrl+Alt+T</code> 开关。</p>
+<h4 id="1-打开方式-2">1. 打开方式</h4>
+<p><code>Ctrl+Alt+T</code>、托盘勾选 <strong>选中文本自动转写</strong>、或设置面板里的同名勾选框（三处状态互通）。</p>
+<h4 id="2-触发条件防误触">2. 触发条件（防误触）</h4>
+<ul>
+<li>必须是<strong>鼠标拖选</strong>：按住左键拖动 ≥4px 且 ≥80ms；双击、三击、<code>Shift+方向键</code> 不算。</li>
+<li>松手后若仍按着 <code>Ctrl</code> / <code>Alt</code> / <code>Shift</code> / <code>Win</code>，会等它们松开再处理。</li>
+<li>忽略本程序自己的窗口、桌面与任务栏。</li>
+<li>开启「中文模式下自动暂停转换」时，输入法处于中文模式的这段时间里不会触发（日志记一条“前台 IME 处于中文模式，跳过”），避免误转中文选区。</li>
+</ul>
+<h4 id="3-方向判定与风格">3. 方向判定与风格</h4>
+<ul>
+<li>方向可选 <strong>自动判定</strong>（选区里天城文码位多于拉丁字母就转罗马字，否则转天城文）、<strong>罗马字 → 天城文</strong>、<strong>天城文 → 罗马字</strong>。</li>
+<li>罗马字风格可选 <strong>IAST</strong> 或 <strong>ISO 15919</strong>（仅影响天城文 → 罗马字方向）。</li>
+<li>自动判定不做语言识别：纯英文选区也会按罗马字转成天城文（需要时关掉功能即可）。</li>
+</ul>
+<h4 id="4-剪贴板保护策略">4. 剪贴板保护策略</h4>
+<p>读取选区与写回都走剪贴板：先保存原内容与格式，再注入 <code>Ctrl+C</code> 取字，随后<strong>立即还原</strong>。若剪贴板里是图片、文件列表、波形等非文本内容，则本次直接跳过，绝不覆盖。</p>
+<h4 id="5-写回与撤销">5. 写回与撤销</h4>
+<p>写回是<strong>一次性粘贴</strong>（纯文本 → <code>Ctrl+V</code> → 立刻还原剪贴板），在目标程序里只产生一个编辑动作，因此<strong>按一次 <code>Ctrl+Z</code> 就能整段撤销</strong>。若某个程序禁用粘贴，可在 <code>config.json</code> 把 <code>transcribe_writeback</code> 改成 <code>"type"</code> 退回逐字输入（撤销粒度由目标程序决定）。</p>
+<h4 id="6-已知限制自动转写">6. 已知限制（自动转写）</h4>
+<ul>
+<li>选区必须能被 <code>Ctrl+C</code> 复制；只读页面（PDF、网页正文）复制不到就什么都不做。</li>
+<li>极长选区（&gt;5 万字符）会被拒绝。</li>
+<li>极少数禁用粘贴的程序需要改用逐字输入模式。</li>
+</ul>
+<h3 id="十一设置面板与规则编辑器">十一、设置面板与规则编辑器</h3>
+<h4 id="1-设置面板">1. 设置面板</h4>
+<p>右键托盘图标 → <strong>打开设置面板</strong>（启动时也会自动弹出），包含：</p>
+<ul>
+<li><strong>状态区</strong>：显示当前启用状态、输出模式、自动转写状态与快捷键；按钮可启停转换。</li>
+<li><strong>界面语言</strong>（位于状态区正下方）：<code>自动（跟随系统）</code> / <code>中文</code> / <code>English</code> 下拉。切换后界面<strong>立即重建为所选语言、无需重启</strong>；若所选语言与当前实际语言相同（例如系统本就是中文时选 <code>中文</code>），只记录选择、不重建窗口。托盘菜单里的 <strong>界面语言</strong> 子菜单效果相同。</li>
+<li><strong>规则</strong>：显示当前规则文件 <code>rules.json</code> 的路径（只读），右侧 <code>重新加载规则</code> 从磁盘重读、<code>编辑规则…</code> 打开图形化编辑器。规则完全在界面里维护，不需要打开任何文本文件。</li>
+<ul>
+<li>规则同时作用于两种输出模式：规则命中的结果先作为 IAST 文本，在天城文模式下再继续转写为天城文。</li>
+</ul>
+<li><strong>输出模式</strong>：罗马字 / 天城文 单选，并显示“切换模式快捷键”及其录制按钮。</li>
+<li><strong>选中文本自动转写</strong>：勾选框、快捷键录制按钮、方向三选一、罗马字风格二选一，以及剪贴板保护策略说明。</li>
+<li><strong>热键拦截开关</strong>：勾选后，按下启停 / 切模式快捷键时命中的那个按键不会送到前台软件。</li>
+<li><strong>切换启停 / 切换模式快捷键</strong>：点 <code>录制…</code> 后按下想要的组合键（建议含 Ctrl / Alt 修饰）。</li>
+<li><strong>试打测试框</strong>：开启转换后直接在其中输入，即时验证转换效果。</li>
+<ul>
+<li>在本程序自己的窗口里（试打框、规则编辑器对话框），按键不会被“注入”回控件，而是<strong>直接写入当前焦点控件</strong>——因此 <code>,,n</code> → <code>ñ</code>、<code>,r</code> → <code>r̥</code> 这类字符都能正常出现（Windows 的按键注入会丢失 U+00A0–U+00F9 区间的字符，<code>ñ</code> 正好在区间内）。</li>
+<li>试打框字体随输出模式切换：罗马字模式用拉丁字体（<code>Segoe UI</code>），天城文模式用天城文字体（<code>Nirmala UI</code>）。</li>
+</ul>
+<li><strong>IME 感知开关</strong>：勾选“中文模式下自动暂停转换”（<strong>默认关闭</strong>）后，检测到前台输入法处于中文模式即<strong>同时暂停实时转换与选中文本自动转写</strong>。检测读的是输入法转换模式里的原生模式位（<code>IMC_GETCONVERSIONMODE</code>，取不到时退回 <code>ImmGetConversionStatus</code>），不依赖“IME 开启状态”——现代（TSF 系）输入法的开启状态恒报 0，旧逻辑会因此把中文模式误判成英文。</li>
+<li><strong>关于</strong>：面板底部显示 <code>梵桥 Setu v1.0 · N 条规则</code>。</li>
+<li><strong>启动自检</strong>：每次启动都会注入一个无副作用的探测键，确认全局键盘监听真正生效。若失败，控制台打印 <code>[严重]</code> 警告、托盘标题附“（键盘监听不可用！）”、面板顶部显示警告标签。</li>
+</ul>
+<p>设置会自动保存到项目目录下的 <code>config.json</code>：</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">字段 Field</th><th style="text-align:left">默认值 Default</th><th style="text-align:left">含义 Meaning</th></tr></thead><tbody><tr><td style="text-align:left"><code>language</code></td><td style="text-align:left"><code>"auto"</code></td><td style="text-align:left">界面语言：<code>auto</code> 跟随系统 UI 语言 / <code>zh</code> / <code>en</code></td></tr><tr><td style="text-align:left"><code>open_settings_on_start</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">启动后自动弹出设置面板；<code>false</code> 则只留托盘图标</td></tr><tr><td style="text-align:left"><code>rule_file</code></td><td style="text-align:left"><code>rules.json</code></td><td style="text-align:left">当前规则文件路径（由界面维护）</td></tr><tr><td style="text-align:left"><code>hotkey</code> / <code>mode_hotkey</code> / <code>transcribe_hotkey</code></td><td style="text-align:left"><code>ctrl+alt+i</code> / <code>ctrl+alt+d</code> / <code>ctrl+alt+t</code></td><td style="text-align:left">三个热键</td></tr><tr><td style="text-align:left"><code>hotkey_suppress</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">命中热键时拦截该按键</td></tr><tr><td style="text-align:left"><code>output_mode</code></td><td style="text-align:left"><code>"iast"</code></td><td style="text-align:left"><code>iast</code>（罗马字）/ <code>devanagari</code>（天城文）</td></tr><tr><td style="text-align:left"><code>ime_auto_pause</code></td><td style="text-align:left"><code>false</code>（本项目配置里常置 <code>true</code>）</td><td style="text-align:left">中文模式下暂停转换与自动转写</td></tr><tr><td style="text-align:left"><code>auto_transcribe</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">选中文本自动转写总开关</td></tr><tr><td style="text-align:left"><code>transcribe_direction</code> / <code>transcribe_style</code></td><td style="text-align:left"><code>"auto"</code> / <code>"iast"</code></td><td style="text-align:left">转写方向 / 罗马字风格</td></tr><tr><td style="text-align:left"><code>transcribe_writeback</code></td><td style="text-align:left"><code>"paste"</code></td><td style="text-align:left"><code>paste</code>：一次性粘贴（单次撤销）；<code>type</code>：逐字输入（兜底）</td></tr><tr><td style="text-align:left"><code>debug</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">记录 <code>iast_debug.log</code></td></tr></tbody></table></div>
+<h4 id="2-转换规则编辑器">2. 转换规则编辑器</h4>
+<p>在设置面板点 <strong>编辑规则…</strong> 打开「转换规则编辑器」。它直接读写当前生效的那个规则文件，<strong>规则文件仍是唯一数据来源</strong>——编辑器不引入数据库或隐藏状态。</p>
+<ul>
+<li><strong>列表</strong>：每行一条规则，列为 <code>序列</code>、<code>结果</code>、<code>天城文</code>（结果的预览写法）、<code>状态</code>。表格使用拉丁字体（<code>Segoe UI</code>）渲染、天城文由系统字体链接补全，这样 ISO 15919 的 <code>r̥ / l̥ / r̥̄ / l̥̄</code> 会画出真正的<strong>下加圈</strong>，不会和 IAST 的 <code>ṛ / ḷ / ṝ / ḹ</code>（下加点）混淆。</li>
+<ul>
+<li><code>生效</code>：真正参与转换的那一条（同一序列以<strong>首次出现</strong>者为准）。</li>
+<li><code>重复（与第 N 行结果相同）</code>：同一序列与结果又写了一遍，两者完全等价。</li>
+<li><code>被覆盖（第 N 行优先）</code>：同一序列又定义了一次且<strong>结果不同</strong>，第 N 行那条接管，本条不生效。</li>
+<li><code>待定序列</code>：该序列是另一条更长规则的前缀（如 <code>.r</code> 之于 <code>.rr</code>），输入后会等待下一按键消歧。</li>
+<li>双击某行（或选中后点 <strong>编辑…</strong>）即可修改。</li>
+</ul>
+<li><strong>按钮</strong>：<code>新增规则…</code>、<code>编辑…</code>、<code>删除</code>、<code>保存并应用</code>（写回并立即生效）、<code>撤销更改</code>、<code>重新载入</code>、<code>恢复默认</code>（用出厂基线 <code>rules.default.json</code> 覆盖）。</li>
+<li><strong>搜索框</strong>：按序列或结果过滤列表。</li>
+<li><strong>待定序列按当前规则实时计算</strong>：新增或删改规则后，“待定序列”标记与消歧行为立刻跟着变，不需要额外设置。</li>
+<li><strong>安全措施</strong>：保存前自动备份到 <code>backups/</code> 目录（<code>backups/rules.json.bak-年月日-时分秒</code>，滚动保留 5 份，旧版本散落在根目录的备份会在打开编辑器时自动收进去）；写入用“临时文件 + 原子替换”；若文件被别的程序改过，保存前会提示先重新载入。</li>
+</ul>
+<h3 id="十二工作原理">十二、工作原理</h3>
+<p>程序被动监听全局键盘（不拦截、不改动未命中的按键），维护一个最近按键缓冲区，每次按键做“后缀最长匹配”。</p>
+<ul>
+<li><strong>罗马字模式</strong>：命中规则后瞬间发回退键删除原序列并注入罗马字。形如 <code>.r</code> 与 <code>.rr</code> 的前缀重叠规则会自动等待下一个按键消歧：输入 <code>.r</code> 后接着输 <code>r</code> 得到 <code>ṝ</code>，输空格则得到 <code>ṛ </code>。</li>
+<li><strong>天城文模式</strong>：命中的 IAST 字符合并成“当前词”，每次按键都重新计算整词的天城文写法，并只替换与上一版不同的尾部（最小回删替换），因此元音附标、连字与半字母都是实时成形的；词末遇到空格 / 标点 / 数字时再“定稿”（补词尾 virama）。</li>
+<li><strong>注入方式</strong>：用 <code>SendInput</code> 一次性发出“回删 + Unicode 字符”事件；这些回波会被自己的键盘钩子看见，因此按<strong>键名 + 1.5 秒时间窗</strong>记账吞掉（只吞 <code>backspace</code> 这类确实由本程序注入的键），既避免转换回环，又不会误吞用户真实按键。目标若是本程序自己的窗口，则改为直接写入控件。</li>
+</ul>
+<h3 id="十三常见问题faq">十三、常见问题（FAQ）</h3>
+<p><strong>Q1：输入 <code>aa</code> 没有转换？</strong> 依次检查：① 是否被停用了（按 <code>Ctrl+Alt+I</code>，或看托盘图标是否变灰）；② 打开 <code>iast_debug.log</code> 看有没有按键记录——完全没有说明全局钩子没生效（启动时控制台应有 <code>[严重]</code> 警告），可尝试以管理员身份运行；③ 日志里若出现“IME 中文模式，跳过转换”，说明输入法在中文模式，切到英文模式即可；④ 目标程序是否以管理员权限运行（管理员窗口收不到模拟按键）。</p>
+<p><strong>Q2：在 Word / 浏览器里替换时位置错乱？</strong> Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，形成竞争。建议在被影响的软件里关掉自动更正，或先在记事本里验证。天城文模式对 Word 的“字形簇整体回删”尤其敏感（见第十五章）。</p>
+<p><strong>Q3：终端里 <code>r̥</code> 显示成两个符号？</strong> 这是终端对组合字符（U+0325 下加圈、U+0304 上加横线）的渲染差异，字符本身是正确的，粘到 Word / 浏览器里就正常。</p>
+<p><strong>Q4：<code>Ctrl+Alt+I</code> / <code>Ctrl+Alt+D</code> 与别的软件冲突？</strong> 在设置面板点对应的 <code>录制…</code> 换一个组合键。</p>
+<p><strong>Q5：想修改或扩充规则？</strong> 托盘 → <strong>打开设置面板</strong> → <strong>编辑规则…</strong>：<code>新增规则…</code> 填序列与结果（右侧字母按钮可插入特殊字符），双击某条即可修改，<code>删除</code> 移除条目，最后点 <strong>保存并应用</strong> 立刻生效（自动备份）。规则全部通过界面维护，不需要、也不建议手工编辑 <code>rules.json</code>。</p>
+<p><strong>Q6：配置文件和规则文件丢了怎么办？</strong> <code>config.json</code> 删除后会自动按默认值重建（默认加载项目目录的 <code>rules.json</code>、三个热键、罗马字输出）。<code>rules.json</code> 丢失时，启动会用随程序附带的 <code>rules.default.json</code> 重新建立一份；若连基线也不存在，则生成一个空规则文件并在编辑器里继续添加。</p>
+<p><strong>Q7：天城文模式下打出的字母“跳来跳去”？</strong> 这是“回删替换”式输入法的固有现象（见第九章）。下一个按键或空格后即变成最终形态。</p>
+<p><strong>Q8：天城文模式下英文单词为什么变成了天城文？</strong> 该模式把任何拉丁字母都视为梵语转写，所以 <code>hello</code> 会写成 हेल्लो。需要输入英文时按 <code>Ctrl+Alt+D</code> 切回罗马字模式。</p>
+<p><strong>Q9：<code>k.sa</code> 写出了 क्ष，但我想让 क् 和 ष 分开显示？</strong> 在两者之间加反斜杠：<code>k\.sa</code>（插入 ZWNJ 连字分隔符）。</p>
+<p><strong>Q10：热键会不会影响别的软件？</strong> 默认不会。程序只拦下热键里的那个字母键，所以别的软件收不到该按键；<code>Ctrl</code>、<code>Alt</code> 照常传递，<code>Ctrl+Click</code>、<code>Ctrl+C/V</code> 不受影响。若关闭“热键命中时拦截按键”，按键会同时送到前台软件。</p>
+<p><strong>Q11：热键没反应怎么办？</strong> ① 确认其他软件没有用驱动级 / 全局热键 API 抢占同一组合，可换一个组合键（推荐带 <code>Shift</code> 或功能键）；② 确认 <code>iast_debug.log</code> 里有 <code>热键触发:</code> 记录——没有说明按键没到本程序；③ 若日志里没有任何按键记录，见 Q1 的钩子排查步骤。</p>
+<p><strong>Q12：选中文本后没有自动转写？</strong> ① 功能是否开启（<code>Ctrl+Alt+T</code> / 托盘勾选 / 设置面板勾选框）；② 是否<strong>拖选</strong>；③ 松手后是否还按着修饰键；④ 输入法是否处于中文模式（此时会主动跳过）；⑤ 打开 <code>iast_debug.log</code> 看最后几行定位原因。</p>
+<p><strong>Q13：为什么日志说“剪贴板不可占用”？</strong> 剪贴板里是图片、文件列表等非文本内容时，程序跳过本次转写以免覆盖你的剪贴板。清空剪贴板或复制一段文字后再试。</p>
+<p><strong>Q14：纯英文选区也被转成了天城文？</strong> 这是设计如此：拉丁字母一律按罗马字处理（<code>hello world</code> → <code>हेल्लो wओर्ल्द्</code>），因为“这是不是梵语”无法可靠判断。需要处理英文时按 <code>Ctrl+Alt+T</code> 临时关掉功能。</p>
+<p><strong>Q15：自动转写能撤销吗？</strong> 可以，<strong>按一次 <code>Ctrl+Z</code> 就能整段还原</strong>。写回是一次性粘贴，完成后立刻还原你的剪贴板。若某个程序禁用 <code>Ctrl+V</code>，把 <code>transcribe_writeback</code> 改成 <code>"type"</code>。</p>
+<p><strong>Q16：怎么把界面换成英文？</strong> 托盘右键 → <strong>界面语言</strong> → <code>English</code>，或在设置面板状态区下方的「界面语言」下拉里选 <code>English</code>。切换立即生效并写入 <code>config.json</code>；选 <code>自动（跟随系统）</code> 时按 Windows 显示语言决定。</p>
+<p><strong>Q17：打字很快时，偶尔有序列没有转换，或者字符顺序被打乱？</strong> 两件事叠在一起：</p>
+<p>① <strong>已修复的缺陷</strong>：注入的回删回波原本是“按次数”吞掉的，不看键名。打字很快时，你的下一个真实按键可能先于回波到达，把配额吃掉——于是这个按键被丢弃（该序列就不再转换），而注入的回删反而被当成真实按键。旧日志里确实留下了这类证据（<code>吞回波: 1</code>、<code>吞回波: left ctrl</code>）。现在改为<strong>按“键名 + 1.5 秒时间窗”记账</strong>，只吞 <code>backspace</code> 这类自己注入的键，配额过期自动作废；顺带把 <code>left ctrl</code> 这类修饰键别名也认全了。</p>
+<p>② <strong>键序的固有限制</strong>：注入的按键只能排在系统输入队列末尾。若你在回调执行的那几毫秒里已经敲下下一个键，系统会先处理你的按键、再处理注入的回删与字符，极端情况下字符顺序会颠倒。本程序已把回调里最耗时的日志写盘挪到注入之后，并把日志开销从每行约 427µs 降到约 10µs（41 倍），窗口因此小了很多；但“已排队的物理按键永远排在注入事件之前”这一点无法在用户态改变。经验上：正常手速（实测中位间隔 166ms，约 17% 的按键快于 50ms）不会遇到，只有连续极快输入时偶见。若追求极致稳定，可把 <code>config.json</code> 的 <code>debug</code> 设为 <code>false</code> 进一步减负。这一条的来龙去脉（现象 / 原因 / 处理 / 仍未解决的边界）见 <strong>第十六章第 1 条</strong>。</p>
+<h3 id="十四文件清单">十四、文件清单</h3>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">文件 File</th><th style="text-align:left">说明 Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>Start-Setu.bat</code></td><td style="text-align:left">双击启动（纯英文 ASCII，避免 cmd 代码页乱码）；关闭其窗口即退出</td></tr><tr><td style="text-align:left"><code>README.md</code></td><td style="text-align:left">本手册（中文 + English 双语对照）</td></tr><tr><td style="text-align:left"><code>LICENSE</code></td><td style="text-align:left">MIT 许可</td></tr><tr><td style="text-align:left"><code>.gitignore</code></td><td style="text-align:left">忽略运行时生成的文件（配置、日志、备份、缓存）</td></tr><tr><td style="text-align:left"><code>requirements.txt</code></td><td style="text-align:left">Python 依赖（keyboard / pystray / Pillow）</td></tr><tr><td style="text-align:left"><code>main.py</code></td><td style="text-align:left">程序入口（装配、键盘钩子、输出模式调度、自动转写接线、语言切换、单实例保护）</td></tr><tr><td style="text-align:left"><code>rules.json</code></td><td style="text-align:left">规则数据源（两种输出模式共用，由图形界面维护）</td></tr><tr><td style="text-align:left"><code>rules.default.json</code></td><td style="text-align:left">规则文件的出厂基线（「恢复默认」与首次建立时使用）</td></tr><tr><td style="text-align:left"><code>iast/config.py</code></td><td style="text-align:left"><code>config.json</code> 读写与默认值</td></tr><tr><td style="text-align:left"><code>iast/i18n.py</code></td><td style="text-align:left">中英双语文案表与语言解析（含自检 <code>python -m iast.i18n</code>）</td></tr><tr><td style="text-align:left"><code>iast/tray.py</code></td><td style="text-align:left">系统托盘（启停、输出模式、自动转写、方向、风格、写回、语言、设置、规则编辑器、退出）</td></tr><tr><td style="text-align:left"><code>iast/settings_ui.py</code></td><td style="text-align:left">设置面板</td></tr><tr><td style="text-align:left"><code>iast/rules_ui.py</code></td><td style="text-align:left">「转换规则编辑器」图形界面</td></tr><tr><td style="text-align:left"><code>iast/rule_engine.py</code></td><td style="text-align:left">规则解析与后缀匹配引擎</td></tr><tr><td style="text-align:left"><code>iast/rule_store.py</code></td><td style="text-align:left">规则数据的文档模型（校验 / 增删改 / 备份 / 原子写回）</td></tr><tr><td style="text-align:left"><code>iast/converter.py</code></td><td style="text-align:left">罗马字模式的按键状态机</td></tr><tr><td style="text-align:left"><code>iast/deva_converter.py</code></td><td style="text-align:left">天城文模式的按键状态机（整词重排版 + 最小回删 + 智能退格）</td></tr><tr><td style="text-align:left"><code>iast/devanagari.py</code></td><td style="text-align:left">罗马字 → 天城文渲染引擎（元音附标、连字、数字、标点）</td></tr><tr><td style="text-align:left"><code>iast/devanagari_reverse.py</code></td><td style="text-align:left">天城文 → 罗马字（可选 IAST / ISO 15919 风格）</td></tr><tr><td style="text-align:left"><code>iast/inserter.py</code></td><td style="text-align:left">SendInput 回删 + Unicode 注入</td></tr><tr><td style="text-align:left"><code>iast/inject_guard.py</code></td><td style="text-align:left">注入回波守卫（按键名 + 时间窗记账，含自检）</td></tr><tr><td style="text-align:left"><code>iast/hotkey.py</code></td><td style="text-align:left">热键字符串解析与匹配规则</td></tr><tr><td style="text-align:left"><code>iast/win_ime.py</code></td><td style="text-align:left">前台输入法中 / 英模式检测（含自检）</td></tr><tr><td style="text-align:left"><code>iast/transcribe.py</code></td><td style="text-align:left">选中文本自动转写编排（读选区 → 判方向 → 转换 → 写回）</td></tr><tr><td style="text-align:left"><code>iast/mouse_watch.py</code></td><td style="text-align:left">左键拖选轮询线程（仅功能开启时存在）</td></tr><tr><td style="text-align:left"><code>iast/clipboard.py</code></td><td style="text-align:left">剪贴板读写 + 非文本格式保护</td></tr><tr><td style="text-align:left"><code>iast/debuglog.py</code></td><td style="text-align:left">调试日志 <code>iast_debug.log</code>（由 <code>config.json</code> 的 <code>debug</code> 控制开关）</td></tr><tr><td style="text-align:left"><code>iast/iso15919_check.py</code></td><td style="text-align:left">ISO 15919（梵语部分）覆盖自检</td></tr><tr><td style="text-align:left"><code>iast/transcribe_check.py</code></td><td style="text-align:left">自动转写纯函数自检</td></tr><tr><td style="text-align:left"><code>iast/__init__.py</code></td><td style="text-align:left">包标记</td></tr><tr><td style="text-align:left"><code>tools/gen_vectors.py</code></td><td style="text-align:left">从 <code>rules.json</code> 生成网页版的默认规则与逐字对拍向量（写入同级的 <code>setu-web</code> 仓库）</td></tr><tr><td style="text-align:left"><code>tools/build_readme_html.py</code></td><td style="text-align:left">把本手册渲染成网页版 <code>readme.html</code>（写入同级的 <code>setu-web</code> 仓库）</td></tr></tbody></table></div>
+<p>以上即桌面版仓库中的<strong>全部文件</strong>。<code>config.json</code>、<code>rules.json.bak-*</code>（<code>backups/</code> 目录）、<code>iast_debug.log</code> 属于运行时生成物，已在 <code>.gitignore</code> 中排除；网页试用页（<code>index.html</code>、<code>readme.html</code>、<code>ai-log.html</code>、<code>styles.css</code>、<code>js/</code>、<code>test/</code>）在独立仓库 <code>setu-web</code>，在线地址 <code>https://triratnawa.github.io/setu-web/</code>。</p>
+<h3 id="十五已知限制">十五、已知限制</h3>
+<ul>
+<li>仅适配 Windows；以管理员权限运行的程序（部分 IDE、任务管理器）收不到注入，需以管理员身份运行本程序。</li>
+<li>少数新式应用（如 Win11 新版记事本）可能探测不到输入法模式，此时会照常转换，可手动停用。</li>
+<li>部分终端对组合字符显示不佳（见 Q3）。</li>
+<li>天城文模式依赖编辑器“逐字回删”的行为：若目标程序把字形簇整体回删（Word 等富文本编辑器常见），替换位置可能偏移；出现错位时按一次 <code>Ctrl+Z</code> 撤销后重新输入即可。</li>
+<li>吠陀符号 <code>ᳵ</code> / <code>ᳶ</code> 需要支持 Vedic Extensions 的字体才能显示。</li>
+<li>热键默认只拦截命中的那个按键；若某个软件用驱动级热键抢占同一组合，仍需换组合键。用 AltGr（右 Alt）输入欧洲字符时，含 <code>Ctrl+Alt</code> 的组合可能被判为热键。</li>
+<li>自动转写依赖剪贴板读取选区：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。</li>
+<li>界面语言只有中文 / English；<code>auto</code> 只看 Windows 显示语言，不看输入法或区域格式。</li>
+<li>连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q16）。</li>
+</ul>
+<h3 id="十六真实用户反馈及改进">十六、真实用户反馈及改进</h3>
+<p>下面三条是反馈最多的问题。每条按“现象 → 查到的原因 → 现在的处理 → 仍未解决的边界”写，方便对照自己遇到的情况；技术细节另见第十一章、第十五章与 FAQ 的 Q17。</p>
+<h4 id="1-组合快捷键与其他软件冲突">1. 组合快捷键与其他软件冲突</h4>
+<p><strong>现象</strong>：<code>Ctrl+Alt+I</code> 这类组合被别的软件占用，按下后两边同时响应；或者反过来，本程序抢走了其他软件的同名快捷键。</p>
+<p><strong>原因</strong>：用 <code>keyboard.add_hotkey(suppress=True)</code> 这类方式注册热键时，抑制粒度太粗——它只能把整个组合一起抑制，既容易与别的软件的同名组合互相干扰，也会让热键里的字母漏进前台程序。</p>
+<p><strong>处理</strong>：现在用自己实现的热键匹配 + 单一 <code>suppress=True</code> 阻断钩子，<strong>只拦截命中的那一个按键</strong>：<code>Ctrl</code>、<code>Alt</code> 本身照常传递，<code>Ctrl+Click</code>、<code>Ctrl+滚轮</code>、<code>Ctrl+C</code> / <code>Ctrl+V</code> 都不受影响。三个热键（<code>Ctrl+Alt+I</code> 启停、<code>Ctrl+Alt+D</code> 输出模式、<code>Ctrl+Alt+T</code> 自动转写）都能在设置面板里用 <code>录制…</code> 换成别的组合；若别的软件更需要这个组合，也可以在设置面板关掉 <code>热键命中时拦截按键</code>，让两边同时收到。</p>
+<p><strong>仍未解决</strong>：以管理员权限运行的程序收不到注入（需要对等权限运行本程序）；少数独占键盘钩子或全屏独占的程序（部分游戏、远程桌面）可能先一步吃掉按键，此时改用托盘菜单或改键更稳妥。</p>
+<h4 id="2-快速输入时不总是转写">2. 快速输入时不总是转写</h4>
+<p><strong>现象</strong>：手速快的时候（尤其是连着敲一个长词），个别序列没有转换，或者已经转出来的字符顺序乱了。</p>
+<p><strong>原因</strong>：两件事叠在一起。① 旧版本吞掉“自己注入的回删”时是<strong>按次数</strong>记账、不看键名：你紧接的真实按键可能先于回波到达并把配额吃掉，于是这个按键被丢弃、该序列不再转换，注入的回删反而被当成真实按键（旧日志里留下了 <code>吞回波: 1</code>、<code>吞回波: left ctrl</code> 这类证据）。② 注入的按键只能排到系统输入队列末尾：在回调执行的那几毫秒里你已经按下的键，一定先于注入的“回删 + 字符”被处理。</p>
+<p><strong>处理</strong>：回环保护改成<strong>按键名 + 1.5 秒时效</strong>记账（<code>iast/inject_guard.py</code>，只吞 <code>backspace</code> 这类确实由本程序注入的键，配额过期自动作废），并把 <code>left ctrl</code> 这类修饰键别名认全；同时把回调里最耗时的日志写盘挪到注入之后，日志开销从每行约 427 µs 降到约 10 µs（41 倍），竞争窗口因此小了很多。</p>
+<p><strong>仍未解决</strong>：注入事件排不到队列前面，这一点在用户态无法改变。实测正常手速（中位间隔 166 ms，约 17% 的按键快于 50 ms）不会遇到，只有持续极快输入时偶见；追求极致稳定可把 <code>config.json</code> 的 <code>debug</code> 设为 <code>false</code>。另外，<code>.r</code> 与 <code>.rr</code>、<code>,h</code> 与 <code>,hh</code> 这类“可能还有更长规则”的序列本来就会主动等下一键再决定，属于设计行为，不是漏转。</p>
+<h4 id="3-与中文输入法冲突">3. 与中文输入法冲突</h4>
+<p><strong>现象</strong>：中文输入法处于中文状态时，正在组字的拼音被打断、候选词消失，或者转换把组字内容切碎。</p>
+<p><strong>原因</strong>：程序只看按键序列、不看输入法状态；中文输入法组字时那几个字母本是拼音，却被当成转写序列处理。</p>
+<p><strong>处理</strong>：新增 IME 感知开关（设置面板 → <code>中文模式下自动暂停转换（IME 感知）</code>，<strong>默认关闭</strong>）：通过 <code>IMC_GETCONVERSIONMODE</code> 的原生位读取输入法状态，取不到时退回 <code>ImmGetConversionStatus</code>；该状态同时作用于实时转换与「选中文本自动转写」。开发中还纠正过一次误判——<code>IMC_GETOPENMODE</code> 对 TSF 输入法永远返回 0，早先拿它做否决条件会漏判，现已不再采用。</p>
+<p><strong>仍未解决</strong>：少数新式应用无法被探测输入法状态，此时仍会照常转换，需要手动用 <code>Ctrl+Alt+I</code> 停用（或打开上面的开关）。</p>
+<h3 id="十七致谢与来源">十七、致谢与来源</h3>
+<ul>
+<li><strong>编写协助</strong>：本程序的代码与文档在 <strong>DeepSeek-V41-Flash</strong> 模型与 <strong>DeepSeek Harness</strong> 的协助下编写与迭代；需求取舍、规则内容与验收标准由作者人工确认。</li>
+<li><strong>第三方库</strong>：<code>keyboard</code>、<code>pystray</code>、<code>Pillow</code>；界面仅使用 Python 标准库 Tkinter。</li>
+<li><strong>字体</strong>：<code>Nirmala UI</code>（天城文渲染与预览）、<code>Segoe UI</code>（罗马字 / ISO 文本）、<code>Microsoft YaHei UI</code>（中文界面）。</li>
+</ul>
+<hr>
+<h2 id="english">English</h2>
+<h3 id="1-what-this-is">1. What this is</h3>
+<p>梵桥 Setu is a lightweight Sanskrit input assistant that stays out of the way on Windows. You keep your keyboard in English (Latin) mode; it converts the letter sequences you type into <strong>Roman transliteration</strong> (either the IAST or the ISO 15919 convention) or <strong>Devanagari</strong>, straight into whatever program you are using — Word, a browser, VS Code, a terminal.</p>
+<p>Two design choices define it:</p>
+<ul>
+<li><strong>It never takes over your input method.</strong> No keyboard layout, no driver: the program listens passively and replaces only the sequences that match a rule. Everything else passes through untouched, so <code>hello</code> stays <code>hello</code> and your Chinese IME keeps working.</li>
+<li><strong>The rules are maintained in the GUI.</strong> Every key combination lives in <code>rules.json</code> and is edited with the built-in <strong>rule editor</strong>; saving applies immediately, and no text file or rule syntax has to be touched by hand.</li>
+</ul>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Output mode</th><th style="text-align:left">You type</th><th style="text-align:left">You get</th></tr></thead><tbody><tr><td style="text-align:left">Roman (default)</td><td style="text-align:left"><code>aa</code> / <code>.r</code> / <code>,r</code></td><td style="text-align:left"><code>ā</code> / <code>ṛ</code> / <code>r̥</code></td></tr><tr><td style="text-align:left">Devanagari</td><td style="text-align:left"><code>raama</code> / <code>k.sa</code> / <code>j,,naana</code></td><td style="text-align:left">राम / क्ष / ज्ञान</td></tr></tbody></table></div>
+<p>Both modes share the same key layout; press <code>Ctrl+Alt+D</code> to switch at any time.</p>
+<blockquote>
+<p><strong>Try it on the web</strong>: no install needed — the browser demo is published at <code>https://triratnawa.github.io/setu-web/</code> (repository <code>setu-web</code>), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms (see chapter 14).</p>
+</blockquote>
+<h3 id="2-highlights">2. Highlights</h3>
+<ul>
+<li><strong>Zero interference</strong>: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place (a spelling such as <code>hello</code>, which matches no rule, is left alone).</li>
+<li><strong>Two outputs, two conventions</strong>: the same key layout writes Roman transliteration or Devanagari, and Roman output comes in both IAST and ISO 15919 (including the combining forms <code>r̥</code> <code>l̥</code> <code>r̥̄</code> <code>l̥̄</code>).</li>
+<li><strong>Sandhi detail visible</strong>: fine sandhi spellings such as upadhmanīya (<code>ḫ</code> / Devanagari <code>ᳶ</code>) and jihvāmūlīya (<code>ẖ</code> / <code>ᳵ</code>) — the word-final visarga variants before p/ph and k/kh, on the keys <code>,h</code> / <code>,hh</code> (chapter 7, section 6) — are written exactly as they are; Devanagari mode also re-lays out the whole word on every key press, so dependent vowel signs, conjuncts, half letters and the word-final virama take shape live, and the ISO combining forms stay distinct from the IAST spellings.</li>
+<li><strong>Complete Unicode cover</strong>: dots below, macrons, dots above, rings below, candrabindu, avagraha, daṇḍa, the Vedic signs <code>ᳶ</code> <code>ᳵ</code> and Devanagari digits <code>०-९</code> are all on the key map — no code points to memorise.</li>
+<li><strong>In-place reverse transliteration</strong>: drag-select Devanagari or Roman text in any program and it is rewritten in the other writing system on release (one paste, so a single <code>Ctrl+Z</code> undoes it).</li>
+<li><strong>Rules you can change</strong>: <code>rules.json</code> is the single source of truth; the built-in <strong>rule editor</strong> adds, changes and deletes rules, previews the Devanagari, applies the change immediately and keeps rolling backups (in <code>backups/</code>, five copies, so the project folder stays tidy).</li>
+<li><strong>Lightweight and offline</strong>: pure Python + Tkinter, with only <code>keyboard</code>, <code>pystray</code> and <code>Pillow</code>; no network, no account, no text ever leaves the machine.</li>
+<li><strong>Coexists with Chinese IMEs</strong>: with the optional IME awareness enabled, conversion pauses automatically whenever the foreground input method is in Chinese mode, so your typing is never disturbed (<strong>this switch is off by default</strong> and has to be ticked in the settings panel).</li>
+</ul>
+<h3 id="3-how-it-compares-with-similar-tools">3. How it compares with similar tools</h3>
+<p>The table below is compiled from public documentation (checked December 2026); all of these tools keep evolving, so consult their own docs for the current state:</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Tool</th><th style="text-align:left">Form</th><th style="text-align:left">Output</th><th style="text-align:left">Editable rules</th><th style="text-align:left">Reverse transliteration</th><th style="text-align:left">Installation</th></tr></thead><tbody><tr><td style="text-align:left"><strong>梵桥 Setu</strong></td><td style="text-align:left">A small resident Windows helper</td><td style="text-align:left">Roman (IAST / ISO 15919) + Devanagari, into any program</td><td style="text-align:left">Yes (graphical editor, stored in <code>rules.json</code>)</td><td style="text-align:left">Yes (drag-select)</td><td style="text-align:left">None (no driver, no keyboard layout)</td></tr><tr><td style="text-align:left"><a href="https://abkai.net/en/online-keyboard/online-keyboard-iast/">Abkai's Online Keyboard: IAST</a></td><td style="text-align:left">Web page</td><td style="text-align:left">Roman only (IAST, ISO 15919 …); the page states explicitly that it does not produce Devanagari</td><td style="text-align:left">No</td><td style="text-align:left">No</td><td style="text-align:left">None, but you can only type inside the browser page</td></tr><tr><td style="text-align:left"><a href="https://www.aksharamukha.com/">Aksharamukha</a></td><td style="text-align:left">Web app / Python library</td><td style="text-align:left">Many scripts interconverted (Devanagari, IAST, ISO, Thai …)</td><td style="text-align:left">No (fixed presets)</td><td style="text-align:left">Yes (primarily paste-and-convert)</td><td style="text-align:left">None, but a converter rather than a resident input method</td></tr><tr><td style="text-align:left"><a href="https://help.keyman.com/keyboard/itrans_devanagari_sanskrit_vedic">Keyman · ITRANS / KaGaPa phonetic keyboards</a></td><td style="text-align:left">System-level keyboard</td><td style="text-align:left">Devanagari</td><td style="text-align:left">No</td><td style="text-align:left">No</td><td style="text-align:left">Keyman engine plus the keyboard package</td></tr><tr><td style="text-align:left"><a href="https://www.google.com/inputtools/">Google Input Tools</a></td><td style="text-align:left">Browser extension / cloud IME</td><td style="text-align:left">Devanagari, suggestion-driven and aimed mainly at Hindi</td><td style="text-align:left">No</td><td style="text-align:left">No</td><td style="text-align:left">Extension plus a network connection</td></tr></tbody></table></div>
+<p>梵桥 Setu therefore aims at a different job: <strong>typing Sanskrit wherever you already work</strong>, rather than opening a web page to convert text.</p>
+<ul>
+<li><strong>Lightweight</strong>: one bat file to start; no keyboard driver, no system IME registration, no network — the only footprint is a tray icon.</li>
+<li><strong>Both outputs in one</strong>: the same keys write Roman or Devanagari, switched live with <code>Ctrl+Alt+D</code>, so nothing has to be shuttled between two tools.</li>
+<li><strong>Flexible</strong>: the key map is not a hard-coded table but an editable text file; rename keys, add symbols or adopt your own transliteration habits, and the change applies at once.</li>
+<li><strong>Sandhi detail visible</strong>: sandhi spellings that other tools usually drop — upadhmanīya (<code>ḫ</code> / <code>ᳶ</code>), jihvāmūlīya (<code>ẖ</code> / <code>ᳵ</code>) — are written faithfully; Devanagari mode also shows how a conjunct or a half letter forms as you type.</li>
+<li><strong>Reverse transliteration in place</strong>: select existing Devanagari or Roman text and rewrite it directly — no copy, no second tool, and only one editing action, so undo stays clean.</li>
+<li><strong>Offline and private</strong>: everything runs locally; a selection passes through the clipboard only briefly and is restored immediately, and nothing is ever transmitted.</li>
+</ul>
+<h3 id="4-how-the-default-rules-are-designed">4. How the default rules are designed</h3>
+<p>The default keys follow the form and position of each mark: first whether it is a dot or some other mark, then whether it sits below or above; a long vowel is the same letter written twice. The rules live in <code>rules.json</code> (maintained through the GUI); the factory baseline is <code>rules.default.json</code>.</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Mark</th><th style="text-align:left">Leading key</th><th style="text-align:left">Letters</th></tr></thead><tbody><tr><td style="text-align:left">dot below</td><td style="text-align:left">one leading period <code>.</code></td><td style="text-align:left">ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ</td></tr><tr><td style="text-align:left">dot below + doubled</td><td style="text-align:left"><code>.</code> followed by the letter twice</td><td style="text-align:left">ṝ ḹ (<code>.rr</code>, <code>.ll</code>)</td></tr><tr><td style="text-align:left">dot above</td><td style="text-align:left">two leading periods <code>..</code></td><td style="text-align:left">ṅ ṁ</td></tr><tr><td style="text-align:left">other mark below</td><td style="text-align:left">one leading comma <code>,</code></td><td style="text-align:left">r̥ l̥ ḫ ẖ</td></tr><tr><td style="text-align:left">other mark below + doubled</td><td style="text-align:left"><code>,</code> followed by the letter twice</td><td style="text-align:left">r̥̄ l̥̄ (<code>,rr</code>, <code>,ll</code>)</td></tr><tr><td style="text-align:left">other mark above</td><td style="text-align:left">two leading commas <code>,,</code></td><td style="text-align:left">ñ ś m̐</td></tr><tr><td style="text-align:left">length</td><td style="text-align:left">the letter written twice</td><td style="text-align:left">ā ī ū ē ō</td></tr></tbody></table></div>
+<p>The leading keys stack on top of doubling with the prefix unchanged: <code>.rr</code> → ṝ, <code>.ll</code> → ḹ (dot below + doubling) and <code>,rr</code> → r̥̄, <code>,ll</code> → l̥̄ (other mark below + doubling).</p>
+<p>The two sandhi variants of <code>h</code> belong to the “other mark below” group and take a comma: <code>,h</code> → ḫ (upadhmanīya) and <code>,hh</code> → ẖ (jihvāmūlīya). <strong>The only exception in the whole scheme is the doubling in jihvāmūlīya</strong> — the extra <code>h</code> exists only to keep it apart from upadhmanīya and <strong>has nothing to do with length</strong>. (<code>h</code>'s dot-below slot is already taken by the visarga ḥ, i.e. <code>.h</code>, so this group never uses <code>.h</code>.)</p>
+<p>On top of this design the program adds:</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Addition</th><th style="text-align:left">What it is</th></tr></thead><tbody><tr><td style="text-align:left">A second output</td><td style="text-align:left">The same keys can emit Devanagari</td></tr><tr><td style="text-align:left">Vedic signs</td><td style="text-align:left"><code>,h</code> → <code>ḫ</code> (upadhmanīya, Devanagari <code>ᳶ</code>), <code>,hh</code> → <code>ẖ</code> (jihvāmūlīya, Devanagari <code>ᳵ</code>)</td></tr><tr><td style="text-align:left">Punctuation and signs</td><td style="text-align:left">avagraha <code>'</code> → <code>ऽ</code>, daṇḍa <code>|</code> <code>||</code> → <code>।</code> <code>॥</code>, candrabindu <code>,,m</code> → <code>ँ</code>, Devanagari digits <code>०-९</code></td></tr><tr><td style="text-align:left">ISO 15919 coverage</td><td style="text-align:left">The Sanskrit subset of ISO 15919 is checked item by item (<code>python -m iast.iso15919_check</code>); combining forms are handled separately from the IAST dot-below spellings</td></tr><tr><td style="text-align:left">Editability</td><td style="text-align:left">The rules became an editable, version-controllable text file with a graphical editor and automatic backups</td></tr><tr><td style="text-align:left">Prefix disambiguation</td><td style="text-align:left">Overlapping prefixes such as <code>.r</code> / <code>.rr</code>, <code>,r</code> / <code>,rr</code> and <code>,h</code> / <code>,hh</code> wait for one more key instead of converting too early</td></tr></tbody></table></div>
+<p><strong>Prefix disambiguation is computed from the current rule set</strong>, not hard-coded for the built-in rules: any rule you add or edit takes part at once. Add <code>qq</code> and <code>qqq</code> and typing <code>qq</code> waits for one more key (a third <code>q</code> uses <code>qqq</code>, a space flushes <code>qq</code>'s result); delete <code>qqq</code> and <code>qq</code> converts immediately again.</p>
+<p>One boundary case is documented deliberately: <strong>ळ (ISO <code>ḷ</code>)</strong>. Following IAST custom this program uses <code>ḷ</code> for ऌ, while <code>ळ</code> is outside the classical Sanskrit alphabet (it occurs in some Vedic texts and in Marathi), so add a rule if you need it.</p>
+<h3 id="5-starting-and-quitting">5. Starting and quitting</h3>
+<p><strong>Starting</strong>: double-click <code>Start-Setu.bat</code>. A console window appears, a red 梵 icon appears in the system tray, and the <strong>settings panel opens automatically</strong> so you can configure the program or try it out right away.</p>
+<ul>
+<li>Closing the settings panel only returns the program to the tray; <strong>the console window must stay open (it may be minimised) for the program to keep running, and closing it quits the program.</strong></li>
+<li>Every console line is bilingual: the first line is the bilingual tagline, and the hotkeys, output mode and rule count that follow each appear once in Chinese and once in English.</li>
+<li>To suppress the popup, set <code>open_settings_on_start</code> to <code>false</code> in <code>config.json</code>.</li>
+<li>The program is single-instance protected: a second start only reports “already running”. The mutex is <code>Setu_SingleInstance</code>, and the legacy name <code>IAST_Assistant_SingleInstance</code> is held as well, so an old and a new version cannot run side by side during an upgrade.</li>
+</ul>
+<p>You can also start it from the command line (same result):</p>
+<pre><code class="language-powershell">python main.py     # shows the console
+pythonw main.py    # silent background, no console window (quit via the tray menu)</code></pre>
+<p><strong>Quitting</strong>: close the console window, right-click the tray icon and choose <strong>Quit</strong>, or press <code>Ctrl+C</code> in the console.</p>
+<h3 id="6-enabling-pausing-conversion-switching-output-mode">6. Enabling / pausing conversion, switching output mode</h3>
+<p>Conversion is on by default and <strong>every start restores it to the enabled state</strong> (the paused state from the previous exit is not carried over). Two ways to control it:</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">Action</th></tr></thead><tbody><tr><td style="text-align:left">Global hotkey</td><td style="text-align:left">Press <strong><code>Ctrl+Alt+I</code></strong> to toggle enabled / paused (rebindable)</td></tr><tr><td style="text-align:left">Tray menu</td><td style="text-align:left">Right-click the tray icon → check / uncheck <strong>Enable conversion</strong></td></tr></tbody></table></div>
+<p>While paused the program does not touch keyboard input at all, the tray icon turns grey, and you can re-enable it at any time.</p>
+<p>The output mode (Roman / Devanagari) is a second, independent switch; the default is Roman:</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">Action</th></tr></thead><tbody><tr><td style="text-align:left">Global hotkey</td><td style="text-align:left">Press <strong><code>Ctrl+Alt+D</code></strong> to toggle Roman / Devanagari</td></tr><tr><td style="text-align:left">Tray menu</td><td style="text-align:left">Right-click the tray icon → <strong>Output mode</strong> → pick an entry</td></tr></tbody></table></div>
+<p>The choice is remembered for the next start. Devanagari mode is described in chapter 9.</p>
+<p>By default both hotkeys <strong>intercept the key that fires them</strong>: the letter never reaches the foreground application, so it cannot trigger another program's <code>Ctrl+Alt+I</code> / <code>Ctrl+Alt+D</code> and no stray character is left in the document. <code>Ctrl</code> and <code>Alt</code> themselves still pass through, so <code>Ctrl+Click</code>, <code>Ctrl+mouse wheel</code> and <code>Ctrl+C/V</code> are unaffected. This behaviour can be switched off in the settings panel.</p>
+<p>“Auto-transcribe selection” is a third, independent switch (off by default) with the default hotkey <code>Ctrl+Alt+T</code>; see chapter 10.</p>
+<h4 id="hotkey-reference">Hotkey reference</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Hotkey</th><th style="text-align:left">Function</th><th style="text-align:left">Configurable</th></tr></thead><tbody><tr><td style="text-align:left"><code>Ctrl+Alt+I</code></td><td style="text-align:left">Enable / pause real-time keyboard transliteration</td><td style="text-align:left">Yes (settings panel → <code>Record…</code>)</td></tr><tr><td style="text-align:left"><code>Ctrl+Alt+D</code></td><td style="text-align:left">Switch output mode (Roman / Devanagari)</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left"><code>Ctrl+Alt+T</code></td><td style="text-align:left">Turn “Auto-transcribe selection” on / off</td><td style="text-align:left">Yes</td></tr></tbody></table></div>
+<h3 id="7-conversion-rules-at-a-glance">7. Conversion rules at a glance</h3>
+<p>The rules live in <code>rules.json</code> in the project directory (design: chapter 4) and are added, changed and deleted through <strong>Edit rules…</strong> in the settings panel (chapter 11). <strong>Both output modes share this key layout</strong>: Roman mode writes the Roman letters directly, while Devanagari mode takes the decoded IAST text and transliterates it further into Devanagari (chapter 9). The sections below follow the order of the default rule file.</p>
+<h4 id="1-dots-below-leading-period">1. Dots below (leading period <code>.</code>)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>.r</code></td><td style="text-align:left">ṛ</td><td style="text-align:left"><code>.l</code></td><td style="text-align:left">ḷ</td><td style="text-align:left"><code>.t</code></td><td style="text-align:left">ṭ</td><td style="text-align:left"><code>.d</code></td><td style="text-align:left">ḍ</td></tr><tr><td style="text-align:left"><code>.n</code></td><td style="text-align:left">ṇ</td><td style="text-align:left"><code>.s</code></td><td style="text-align:left">ṣ</td><td style="text-align:left"><code>.m</code></td><td style="text-align:left">ṃ</td><td style="text-align:left"><code>.h</code></td><td style="text-align:left">ḥ</td></tr></tbody></table></div>
+<h4 id="2-dots-below-plus-length-leading-period-doubling">2. Dots below plus length (leading period + doubling)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>.rr</code></td><td style="text-align:left">ṝ</td><td style="text-align:left"><code>.ll</code></td><td style="text-align:left">ḹ</td></tr></tbody></table></div>
+<h4 id="3-dots-above-two-leading-periods">3. Dots above (two leading periods <code>..</code>)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>..n</code></td><td style="text-align:left">ṅ</td><td style="text-align:left"><code>..m</code></td><td style="text-align:left">ṁ</td></tr></tbody></table></div>
+<h4 id="4-other-marks-below-leading-comma">4. Other marks below (leading comma <code>,</code>)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,r</code></td><td style="text-align:left">r̥</td><td style="text-align:left"><code>,l</code></td><td style="text-align:left">l̥</td></tr></tbody></table></div>
+<h4 id="5-other-marks-below-plus-length-leading-comma-doubling">5. Other marks below plus length (leading comma + doubling)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,rr</code></td><td style="text-align:left">r̥̄</td><td style="text-align:left"><code>,ll</code></td><td style="text-align:left">l̥̄</td></tr></tbody></table></div>
+<h4 id="6-vedic-h-variants-leading-comma-h-doubled-h">6. Vedic h-variants (leading comma + h / doubled h)</h4>
+<p><code>h</code> already spends its dot-below slot on the visarga ḥ (<code>.h</code>), so the two sandhi variants join the “other mark below” group and take a comma; jihvāmūlīya doubles the <code>h</code> to keep the two apart. This doubling is <strong>not</strong> length.</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Devanagari</th><th style="text-align:left">Notes</th></tr></thead><tbody><tr><td style="text-align:left"><code>,h</code></td><td style="text-align:left">ḫ</td><td style="text-align:left">ᳶ</td><td style="text-align:left">upadhmanīya (before प / फ)</td></tr><tr><td style="text-align:left"><code>,hh</code></td><td style="text-align:left">ẖ</td><td style="text-align:left">ᳵ</td><td style="text-align:left">jihvāmūlīya (before क / ख)</td></tr></tbody></table></div>
+<h4 id="7-other-marks-above-two-leading-commas">7. Other marks above (two leading commas <code>,,</code>)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>,,n</code></td><td style="text-align:left">ñ</td><td style="text-align:left"><code>,,s</code></td><td style="text-align:left">ś</td><td style="text-align:left"><code>,,m</code></td><td style="text-align:left">m̐</td></tr></tbody></table></div>
+<h4 id="8-long-vowels-doubled-letters">8. Long vowels (doubled letters)</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>aa</code></td><td style="text-align:left">ā</td><td style="text-align:left"><code>ii</code></td><td style="text-align:left">ī</td><td style="text-align:left"><code>uu</code></td><td style="text-align:left">ū</td><td style="text-align:left"><code>ee</code></td><td style="text-align:left">ē</td><td style="text-align:left"><code>oo</code></td><td style="text-align:left">ō</td></tr></tbody></table></div>
+<h4 id="9-capitalisation">9. Capitalisation</h4>
+<p>In a multi-letter sequence, <strong>the case of the first letter decides the case of the result</strong> (the remaining letters may be in any case):</p>
+<ul>
+<li><code>Aa</code> → <strong>Ā</strong>, <code>aA</code> → ā</li>
+<li><code>.R</code> → <strong>Ṛ</strong>, <code>.RR</code> → <strong>Ṝ</strong>, <code>,R</code> → <strong>R̥</strong></li>
+<li><code>..N</code> → <strong>Ṅ</strong>, <code>,,S</code> → <strong>Ś</strong>, <code>,H</code> → <strong>Ḫ</strong>, <code>Aai</code> → <strong>Ā</strong>i</li>
+</ul>
+<h4 id="10-worked-examples">10. Worked examples</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">You type</th><th style="text-align:left">Roman output</th><th style="text-align:left">Devanagari output</th><th style="text-align:left">What it shows</th></tr></thead><tbody><tr><td style="text-align:left"><code>sa.mskaara</code></td><td style="text-align:left">saṃskāra</td><td style="text-align:left">संस्कार</td><td style="text-align:left">long vowels and anusvāra (<code>.m</code>)</td></tr><tr><td style="text-align:left"><code>k.satriya</code></td><td style="text-align:left">kṣatriya</td><td style="text-align:left">क्षत्रिय</td><td style="text-align:left">dot below plus an implicit conjunct</td></tr><tr><td style="text-align:left"><code>j,,naana</code></td><td style="text-align:left">jñāna</td><td style="text-align:left">ज्ञान</td><td style="text-align:left">two commas plus a conjunct</td></tr><tr><td style="text-align:left"><code>.r.si</code></td><td style="text-align:left">ṛṣi</td><td style="text-align:left">ऋषि</td><td style="text-align:left">a dot-below letter at the start of a word</td></tr><tr><td style="text-align:left"><code>sa.msk.rta</code></td><td style="text-align:left">saṃskṛta</td><td style="text-align:left">संस्कृत</td><td style="text-align:left">both mark groups inside one word</td></tr><tr><td style="text-align:left"><code>tapa,hphalam</code></td><td style="text-align:left">tapaḫphalam</td><td style="text-align:left">तपᳶफलम्</td><td style="text-align:left">upadhmanīya (<code>,h</code>)</td></tr><tr><td style="text-align:left"><code>du,hhkha</code></td><td style="text-align:left">duẖkha</td><td style="text-align:left">दुᳵख</td><td style="text-align:left">jihvāmūlīya (<code>,hh</code>)</td></tr><tr><td style="text-align:left"><code>raama</code></td><td style="text-align:left">rāma</td><td style="text-align:left">राम</td><td style="text-align:left">the simplest word</td></tr></tbody></table></div>
+<h4 id="11-vedic-signs-and-punctuation">11. Vedic signs and punctuation</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">You type</th><th style="text-align:left">Roman (IAST / ISO)</th><th style="text-align:left">Devanagari</th><th style="text-align:left">Notes</th></tr></thead><tbody><tr><td style="text-align:left"><code>,h</code></td><td style="text-align:left">ḫ</td><td style="text-align:left">ᳶ</td><td style="text-align:left">upadhmanīya (see 6)</td></tr><tr><td style="text-align:left"><code>,hh</code></td><td style="text-align:left">ẖ</td><td style="text-align:left">ᳵ</td><td style="text-align:left">jihvāmūlīya (see 6)</td></tr><tr><td style="text-align:left"><code>'</code></td><td style="text-align:left">'</td><td style="text-align:left">ऽ</td><td style="text-align:left">avagraha</td></tr><tr><td style="text-align:left"><code>|</code> / <code>||</code></td><td style="text-align:left">| / ||</td><td style="text-align:left">। / ॥</td><td style="text-align:left">daṇḍa / double daṇḍa</td></tr><tr><td style="text-align:left"><code>,,m</code></td><td style="text-align:left">m̐</td><td style="text-align:left">ँ</td><td style="text-align:left">candrabindu</td></tr><tr><td style="text-align:left"><code>0</code>–<code>9</code></td><td style="text-align:left">0–9</td><td style="text-align:left">०–९</td><td style="text-align:left">Devanagari digits</td></tr></tbody></table></div>
+<h4 id="12-explicit-control-keys-in-devanagari-mode">12. Explicit control keys in Devanagari mode</h4>
+<p>A few control characters let you fine-tune the layout while typing:</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Control character</th><th style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>_</code></td><td style="text-align:left">force a virama (<code>k_s</code> → क् + ष separately)</td></tr><tr><td style="text-align:left"><code>\</code></td><td style="text-align:left">break an implicit conjunct (inserts a ZWNJ, e.g. <code>k\.sa</code>)</td></tr><tr><td style="text-align:left"><code>'</code></td><td style="text-align:left">avagraha ऽ</td></tr><tr><td style="text-align:left"><code>|</code> / <code>||</code></td><td style="text-align:left">daṇḍa । / ॥</td></tr></tbody></table></div>
+<h3 id="8-iso-15919-coverage-self-check">8. ISO 15919 coverage self-check</h3>
+<p><code>python -m iast.iso15919_check</code> verifies item by item that every Sanskrit letter of ISO 15919 can be produced from the key map — 67 character checks plus 18 capitalisation checks. It doubles as the regression test that keeps the two conventions apart: the IAST forms <code>ṛ ṝ ḷ ḹ ṃ</code> and the ISO forms <code>r̥ r̥̄ l̥ l̥̄ ṁ</code> are validated independently.</p>
+<p>Other self-checks: <code>python -m iast.devanagari</code>, <code>python -m iast.rule_engine</code>, <code>python -m iast.rule_store</code>, <code>python -m iast.transcribe_check</code>, <code>python -m iast.i18n</code>, <code>python -m iast.win_ime</code>, <code>python -m iast.converter</code>, <code>python -m iast.deva_converter</code>, <code>python -m iast.inject_guard</code>.</p>
+<h3 id="9-devanagari-output-mode">9. Devanagari output mode</h3>
+<p>This is the program's second output mode: <strong>type Devanagari directly with the Roman keys</strong>. The key layout is still the one in <code>rules.json</code> (<code>aa</code>→ā, <code>.r</code>→ṛ, <code>,r</code>→r̥, <code>,,s</code>→ś and so on); only what appears on screen is Devanagari.</p>
+<h4 id="1-switching">1. Switching</h4>
+<p>Press <code>Ctrl+Alt+D</code>, or use the tray menu → <strong>Output mode</strong> → <strong>Devanagari</strong>, or pick “Devanagari” in the settings panel.</p>
+<h4 id="2-layout-handled-for-you">2. Layout (handled for you)</h4>
+<ul>
+<li><strong>Dependent vowel signs</strong>: a vowel after a consonant becomes a sign (<code>ka</code> → क, <code>kaa</code> → का, <code>ki</code> → कि).</li>
+<li><strong>Implicit conjuncts</strong>: consonant clusters form ligatures (<code>k.sa</code> → क्ष, <code>tra</code> → त्र, <code>j,,naana</code> → ज्ञान).</li>
+<li><strong>Half letters</strong>: half forms are chosen automatically when needed (<code>sarva</code> → सर्व).</li>
+<li><strong>Word-final virama</strong>: at a space, punctuation mark or digit, consonants without a vowel receive a virama (<code>raam</code> → राम्).</li>
+<li><strong>Digits and punctuation</strong>: <code>0-9</code> → ०-९, <code>|</code> / <code>||</code> → । / ॥, <code>'</code> → ऽ.</li>
+</ul>
+<p>Because the whole word is re-laid out repeatedly, you briefly see unconverted Latin characters while typing (for example क while you have typed <code>k</code>, or कa while a pending letter waits); the next key press or space turns it into the final form. This is inherent to delete-and-replace input methods — and it is exactly what makes the formation of conjuncts visible.</p>
+<h4 id="3-explicit-control-keys">3. Explicit control keys</h4>
+<p>See the table in chapter 7, section 8 (<code>_</code> forces a virama, <code>\</code> breaks a conjunct, and so on).</p>
+<h4 id="4-smart-backspace">4. Smart backspace</h4>
+<p>In Devanagari mode, Backspace steps back by displayed width — one glyph cluster counts as one character — so a ligature is never broken apart.</p>
+<h4 id="5-examples">5. Examples</h4>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">You type</th><th style="text-align:left">Devanagari</th></tr></thead><tbody><tr><td style="text-align:left"><code>raama</code></td><td style="text-align:left">राम</td></tr><tr><td style="text-align:left"><code>k.sa</code></td><td style="text-align:left">क्ष</td></tr><tr><td style="text-align:left"><code>j,,naana</code></td><td style="text-align:left">ज्ञान</td></tr><tr><td style="text-align:left"><code>sa.mskaara</code></td><td style="text-align:left">संस्कार</td></tr><tr><td style="text-align:left"><code>raama|</code></td><td style="text-align:left">राम।</td></tr></tbody></table></div>
+<h4 id="6-about-repha-and-glyph-rendering">6. About repha and glyph rendering</h4>
+<p>An <code>r</code> after a vowel is automatically written as the superscript repha (<code>dharma</code> → धर्म), which is simply the Devanagari layout rule and needs no special action. Individual fonts differ slightly in how they draw repha and conjuncts; that is a font matter, not a wrong character.</p>
+<h4 id="7-known-limitations-devanagari-mode">7. Known limitations (Devanagari mode)</h4>
+<ul>
+<li>Word boundaries are decided by spaces, punctuation and digits only; pressing Enter to break the line adds no word-final virama.</li>
+<li>Rich-text editors (Word and others) may delete a whole glyph cluster at once, which can shift the replacement position (chapter 15).</li>
+<li>The Vedic signs <code>ᳶ</code> <code>ᳵ</code> belong to Unicode's Vedic Extensions block; some fonts have no glyphs for them (they show as boxes) although the characters themselves are correct.</li>
+</ul>
+<h3 id="10-auto-transcribe-the-selection">10. Auto-transcribe the selection</h3>
+<p>Drag-select a piece of text, and on release the program <strong>rewrites the selection in the other writing system</strong>: Devanagari → Roman, or Roman → Devanagari. The feature is off by default; toggle it with <code>Ctrl+Alt+T</code>.</p>
+<h4 id="1-turning-it-on">1. Turning it on</h4>
+<p><code>Ctrl+Alt+T</code>, the tray item <strong>Auto-transcribe selection</strong>, or the checkbox of the same name in the settings panel (the three stay in sync).</p>
+<h4 id="2-when-it-triggers-mis-fire-protection">2. When it triggers (mis-fire protection)</h4>
+<ul>
+<li>It must be a <strong>mouse drag</strong>: the left button held for at least 4 px and 80 ms; double clicks, triple clicks and <code>Shift+arrow</code> selections do not count.</li>
+<li>If <code>Ctrl</code> / <code>Alt</code> / <code>Shift</code> / <code>Win</code> is still held after release, the program waits for it to be let go.</li>
+<li>The program's own windows, the desktop and the taskbar are ignored.</li>
+<li>With “pause conversion in Chinese mode” enabled, nothing is triggered while the IME is in Chinese mode (the log records “前台 IME 处于中文模式，跳过”), so Chinese selections are not converted by accident.</li>
+</ul>
+<h4 id="3-direction-and-style">3. Direction and style</h4>
+<ul>
+<li>Direction can be <strong>Auto-detect</strong> (more Devanagari code points → Roman, otherwise → Devanagari), <strong>Roman → Devanagari</strong> or <strong>Devanagari → Roman</strong>.</li>
+<li>Roman style can be <strong>IAST</strong> or <strong>ISO 15919</strong> (this only affects the Devanagari → Roman direction).</li>
+<li>Auto-detection does no language detection: a purely English selection is also converted to Devanagari as Roman (turn the feature off when you need to work in English).</li>
+</ul>
+<h4 id="4-clipboard-protection">4. Clipboard protection</h4>
+<p>Reading the selection and writing back both use the clipboard: the previous content and formats are saved, <code>Ctrl+C</code> is injected, the text is read, and the clipboard is <strong>restored immediately</strong>. If the clipboard holds an image, a file list or a waveform, this run is skipped so that nothing is ever overwritten.</p>
+<h4 id="5-writing-back-and-undo">5. Writing back, and undo</h4>
+<p>Write-back is a <strong>single paste</strong> (plain text → <code>Ctrl+V</code> → the clipboard is restored right away), so the target program records one editing action and <strong>one <code>Ctrl+Z</code> undoes the whole change</strong>. If some program forbids pasting, set <code>transcribe_writeback</code> to <code>"type"</code> in <code>config.json</code> to fall back to character-by-character typing (the undo granularity then depends on the target program).</p>
+<h4 id="6-known-limitations-auto-transcribe">6. Known limitations (auto-transcribe)</h4>
+<ul>
+<li>The selection must be copyable with <code>Ctrl+C</code>; on read-only pages (PDFs, web page body text) nothing happens because the copy fails.</li>
+<li>Very long selections (over 50,000 characters) are rejected.</li>
+<li>The few programs that forbid pasting need the typing fallback.</li>
+</ul>
+<h3 id="11-settings-panel-and-rule-editor">11. Settings panel and rule editor</h3>
+<h4 id="1-settings-panel">1. Settings panel</h4>
+<p>Right-click the tray icon → <strong>Open settings panel</strong> (it also opens automatically at startup). It contains:</p>
+<ul>
+<li><strong>Status area</strong>: the current enabled state, output mode, auto-transcribe state and hotkeys; the button toggles conversion.</li>
+<li><strong>Language</strong> (directly under the status area): the <code>Auto (system)</code> / <code>中文</code> / <code>English</code> drop-down. The interface is <strong>rebuilt in the chosen language immediately, with no restart</strong>; if the chosen language resolves to the one already in use (for example picking <code>中文</code> on a Chinese system), the choice is only recorded and no window is rebuilt. The <strong>Language</strong> submenu in the tray does the same.</li>
+<li><strong>Rules</strong>: shows the path of the current <code>rules.json</code> (read-only), with <strong>Reload rules</strong> to re-read it from disk and <strong>Edit rules…</strong> to open the graphical editor. Rules are maintained entirely in the GUI; there is no text file to open.</li>
+<ul>
+<li>Rules affect both output modes: the matched result is first treated as IAST text and, in Devanagari mode, transliterated onward.</li>
+</ul>
+<li><strong>Output mode</strong>: Roman / Devanagari radio buttons, plus the “switch-mode hotkey” and its record button.</li>
+<li><strong>Auto-transcribe selection</strong>: checkbox, hotkey record button, the three-way direction choice, the two-way style choice, and a note on the clipboard policy.</li>
+<li><strong>Hotkey interception switch</strong>: when checked, the key that fires the enable/disable or switch-mode hotkey is not delivered to the foreground application.</li>
+<li><strong>Enable/disable hotkey and switch-mode hotkey</strong>: click <code>Record…</code> and press the combination you want (including Ctrl/Alt modifiers is recommended).</li>
+<li><strong>Trial typing box</strong>: with conversion enabled, type in it to see the result immediately.</li>
+<ul>
+<li>In the program's own windows (the trial box, rule-editor dialogs) the keys are not “injected” back into the widget — the conversion is <strong>written straight into the focused widget</strong>, so characters such as <code>,,n</code> → <code>ñ</code> and <code>,r</code> → <code>r̥</code> always appear (Windows key injection silently drops U+00A0–U+00F9, which includes <code>ñ</code>).</li>
+<li>The trial box font follows the output mode: a Latin font (<code>Segoe UI</code>) in Roman mode, a Devanagari font (<code>Nirmala UI</code>) in Devanagari mode.</li>
+</ul>
+<li><strong>IME awareness switch</strong>: with “pause conversion in Chinese mode” checked (<strong>off by default</strong>), the program <strong>pauses both real-time conversion and auto-transcription</strong> as soon as the foreground IME is detected to be in Chinese mode. Detection reads the native-mode bit of the IME conversion mode (<code>IMC_GETCONVERSIONMODE</code>, falling back to <code>ImmGetConversionStatus</code>) instead of the IME “open state” — modern TSF input methods always report that as 0, which used to make the program mistake Chinese mode for English.</li>
+<li><strong>About</strong>: the bottom of the panel shows <code>梵桥 Setu v1.0 · N rules</code>.</li>
+<li><strong>Startup self-check</strong>: every start injects a harmless probe key to confirm that the global keyboard listener really works. If it fails, the console prints a <code>[FATAL]</code> warning, the tray title gains “(keyboard hook unavailable!)” and a warning label appears at the top of the panel.</li>
+</ul>
+<p>Settings are saved automatically to <code>config.json</code> in the project directory:</p>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">Field</th><th style="text-align:left">Default</th><th style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left"><code>language</code></td><td style="text-align:left"><code>"auto"</code></td><td style="text-align:left">UI language: <code>auto</code> follows the system UI language / <code>zh</code> / <code>en</code></td></tr><tr><td style="text-align:left"><code>open_settings_on_start</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">Open the settings panel automatically on startup; <code>false</code> keeps just the tray icon</td></tr><tr><td style="text-align:left"><code>rule_file</code></td><td style="text-align:left"><code>rules.json</code></td><td style="text-align:left">Path of the current rules file (maintained by the GUI)</td></tr><tr><td style="text-align:left"><code>hotkey</code> / <code>mode_hotkey</code> / <code>transcribe_hotkey</code></td><td style="text-align:left"><code>ctrl+alt+i</code> / <code>ctrl+alt+d</code> / <code>ctrl+alt+t</code></td><td style="text-align:left">The three hotkeys</td></tr><tr><td style="text-align:left"><code>hotkey_suppress</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">Swallow the key that fires a hotkey</td></tr><tr><td style="text-align:left"><code>output_mode</code></td><td style="text-align:left"><code>"iast"</code></td><td style="text-align:left"><code>iast</code> (Roman) / <code>devanagari</code></td></tr><tr><td style="text-align:left"><code>ime_auto_pause</code></td><td style="text-align:left"><code>false</code> (<code>true</code> in this project's config)</td><td style="text-align:left">Pause conversion and auto-transcription in Chinese mode</td></tr><tr><td style="text-align:left"><code>auto_transcribe</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Master switch for auto-transcribing the selection</td></tr><tr><td style="text-align:left"><code>transcribe_direction</code> / <code>transcribe_style</code></td><td style="text-align:left"><code>"auto"</code> / <code>"iast"</code></td><td style="text-align:left">Direction / Roman style</td></tr><tr><td style="text-align:left"><code>transcribe_writeback</code></td><td style="text-align:left"><code>"paste"</code></td><td style="text-align:left"><code>paste</code>: single paste (one undo); <code>type</code>: character-by-character fallback</td></tr><tr><td style="text-align:left"><code>debug</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">Write <code>iast_debug.log</code></td></tr></tbody></table></div>
+<h4 id="2-the-rule-editor">2. The rule editor</h4>
+<p>Click <strong>Edit rules…</strong> in the settings panel to open the “Rule Editor”. It reads and writes the rule file that is currently in effect, and <strong>the rule file remains the single source of truth</strong> — no database, no hidden state.</p>
+<ul>
+<li><strong>List</strong>: one rule per row, with the columns <code>Sequence</code>, <code>Result</code>, <code>Devanagari</code> (a preview of the result) and <code>Status</code>. The grid uses a Latin font (<code>Segoe UI</code>, with Devanagari supplied through system font linking), so the ISO 15919 spellings <code>r̥ / l̥ / r̥̄ / l̥̄</code> show a real <strong>ring below</strong> instead of looking like the IAST <code>ṛ / ḷ / ṝ / ḹ</code> with a dot below.</li>
+<ul>
+<li><code>In effect</code>: the rule that actually takes part in conversion (for a given sequence, the <strong>first occurrence</strong> wins).</li>
+<li><code>Duplicate (same result as line N)</code>: the same sequence and result written twice; both are equivalent.</li>
+<li><code>Overridden (line N wins)</code>: the same sequence defined again with a <strong>different result</strong>; the rule on line N takes over and this row never applies.</li>
+<li><code>Pending sequence</code>: this sequence is a prefix of another, longer rule (such as <code>.r</code> versus <code>.rr</code>); after typing it the program waits for the next key.</li>
+<li>Double-click a row (or select it and click <strong>Edit…</strong>) to change it.</li>
+</ul>
+<li><strong>Buttons</strong>: <code>New rule…</code>, <code>Edit…</code>, <code>Delete</code>, <code>Save &amp; apply</code> (writes back and takes effect immediately), <code>Revert changes</code>, <code>Reload</code>, <code>Restore defaults</code> (overwrites with the factory baseline <code>rules.default.json</code>).</li>
+<li><strong>Search box</strong>: filters the list by sequence or result.</li>
+<li><strong>Pending sequences follow the current rules live</strong>: add, change or delete a rule and both the “Pending sequence” marks and the waiting behaviour update immediately — nothing else to configure.</li>
+<li><strong>Safety measures</strong>: before saving, the file is backed up into <code>backups/</code> (<code>backups/rules.json.bak-YYYYMMDD-HHMMSS</code>, five rolling copies; backups left in the project root by older versions are moved in when the editor opens); writing uses a temp file plus an atomic replace; if another program changed the file in the meantime, you are asked to reload first.</li>
+</ul>
+<h3 id="12-how-it-works">12. How it works</h3>
+<p>The program listens to the global keyboard passively (it never intercepts keys and never touches keys that do not match), keeps a buffer of the most recent keystrokes, and performs a “longest suffix match” on every key press.</p>
+<ul>
+<li><strong>Roman mode</strong>: when a rule matches, it instantly sends backspaces to delete the original sequence and injects the Roman character. Rules whose prefixes overlap, such as <code>.r</code> and <code>.rr</code>, wait for the next key to disambiguate: after <code>.r</code>, typing <code>r</code> gives <code>ṝ</code>, while typing Space gives <code>ṛ </code>.</li>
+<li><strong>Devanagari mode</strong>: the matched IAST characters are merged into the “current word”; every key press recomputes the Devanagari spelling of the whole word and replaces only the tail that differs from the previous version (minimal delete-and-replace), so dependent vowel signs, conjuncts and half letters take shape in real time; a word is “finalised” (word-final virama added) at a space, punctuation mark or digit.</li>
+<li><strong>Injection</strong>: <code>SendInput</code> is used to emit “backspaces + Unicode characters” in one batch. Those echoes come back through the program's own keyboard hook, so they are swallowed by <strong>key name within a 1.5-second window</strong> (only keys the program itself injected, such as <code>backspace</code>) — this prevents a conversion loop without ever eating a real keystroke. When the target is one of the program's own windows, the text is written straight into the widget instead.</li>
+</ul>
+<h3 id="13-faq">13. FAQ</h3>
+<p><strong>Q1: Typing <code>aa</code> does not convert?</strong> Check in order: (1) is conversion paused (press <code>Ctrl+Alt+I</code>, or see whether the tray icon is grey); (2) open <code>iast_debug.log</code> — if there are no key records at all, the global hook is not working (the console should have printed a <code>[FATAL]</code> warning at startup), so try running the program as administrator; (3) if the log shows “IME 中文模式，跳过转换”, the IME is in Chinese mode — switch it to English; (4) is the target program running as administrator? Administrator windows cannot receive simulated keystrokes.</p>
+<p><strong>Q2: Replacement behaves strangely in Word or a browser?</strong> Word's AutoCorrect and grammar-style browser extensions may rewrite the text at the very moment of replacement, creating a race. Turn AutoCorrect off in the affected software, or verify in Notepad first. Devanagari mode is especially sensitive to Word's whole-glyph-cluster deletion (chapter 15).</p>
+<p><strong>Q3: In a terminal, <code>r̥</code> shows as two separate symbols?</strong> That is a difference in how the terminal renders combining characters (U+0325 ring below, U+0304 macron). The characters themselves are correct and display properly when pasted into Word or a browser.</p>
+<p><strong>Q4: <code>Ctrl+Alt+I</code> / <code>Ctrl+Alt+D</code> clash with other software?</strong> Click the corresponding <code>Record…</code> in the settings panel and use a different combination.</p>
+<p><strong>Q5: How do I change or extend the rules?</strong> Tray → <strong>Open settings panel</strong> → <strong>Edit rules…</strong>: <code>New rule…</code> takes a sequence and a result (the letter buttons insert special characters), double-clicking an entry edits it, <code>Delete</code> removes it, and <strong>Save &amp; apply</strong> takes effect at once (with automatic backups). Rules are maintained only through the GUI; hand-editing <code>rules.json</code> is neither needed nor recommended.</p>
+<p><strong>Q6: What if the config file or the rules file is lost?</strong> Deleting <code>config.json</code> rebuilds it with the defaults (loading <code>rules.json</code> from the project directory, the three hotkeys, Roman output). If <code>rules.json</code> is missing, the program rebuilds it from the shipped <code>rules.default.json</code>; if even that baseline is gone, it starts with an empty rule file and you can add rules in the editor.</p>
+<p><strong>Q7: In Devanagari mode the letters “jump around” as I type?</strong> That is inherent to delete-and-replace input methods (see chapter 9). The next key press or space produces the final form.</p>
+<p><strong>Q8: Why do English words turn into Devanagari in Devanagari mode?</strong> That mode treats every Latin letter as Sanskrit transliteration, so <code>hello</code> is written हेल्लो. Press <code>Ctrl+Alt+D</code> to switch back to Roman mode when you need English.</p>
+<p><strong>Q9: <code>k.sa</code> produces क्ष, but I want क् and ष displayed separately?</strong> Put a backslash between them: <code>k\.sa</code> (which inserts a ZWNJ conjunct separator).</p>
+<p><strong>Q10: Do the hotkeys affect other software?</strong> By default, no. The program only intercepts the letter key of the hotkey, so other software never receives it; <code>Ctrl</code> and <code>Alt</code> pass through as usual and <code>Ctrl+Click</code>, <code>Ctrl+C/V</code> are unaffected. If you turn off “Swallow the hotkey's own key”, the key is also delivered to the foreground application.</p>
+<p><strong>Q11: The hotkey does not respond?</strong> (1) Make sure no other software has claimed the combination with a driver-level or global hotkey API, and pick another one (one with <code>Shift</code> or a function key is recommended); (2) check that <code>iast_debug.log</code> contains a <code>热键触发:</code> record — if not, the key never reached this program; (3) if the log has no key records at all, follow the hook troubleshooting in Q1.</p>
+<p><strong>Q12: Selecting text does not auto-transcribe?</strong> (1) Is the feature on (<code>Ctrl+Alt+T</code> / the tray checkmark / the settings checkbox); (2) was it a <strong>drag</strong> selection; (3) were you still holding a modifier key after release; (4) is the IME in Chinese mode (it is skipped then); (5) open the last lines of <code>iast_debug.log</code> to find the reason.</p>
+<p><strong>Q13: Why does the log say “clipboard busy”?</strong> When the clipboard holds non-text content such as an image or a file list, the program skips this run so that your clipboard is not overwritten. Clear the clipboard or copy some text and try again.</p>
+<p><strong>Q14: A purely English selection is converted to Devanagari too?</strong> That is by design: Latin letters are always treated as Roman transliteration (<code>hello world</code> → <code>हेल्लो wओर्ल्द्</code>), because “is this Sanskrit?” cannot be decided reliably. Press <code>Ctrl+Alt+T</code> to turn the feature off while you work in English.</p>
+<p><strong>Q15: Can auto-transcription be undone?</strong> Yes — <strong>one <code>Ctrl+Z</code> restores the whole block</strong>. Write-back is a single paste, and your clipboard is restored right afterwards. If some program forbids <code>Ctrl+V</code>, set <code>transcribe_writeback</code> to <code>"type"</code> in <code>config.json</code>.</p>
+<p><strong>Q16: How do I switch the interface to English?</strong> Right-click the tray icon → <strong>Language</strong> → <code>English</code>, or pick <code>English</code> in the “Language” drop-down in the settings panel. The switch takes effect immediately and is written to <code>config.json</code>; with <code>Auto (system)</code> the choice follows the Windows display language.</p>
+<p><strong>Q17: When I type very fast, a sequence sometimes is not converted, or characters end up out of order?</strong> Two things were at play:</p>
+<p>① <strong>A fixed defect</strong>: the echoes of the injected backspaces used to be swallowed purely by count, ignoring the key name. When you type fast, your next real keystroke can arrive before those echoes, consume the allowance — that keystroke is dropped (so its sequence never converts) while the injected backspace is treated as a real key. The old log contained exactly that evidence (<code>吞回波: 1</code>, <code>吞回波: left ctrl</code>). Echoes are now accounted <strong>by key name within a 1.5-second window</strong> (only keys the program injected, such as <code>backspace</code>), the allowance expires on its own, and modifier aliases such as <code>left ctrl</code> are recognised.</p>
+<p>② <strong>An inherent ordering limit</strong>: injected keys can only join the end of the system input queue. If you press the next key during the few milliseconds of the callback, the system processes your key first and the injected delete-and-type afterwards, so at extreme speed the order can invert. The most expensive work (log writing) has been moved after the injection and made 41× cheaper (≈427µs → ≈10µs per line), which shrinks the window a lot, but a physical key already queued cannot be reordered from user mode. In practice normal typing (median gap measured at 166 ms; about 17% of keys faster than 50 ms) never hits this; only sustained very fast input occasionally does. For maximum stability set <code>debug</code> to <code>false</code> in <code>config.json</code>. The full story of this item — symptom, cause, what we did, what is still open — is in <strong>chapter 16, item 1</strong>.</p>
+<h3 id="14-file-list">14. File list</h3>
+<div class="doc-table"><table><thead><tr><th style="text-align:left">File</th><th style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>Start-Setu.bat</code></td><td style="text-align:left">Double-click to start (plain ASCII English, so a changing cmd code page can never garble it); close its window to quit</td></tr><tr><td style="text-align:left"><code>README.md</code></td><td style="text-align:left">This manual (Chinese + English side by side)</td></tr><tr><td style="text-align:left"><code>LICENSE</code></td><td style="text-align:left">MIT licence</td></tr><tr><td style="text-align:left"><code>.gitignore</code></td><td style="text-align:left">Ignores files generated at run time (configuration, logs, backups, caches)</td></tr><tr><td style="text-align:left"><code>requirements.txt</code></td><td style="text-align:left">Python dependencies (keyboard / pystray / Pillow)</td></tr><tr><td style="text-align:left"><code>main.py</code></td><td style="text-align:left">Program entry point (wiring, keyboard hook, output-mode dispatch, auto-transcription wiring, language switching, single-instance protection)</td></tr><tr><td style="text-align:left"><code>rules.json</code></td><td style="text-align:left">Rule data source (shared by both output modes, maintained through the GUI)</td></tr><tr><td style="text-align:left"><code>rules.default.json</code></td><td style="text-align:left">Factory baseline of the rules (“Restore defaults” and first start)</td></tr><tr><td style="text-align:left"><code>iast/config.py</code></td><td style="text-align:left"><code>config.json</code> reading, writing and defaults</td></tr><tr><td style="text-align:left"><code>iast/i18n.py</code></td><td style="text-align:left">Chinese/English string tables and language resolution (self-check <code>python -m iast.i18n</code>)</td></tr><tr><td style="text-align:left"><code>iast/tray.py</code></td><td style="text-align:left">System tray (enable/disable, output mode, auto-transcription, direction, style, write-back, language, settings, rule editor, quit)</td></tr><tr><td style="text-align:left"><code>iast/settings_ui.py</code></td><td style="text-align:left">Settings panel</td></tr><tr><td style="text-align:left"><code>iast/rules_ui.py</code></td><td style="text-align:left">The “Rule Editor” graphical interface</td></tr><tr><td style="text-align:left"><code>iast/rule_engine.py</code></td><td style="text-align:left">Rule parsing and suffix-matching engine</td></tr><tr><td style="text-align:left"><code>iast/rule_store.py</code></td><td style="text-align:left">Document model of the rule data (validate / edit / back up / atomic write-back)</td></tr><tr><td style="text-align:left"><code>iast/converter.py</code></td><td style="text-align:left">Key state machine for Roman mode</td></tr><tr><td style="text-align:left"><code>iast/deva_converter.py</code></td><td style="text-align:left">Key state machine for Devanagari mode (whole-word re-layout + minimal delete-and-replace + smart backspace)</td></tr><tr><td style="text-align:left"><code>iast/devanagari.py</code></td><td style="text-align:left">Roman → Devanagari rendering engine (dependent vowel signs, conjuncts, digits, punctuation)</td></tr><tr><td style="text-align:left"><code>iast/devanagari_reverse.py</code></td><td style="text-align:left">Devanagari → Roman (IAST or ISO 15919 style)</td></tr><tr><td style="text-align:left"><code>iast/inserter.py</code></td><td style="text-align:left">SendInput backspaces + Unicode injection</td></tr><tr><td style="text-align:left"><code>iast/inject_guard.py</code></td><td style="text-align:left">Echo guard for injected keys (accounted by key name and time window; with self-check)</td></tr><tr><td style="text-align:left"><code>iast/hotkey.py</code></td><td style="text-align:left">Hotkey string parsing and matching rules</td></tr><tr><td style="text-align:left"><code>iast/win_ime.py</code></td><td style="text-align:left">Foreground IME Chinese/English mode detection (with self-check)</td></tr><tr><td style="text-align:left"><code>iast/transcribe.py</code></td><td style="text-align:left">Auto-transcription orchestration (read selection → detect direction → convert → write back)</td></tr><tr><td style="text-align:left"><code>iast/mouse_watch.py</code></td><td style="text-align:left">Left-button drag polling thread (exists only while the feature is enabled)</td></tr><tr><td style="text-align:left"><code>iast/clipboard.py</code></td><td style="text-align:left">Clipboard read/write plus non-text format protection</td></tr><tr><td style="text-align:left"><code>iast/debuglog.py</code></td><td style="text-align:left">Debug log <code>iast_debug.log</code> (on/off through <code>debug</code> in <code>config.json</code>)</td></tr><tr><td style="text-align:left"><code>iast/iso15919_check.py</code></td><td style="text-align:left">ISO 15919 (Sanskrit subset) coverage self-check</td></tr><tr><td style="text-align:left"><code>iast/transcribe_check.py</code></td><td style="text-align:left">Pure-function self-check for auto-transcription</td></tr><tr><td style="text-align:left"><code>iast/__init__.py</code></td><td style="text-align:left">Package marker</td></tr><tr><td style="text-align:left"><code>tools/gen_vectors.py</code></td><td style="text-align:left">Generates the browser demo's default rules and character-by-character parity vectors from <code>rules.json</code> (writes into the sibling <code>setu-web</code> repository)</td></tr><tr><td style="text-align:left"><code>tools/build_readme_html.py</code></td><td style="text-align:left">Renders this manual as the web page <code>readme.html</code> (writes into the sibling <code>setu-web</code> repository)</td></tr></tbody></table></div>
+<p>These are <strong>all the files</strong> in the desktop repository. <code>config.json</code>, <code>rules.json.bak-*</code> (the <code>backups/</code> folder) and <code>iast_debug.log</code> are generated at run time and excluded by <code>.gitignore</code>; the browser demo (<code>index.html</code>, <code>readme.html</code>, <code>ai-log.html</code>, <code>styles.css</code>, <code>js/</code>, <code>test/</code>) lives in a separate repository, <code>setu-web</code>, published at <code>https://triratnawa.github.io/setu-web/</code>.</p>
+<h3 id="15-known-limitations">15. Known limitations</h3>
+<ul>
+<li>Windows only. Programs running with administrator privileges (some IDEs, Task Manager) cannot receive injected input — run this program as administrator for those.</li>
+<li>A few modern applications (such as the new Notepad in Windows 11) may not expose the IME mode; conversion then simply continues, and you can pause it manually.</li>
+<li>Some terminals render combining characters poorly (see Q3).</li>
+<li>Devanagari mode relies on the editor's “delete one character at a time” behaviour: if the target program deletes a glyph cluster as a whole (common in rich-text editors such as Word), the replacement position may shift — press <code>Ctrl+Z</code> once and retype.</li>
+<li>The Vedic signs <code>ᳵ</code> / <code>ᳶ</code> need a font that covers Vedic Extensions to be visible.</li>
+<li>By default the hotkeys intercept only the key that fires them; if some software claims the same combination with a driver-level hotkey, pick another one. When AltGr (right Alt) is used for European characters, combinations containing <code>Ctrl+Alt</code> may be mistaken for hotkeys.</li>
+<li>Auto-transcription reads the selection through the clipboard: non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.</li>
+<li>The interface offers Chinese and English only; <code>auto</code> looks at the Windows display language, not at the IME or the regional settings.</li>
+<li>During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q16).</li>
+</ul>
+<h3 id="16-real-user-feedback-and-what-we-changed">16. Real user feedback and what we changed</h3>
+<p>These three come up most often. Each is written as symptom → cause we found → what we did → what is still left, so you can match it against your own case; technical details are in chapters 11 and 15 and FAQ Q17.</p>
+<h4 id="1-hotkey-combinations-colliding-with-other-software">1. Hotkey combinations colliding with other software</h4>
+<p><strong>Symptom</strong>: something else already owns <code>Ctrl+Alt+I</code>, so both react at once; or the other way round — this program takes a shortcut another tool wanted.</p>
+<p><strong>Cause</strong>: registering hotkeys with <code>keyboard.add_hotkey(suppress=True)</code> suppresses a combination as a whole — too coarse: it interferes with other software owning the same combination, and the letter inside the hotkey leaks into the foreground program.</p>
+<p><strong>What we did</strong>: the program uses its own hotkey matcher plus a single <code>suppress=True</code> blocker hook, so <strong>only the matching key is swallowed</strong>: <code>Ctrl</code> and <code>Alt</code> themselves pass through, and <code>Ctrl+Click</code>, <code>Ctrl+wheel</code>, <code>Ctrl+C</code> / <code>Ctrl+V</code> are unaffected. All three hotkeys (<code>Ctrl+Alt+I</code> on/off, <code>Ctrl+Alt+D</code> output mode, <code>Ctrl+Alt+T</code> auto-transcribe) can be changed with <code>Record…</code> in the settings panel; if the other program needs the combination more, switch off <code>热键命中时拦截按键</code> there and both will receive it.</p>
+<p><strong>Still open</strong>: windows running as administrator do not accept injected input (run this program at the same privilege level); a few programs that take an exclusive keyboard hook or run exclusive full screen (some games, remote desktop) may grab the keys first — the tray menu or a different hotkey is the safer route there.</p>
+<h4 id="2-fast-typing-does-not-always-transliterate">2. Fast typing does not always transliterate</h4>
+<p><strong>Symptom</strong>: at speed — especially when typing a long word in one burst — the odd sequence is not converted, or the characters come out in the wrong order.</p>
+<p><strong>Cause</strong>: two things at once. ① The old version swallowed the echoes of its own injected backspaces <strong>by count</strong>, ignoring the key name: your next real keystroke could arrive before the echo and consume the allowance, so that keystroke was dropped (and its sequence never converted) while the injected backspace was treated as a real key — the old log still showed the evidence (<code>吞回波: 1</code>, <code>吞回波: left ctrl</code>). ② Injected keys can only join the end of the system input queue: keys you pressed during the few milliseconds of the callback are always processed before the injected delete-and-type.</p>
+<p><strong>What we did</strong>: echoes are now accounted <strong>by key name with a 1.5-second time window</strong> (<code>iast/inject_guard.py</code>, swallowing only keys the program really injected, such as <code>backspace</code>, with the allowance expiring on its own), and modifier aliases such as <code>left ctrl</code> are recognised. The most expensive work in the callback — writing the log — was moved after the injection and made 41× cheaper (≈427 µs → ≈10 µs per line), which shrinks the race window a lot.</p>
+<p><strong>Still open</strong>: user-mode code cannot put injected events ahead of keys already queued. Normal typing (median gap measured at 166 ms; about 17% of keys faster than 50 ms) never hits this, but sustained very fast input occasionally does; for maximum stability set <code>debug</code> to <code>false</code> in <code>config.json</code>. Separately, sequences that might still grow into a longer rule — <code>.r</code> versus <code>.rr</code>, <code>,h</code> versus <code>,hh</code> — deliberately wait for one more key: that is the design, not a missed conversion.</p>
+<h4 id="3-conflicts-with-chinese-input-methods">3. Conflicts with Chinese input methods</h4>
+<p><strong>Symptom</strong>: while the Chinese IME is in Chinese mode, the pinyin being composed is interrupted, the candidate window disappears, or the composition is chopped up by conversions.</p>
+<p><strong>Cause</strong>: the program looked only at the key sequence, not at the IME state, so letters that were really pinyin got treated as transliteration sequences.</p>
+<p><strong>What we did</strong>: an IME-aware switch (settings panel → <code>中文模式下自动暂停转换（IME 感知）</code>, <strong>off by default</strong>) reads the IME state through the native <code>IMC_GETCONVERSIONMODE</code> bit and falls back to <code>ImmGetConversionStatus</code>; the same state gates both live conversion and auto-transcribe. One misjudgement was corrected along the way: <code>IMC_GETOPENMODE</code> always returns 0 for TSF input methods, so using it as a veto silently missed cases; it is no longer consulted.</p>
+<p><strong>Still open</strong>: a few modern apps cannot be probed for the IME state; conversion continues there, so pause it with <code>Ctrl+Alt+I</code> (or turn the switch on).</p>
+<h3 id="17-credits-and-sources">17. Credits and sources</h3>
+<ul>
+<li><strong>Writing assistance</strong>: the code and documentation of this program were written and iterated with the help of the <strong>DeepSeek-V41-Flash</strong> model and <strong>DeepSeek Harness</strong>; requirements, rule content and acceptance criteria were reviewed by the author.</li>
+<li><strong>Third-party libraries</strong>: <code>keyboard</code>, <code>pystray</code>, <code>Pillow</code>; the interface uses only the Python standard library Tkinter.</li>
+<li><strong>Fonts</strong>: <code>Nirmala UI</code> (Devanagari rendering and previews), <code>Segoe UI</code> (Roman / ISO text), <code>Microsoft YaHei UI</code> (Chinese interface).</li>
+</ul>
+    </article>
   </section>
 
 </main>
@@ -393,11 +615,12 @@
 <footer>
   <div class="wrap">
     <p class="log-foot-note" style="margin-bottom:10px;">
-      梵桥 Setu · 页面同样可以离线保存后打开；本页不含追踪脚本。
+      梵桥 Setu · 本页由仓库 README.md 生成，样式随站点一起离线可用，不含追踪脚本。
     </p>
     <p class="link-row" style="margin:0;">
       <a class="btn btn-ghost btn-small" href="index.html">在线试用 · Try it</a>
       <a class="btn btn-ghost btn-small" href="ai-log.html">协作日志 · Log</a>
+      <a class="btn btn-ghost btn-small" href="https://github.com/Triratnawa/setu/blob/main/README.md">仓库 README.md · Repo</a>
       <a class="btn btn-ghost btn-small" href="https://github.com/Triratnawa/setu">桌面版仓库 · Repo</a>
     </p>
   </div>

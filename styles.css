@@ -540,3 +540,103 @@ footer p { margin: 0 0 6px; }
   table.grid .col-status { width: 30%; }
   table.grid .col-action { width: 12%; }
 }
+
+/* ---------- README 文档页正文（由 tools/build_readme_html.py 生成的 HTML） ---------- */
+.readme-hero { padding: 44px 0 4px; }
+.readme-meta {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 900px;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--line-strong);
+}
+.readme-jump { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 0; }
+.readme-jump span { font-size: 13px; color: var(--muted); }
+.readme-doc { max-width: 940px; }
+.readme-doc > h1:first-child { margin-top: 0; }
+.readme-doc h1 {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--indigo);
+  margin: 0 0 14px;
+}
+.readme-doc h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--indigo);
+  margin: 40px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line-strong);
+  scroll-margin-top: 80px;
+}
+.readme-doc h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--terracotta);
+  margin: 30px 0 10px;
+  scroll-margin-top: 80px;
+}
+.readme-doc h4 {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--indigo);
+  margin: 22px 0 8px;
+}
+.readme-doc p { margin: 0 0 12px; }
+.readme-doc ul, .readme-doc ol { margin: 0 0 14px; padding-left: 22px; }
+.readme-doc li { margin: 5px 0; }
+.readme-doc li > ul, .readme-doc li > ol { margin: 5px 0 5px; }
+.readme-doc a { color: var(--terracotta); border-bottom: 1px dashed rgba(168, 67, 42, 0.5); }
+.readme-doc a:hover { border-bottom-style: solid; }
+.readme-doc strong { color: var(--terracotta); }
+.readme-doc hr { border: 0; border-top: 2px solid var(--line-strong); margin: 26px 0; }
+.readme-doc code {
+  font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+  font-size: 13px;
+  background: var(--paper-deep);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.readme-doc pre {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  overflow-x: auto;
+}
+.readme-doc pre code { background: none; padding: 0; font-size: 13px; }
+.readme-doc blockquote {
+  margin: 0 0 16px;
+  padding: 10px 16px;
+  border-left: 4px solid var(--gold);
+  background: rgba(191, 155, 48, 0.12);
+  border-radius: 0 8px 8px 0;
+}
+.readme-doc blockquote p:last-child { margin-bottom: 0; }
+.readme-doc .doc-table {
+  margin: 0 0 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+.readme-doc table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.readme-doc th, .readme-doc td {
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(195, 166, 120, 0.5);
+}
+.readme-doc thead th { background: var(--paper-deep); color: var(--indigo); white-space: nowrap; }
+.readme-doc tbody tr:nth-child(even) { background: rgba(239, 224, 193, 0.32); }
+.readme-doc td code, .readme-doc th code { white-space: nowrap; }
+@media (max-width: 640px) {
+  .readme-doc h1 { font-size: 27px; }
+  .readme-doc h2 { font-size: 22px; }
+  .readme-doc h3 { font-size: 18.5px; }
+  .readme-doc th, .readme-doc td { padding: 6px 8px; font-size: 13px; }
+}

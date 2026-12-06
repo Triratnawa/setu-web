@@ -182,20 +182,33 @@ check("readme.html 标签基本闭合",
       (readme_parser.errors[:3], readme_parser.stack[:3]))
 
 check("readme.html 含中英双语锚点",
-      'id="zh"' in readme_html and 'id="en"' in readme_html,
-      ('#zh' if 'id="zh"' in readme_html else '-',
-       '#en' if 'id="en"' in readme_html else '-'))
+      'id="中文"' in readme_html and 'id="english"' in readme_html,
+      ('#中文' if 'id="中文"' in readme_html else '-',
+       '#english' if 'id="english"' in readme_html else '-'))
 
-readme_sections = ["为谁做", "怎么用", "AI 工具", "真实用户反馈", "已知限制",
-                   "Who it is for", "How to use", "AI tools",
-                   "Real user feedback", "Known limitations"]
+readme_sections = ["一、这是什么", "二、主要特性", "四、默认规则的设计",
+                   "真实用户反馈及改进", "已知限制",
+                   "1. What this is", "2. Highlights",
+                   "16. Real user feedback and what we changed",
+                   "15. Known limitations"]
 readme_missing_sections = [s for s in readme_sections if s not in readme_html]
-check("readme.html 覆盖必需的说明章节（中英各五项）",
+check("readme.html 覆盖完整版手册的必备章节（中英各五项）",
       not readme_missing_sections, readme_missing_sections)
 
-check("readme.html 留有两处署名占位",
-      readme_html.count("Attribution placeholder") >= 2,
-      readme_html.count("Attribution placeholder"))
+check("readme.html 保留仓库 README.md 的链接",
+      readme_html.count("https://github.com/Triratnawa/setu/blob/main/README.md") >= 2,
+      readme_html.count("https://github.com/Triratnawa/setu/blob/main/README.md"))
+
+check("readme.html 由完整手册生成（表格与代码块都已渲染）",
+      readme_html.count("<table>") >= 20 and readme_html.count("<pre>") >= 2
+      and "</table>" in readme_html,
+      (readme_html.count("<table>"), readme_html.count("<pre>")))
+
+check("readme.html 无残留 Markdown 标记",
+      "**" not in readme_html and "](" not in readme_html)
+
+check("readme.html 保留署名占位",
+      "Attribution placeholder" in readme_html)
 
 check("readme.html 链回首页与协作日志",
       'href="index.html"' in readme_html and 'href="ai-log.html"' in readme_html)

@@ -28,12 +28,15 @@ the **`setu`** repository.
 ## 与桌面版保持一致 / Staying in sync
 
 前端默认规则 `js/rules-data.js` 与一致性向量 `test/vectors.json` 都由**桌面仓库**的
-`tools/gen_vectors.py` 从 `rules.json` 生成（`rules.json` 在本仓库留一份镜像，供静态检查比对）：
+`tools/gen_vectors.py` 从 `rules.json` 生成（`rules.json` 在本仓库留一份镜像，供静态检查比对）。
+本页的 `readme.html` 也是生成的：由桌面仓库的 `tools/build_readme_html.py` 从仓库 `README.md`
+渲染而来（页面顶部保留指向仓库 README.md 的链接），改手册请改 README.md 后重新生成。
 
 ```bash
 # 在桌面仓库（setu/）目录下执行，产物写入同级的 setu-web/
 python tools/gen_vectors.py --rules   # 只更新 js/rules-data.js
 python tools/gen_vectors.py           # 同时重算 test/vectors.json 的全部期望值
+python tools/build_readme_html.py     # 重新生成 readme.html
 ```
 
 检查 / Checks：
