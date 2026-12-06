@@ -14,7 +14,7 @@
    * 以后把真实地址填进来（例如 './download.html'、'README.md'、'ai-log.html'），
    * 页面上所有带 data-page 的链接会自动生效，无需改动 HTML。 */
   var PAGES = {
-    download: '',
+    download: 'https://github.com/Triratnawa/setu/releases/latest',
     readme: 'readme.html',      // README 页（目标用户 / 用法 / AI 工具 / 用户反馈）
     log: 'ai-log.html'          // AI 协作日志（已提供）
   };
