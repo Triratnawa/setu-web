@@ -52,6 +52,7 @@
 <div class="panel readme-doc readme-front">
 <blockquote><p><strong>（署名占位 · Attribution placeholder）</strong></p></blockquote>
 <blockquote><p><strong>本手册描述的是桌面版</strong>（Windows 上的常驻小工具）。网页试用页 <code>https://triratnawa.github.io/setu-web/</code> 用同一套规则、同一套渲染算法复现了它的<strong>大部分主要功能</strong>（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。</p>
+<p><strong>仓库拆分</strong>：网页试用页（<code>web/</code>）在独立仓库 <code>setu-web</code>，线上地址 <code>https://triratnawa.github.io/setu-web/</code>；本仓库只包含桌面版。手册中提到 <code>web/…</code> 路径时，指的是那个仓库里的文件。</p>
 <p><strong>This manual describes the desktop app</strong> (the small resident tool for Windows). The browser demo <code>https://triratnawa.github.io/setu-web/</code> reproduces <strong>most of its main features</strong> with the same rules and the same rendering algorithms (try typing, converting, the key reference, editing rules); a few desktop-only abilities — writing into any program, rewriting a selection in place, reading the IME state — are not available in the browser, and the demo page says so itself.</p>
 <p><strong>Repository layout</strong> — the browser demo (<code>web/</code>) lives in its own repository, <code>setu-web</code>, and is published at <code>https://triratnawa.github.io/setu-web/</code>; this repository contains the desktop app only. Wherever this manual mentions <code>web/…</code> paths, it is describing files in that repository.</p></blockquote>
 </div>
@@ -88,12 +89,13 @@
 </ul>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">输出模式</th><th style="text-align:left">键入</th><th style="text-align:left">得到</th></tr></thead><tbody><tr><td style="text-align:left">罗马字（默认）</td><td style="text-align:left"><code>aa</code> / <code>.r</code> / <code>,r</code></td><td style="text-align:left"><code>ā</code> / <code>ṛ</code> / <code>r̥</code></td></tr><tr><td style="text-align:left">天城文</td><td style="text-align:left"><code>raama</code> / <code>k.sa</code> / <code>j,,naana</code></td><td style="text-align:left">राम / क्ष / ज्ञान</td></tr></tbody></table></div>
 <p>两种模式共用同一套键位，按 <code>Ctrl+Alt+D</code> 随时切换。</p>
-<blockquote><p><strong>网页试用</strong>：不想先装软件？网页试用版在 <code>https://triratnawa.github.io/setu-web/</code>（仓库 <code>setu-web</code>），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则——见第十四章。</p></blockquote>
+<blockquote><p><strong>网页试用</strong>：不想先装软件？网页试用版在 <code>https://triratnawa.github.io/setu-web/</code>（仓库 <code>setu-web</code>），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则。</p></blockquote>
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="二主要特性">二、主要特性</h3>
 <ul>
 <li><strong>零干扰</strong>：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换（例如 <code>hello</code> 这样没有命中规则的拼写不会被改动）。</li>
+<li><strong>在任何程序里都能打（桌面版）</strong>：不装键盘、不改输入法，Word、浏览器、VS Code、终端里都能直接把梵语打出来。</li>
 <li><strong>双输出、双规范</strong>：同一套键位既能写罗马字，也能写天城文；罗马字既支持 IAST，也支持 ISO 15919（含 <code>r̥</code> <code>l̥</code> <code>r̥̄</code> <code>l̥̄</code> 这类组合符号写法）。</li>
 <li><strong>连声细节可见</strong>：能如实写出 upadhmanīya（<code>ḫ</code> / 天城文 <code>ᳶ</code>）与 jihvāmūlīya（<code>ẖ</code> / <code>ᳵ</code>）这类连声写法——它们分别是词末 visarga 出现在 p/ph 与 k/kh 之前的变体（键位 <code>,h</code> / <code>,hh</code>，见第七章第 6 节）；天城文模式还会逐键重排整词，让元音附标、隐式连字、半字母与词尾 virama 实时成形，ISO 的组合写法也与 IAST 各自区分。</li>
 <li><strong>写全 Unicode</strong>：下加点、上加横线、上加点、下加圈、candrabindu、avagraha、daṇḍa、吠陀符号 <code>ᳶ</code> <code>ᳵ</code>、天城文数字 <code>०-९</code> 都在键位表里，不必查码位。</li>
@@ -157,7 +159,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="七转换规则速查">七、转换规则速查</h3>
-<p>规则来源：项目目录下的 <code>rules.json</code>（设计原则见第四章），全部通过设置面板的 <strong>编辑规则…</strong> 图形界面增删改（见第十一章）。<strong>两种输出模式共用这套键位</strong>：罗马字模式直接写出罗马字；天城文模式把解码出的 IAST 文本再转写为天城文（见第九章）。下面小节的顺序就是默认规则文件里的顺序。</p>
+<p>规则来源：项目目录下的 <code>rules.json</code>（设计原则见第四章），全部通过设置面板的 <strong>编辑规则…</strong> 图形界面增删改（见第十一章）。<strong>两种输出模式共用这套键位</strong>：罗马字模式直接写出罗马字；天城文模式把规则解码出的罗马字文本（IAST 或 ISO 15919 写法）再转写为天城文（见第九章）。下面小节的顺序就是默认规则文件里的顺序。</p>
 <h4 id="1-下加点前置句点">1. 下加点（前置句点 <code>.</code>）</h4>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th><th style="text-align:left">输入 Input</th><th style="text-align:left">输出 Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>.r</code></td><td style="text-align:left">ṛ</td><td style="text-align:left"><code>.l</code></td><td style="text-align:left">ḷ</td><td style="text-align:left"><code>.t</code></td><td style="text-align:left">ṭ</td><td style="text-align:left"><code>.d</code></td><td style="text-align:left">ḍ</td></tr><tr><td style="text-align:left"><code>.n</code></td><td style="text-align:left">ṇ</td><td style="text-align:left"><code>.s</code></td><td style="text-align:left">ṣ</td><td style="text-align:left"><code>.m</code></td><td style="text-align:left">ṃ</td><td style="text-align:left"><code>.h</code></td><td style="text-align:left">ḥ</td></tr></tbody></table></div>
 <h4 id="2-下加点-长音前置句点-双写">2. 下加点 + 长音（前置句点 + 双写）</h4>
@@ -210,7 +212,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 </ul>
 <p>因为整词反复重排，输入过程中会短暂看到未转换的拉丁字符（例如打到 <code>k</code> 时显示 क，紧跟待定字母时显示 कa），下一个按键或空格后即变成最终形态。这是“回删替换”式输入法的固有现象，不是错误——也正是它让连字与半字母的成形过程可见。</p>
 <h4 id="3-显式控制键">3. 显式控制键</h4>
-<p>见第七章第 8 节的表格（<code>_</code> 强制 virama、<code>\</code> 断开连字等）。</p>
+<p>见第七章第 12 节的表格（<code>_</code> 强制 virama、<code>\</code> 断开连字等）。</p>
 <h4 id="4-智能回删">4. 智能回删</h4>
 <p>在天城文模式下按退格，回退量按显示宽度计算（一个字形簇算一格），不会把连字拆坏。</p>
 <h4 id="5-输入示例">5. 输入示例</h4>
@@ -262,7 +264,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <li><strong>界面语言</strong>（位于状态区正下方）：<code>自动（跟随系统）</code> / <code>中文</code> / <code>English</code> 下拉。切换后界面<strong>立即重建为所选语言、无需重启</strong>；若所选语言与当前实际语言相同（例如系统本就是中文时选 <code>中文</code>），只记录选择、不重建窗口。托盘菜单里的 <strong>界面语言</strong> 子菜单效果相同。</li>
 <li><strong>规则</strong>：显示当前规则文件 <code>rules.json</code> 的路径（只读），右侧 <code>重新加载规则</code> 从磁盘重读、<code>编辑规则…</code> 打开图形化编辑器。规则完全在界面里维护，不需要打开任何文本文件。</li>
 <ul>
-<li>规则同时作用于两种输出模式：规则命中的结果先作为 IAST 文本，在天城文模式下再继续转写为天城文。</li>
+<li>规则同时作用于两种输出模式：规则命中的结果是罗马字（IAST 或 ISO 15919 写法），在天城文模式下再继续转写为天城文。</li>
 </ul>
 <li><strong>输出模式</strong>：罗马字 / 天城文 单选，并显示“切换模式快捷键”及其录制按钮。</li>
 <li><strong>选中文本自动转写</strong>：勾选框、快捷键录制按钮、方向三选一、罗马字风格二选一，以及剪贴板保护策略说明。</li>
@@ -301,7 +303,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <p>程序被动监听全局键盘（不拦截、不改动未命中的按键），维护一个最近按键缓冲区，每次按键做“后缀最长匹配”。</p>
 <ul>
 <li><strong>罗马字模式</strong>：命中规则后瞬间发回退键删除原序列并注入罗马字。形如 <code>.r</code> 与 <code>.rr</code> 的前缀重叠规则会自动等待下一个按键消歧：输入 <code>.r</code> 后接着输 <code>r</code> 得到 <code>ṝ</code>，输空格则得到 <code>ṛ </code>。</li>
-<li><strong>天城文模式</strong>：命中的 IAST 字符合并成“当前词”，每次按键都重新计算整词的天城文写法，并只替换与上一版不同的尾部（最小回删替换），因此元音附标、连字与半字母都是实时成形的；词末遇到空格 / 标点 / 数字时再“定稿”（补词尾 virama）。</li>
+<li><strong>天城文模式</strong>：规则命中的字符（IAST 或 ISO 15919 写法）合并成“当前词”，每次按键都重新计算整词的天城文写法，并只替换与上一版不同的尾部（最小回删替换），因此元音附标、连字与半字母都是实时成形的；词末遇到空格 / 标点 / 数字时再“定稿”（补词尾 virama）。</li>
 <li><strong>注入方式</strong>：用 <code>SendInput</code> 一次性发出“回删 + Unicode 字符”事件；这些回波会被自己的键盘钩子看见，因此按<strong>键名 + 1.5 秒时间窗</strong>记账吞掉（只吞 <code>backspace</code> 这类确实由本程序注入的键），既避免转换回环，又不会误吞用户真实按键。目标若是本程序自己的窗口，则改为直接写入控件。</li>
 </ul>
 </article>
@@ -325,7 +327,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <p><strong>Q16：怎么把界面换成英文？</strong> 托盘右键 → <strong>界面语言</strong> → <code>English</code>，或在设置面板状态区下方的「界面语言」下拉里选 <code>English</code>。切换立即生效并写入 <code>config.json</code>；选 <code>自动（跟随系统）</code> 时按 Windows 显示语言决定。</p>
 <p><strong>Q17：打字很快时，偶尔有序列没有转换，或者字符顺序被打乱？</strong> 两件事叠在一起：</p>
 <p>① <strong>已修复的缺陷</strong>：注入的回删回波原本是“按次数”吞掉的，不看键名。打字很快时，你的下一个真实按键可能先于回波到达，把配额吃掉——于是这个按键被丢弃（该序列就不再转换），而注入的回删反而被当成真实按键。旧日志里确实留下了这类证据（<code>吞回波: 1</code>、<code>吞回波: left ctrl</code>）。现在改为<strong>按“键名 + 1.5 秒时间窗”记账</strong>，只吞 <code>backspace</code> 这类自己注入的键，配额过期自动作废；顺带把 <code>left ctrl</code> 这类修饰键别名也认全了。</p>
-<p>② <strong>键序的固有限制</strong>：注入的按键只能排在系统输入队列末尾。若你在回调执行的那几毫秒里已经敲下下一个键，系统会先处理你的按键、再处理注入的回删与字符，极端情况下字符顺序会颠倒。本程序已把回调里最耗时的日志写盘挪到注入之后，并把日志开销从每行约 427µs 降到约 10µs（41 倍），窗口因此小了很多；但“已排队的物理按键永远排在注入事件之前”这一点无法在用户态改变。经验上：正常手速（实测中位间隔 166ms，约 17% 的按键快于 50ms）不会遇到，只有连续极快输入时偶见。若追求极致稳定，可把 <code>config.json</code> 的 <code>debug</code> 设为 <code>false</code> 进一步减负。这一条的来龙去脉（现象 / 原因 / 处理 / 仍未解决的边界）见 <strong>第十六章第 1 条</strong>。</p>
+<p>② <strong>键序的固有限制</strong>：注入的按键只能排在系统输入队列末尾。若你在回调执行的那几毫秒里已经敲下下一个键，系统会先处理你的按键、再处理注入的回删与字符，极端情况下字符顺序会颠倒。本程序已把回调里最耗时的日志写盘挪到注入之后，并把日志开销从每行约 427µs 降到约 10µs（41 倍），窗口因此小了很多；但“已排队的物理按键永远排在注入事件之前”这一点无法在用户态改变。经验上：正常手速（实测中位间隔 166ms，约 17% 的按键快于 50ms）不会遇到，只有连续极快输入时偶见。若追求极致稳定，可把 <code>config.json</code> 的 <code>debug</code> 设为 <code>false</code> 进一步减负。这一条的来龙去脉（现象 / 原因 / 处理 / 仍未解决的边界）见 <strong>第十六章第 2 条</strong>。</p>
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="十四文件清单">十四、文件清单</h3>
@@ -343,12 +345,12 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <li>热键默认只拦截命中的那个按键；若某个软件用驱动级热键抢占同一组合，仍需换组合键。用 AltGr（右 Alt）输入欧洲字符时，含 <code>Ctrl+Alt</code> 的组合可能被判为热键。</li>
 <li>自动转写依赖剪贴板读取选区：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。</li>
 <li>界面语言只有中文 / English；<code>auto</code> 只看 Windows 显示语言，不看输入法或区域格式。</li>
-<li>连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q16）。</li>
+<li>连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q17）。</li>
 </ul>
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="十六真实用户反馈及改进">十六、真实用户反馈及改进</h3>
-<p>下面三条是反馈最多的问题。每条按“现象 → 查到的原因 → 现在的处理 → 仍未解决的边界”写，方便对照自己遇到的情况；技术细节另见第十一章、第十五章与 FAQ 的 Q17。</p>
+<p>每条按“现象 → 查到的原因 → 现在的处理 → 仍未解决的边界”写，方便对照自己遇到的情况；技术细节另见第十一章、第十五章与 FAQ 的 Q17。</p>
 <h4 id="1-组合快捷键与其他软件冲突">1. 组合快捷键与其他软件冲突</h4>
 <p><strong>现象</strong>：<code>Ctrl+Alt+I</code> 这类组合被别的软件占用，按下后两边同时响应；或者反过来，本程序抢走了其他软件的同名快捷键。</p>
 <p><strong>原因</strong>：用 <code>keyboard.add_hotkey(suppress=True)</code> 这类方式注册热键时，抑制粒度太粗——它只能把整个组合一起抑制，既容易与别的软件的同名组合互相干扰，也会让热键里的字母漏进前台程序。</p>
@@ -406,12 +408,13 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 </ul>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">Output mode</th><th style="text-align:left">You type</th><th style="text-align:left">You get</th></tr></thead><tbody><tr><td style="text-align:left">Roman (default)</td><td style="text-align:left"><code>aa</code> / <code>.r</code> / <code>,r</code></td><td style="text-align:left"><code>ā</code> / <code>ṛ</code> / <code>r̥</code></td></tr><tr><td style="text-align:left">Devanagari</td><td style="text-align:left"><code>raama</code> / <code>k.sa</code> / <code>j,,naana</code></td><td style="text-align:left">राम / क्ष / ज्ञान</td></tr></tbody></table></div>
 <p>Both modes share the same key layout; press <code>Ctrl+Alt+D</code> to switch at any time.</p>
-<blockquote><p><strong>Try it on the web</strong>: no install needed — the browser demo is published at <code>https://triratnawa.github.io/setu-web/</code> (repository <code>setu-web</code>), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms (see chapter 14).</p></blockquote>
+<blockquote><p><strong>Try it on the web</strong>: no install needed — the browser demo is published at <code>https://triratnawa.github.io/setu-web/</code> (repository <code>setu-web</code>), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms.</p></blockquote>
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="2-highlights">2. Highlights</h3>
 <ul>
 <li><strong>Zero interference</strong>: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place (a spelling such as <code>hello</code>, which matches no rule, is left alone).</li>
+<li><strong>Sanskrit in any program (desktop app)</strong>: no keyboard to install and no input method to change — type Sanskrit straight into Word, a browser, VS Code or a terminal.</li>
 <li><strong>Two outputs, two conventions</strong>: the same key layout writes Roman transliteration or Devanagari, and Roman output comes in both IAST and ISO 15919 (including the combining forms <code>r̥</code> <code>l̥</code> <code>r̥̄</code> <code>l̥̄</code>).</li>
 <li><strong>Sandhi detail visible</strong>: fine sandhi spellings such as upadhmanīya (<code>ḫ</code> / Devanagari <code>ᳶ</code>) and jihvāmūlīya (<code>ẖ</code> / <code>ᳵ</code>) — the word-final visarga variants before p/ph and k/kh, on the keys <code>,h</code> / <code>,hh</code> (chapter 7, section 6) — are written exactly as they are; Devanagari mode also re-lays out the whole word on every key press, so dependent vowel signs, conjuncts, half letters and the word-final virama take shape live, and the ISO combining forms stay distinct from the IAST spellings.</li>
 <li><strong>Complete Unicode cover</strong>: dots below, macrons, dots above, rings below, candrabindu, avagraha, daṇḍa, the Vedic signs <code>ᳶ</code> <code>ᳵ</code> and Devanagari digits <code>०-९</code> are all on the key map — no code points to memorise.</li>
@@ -475,7 +478,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="7-conversion-rules-at-a-glance">7. Conversion rules at a glance</h3>
-<p>The rules live in <code>rules.json</code> in the project directory (design: chapter 4) and are added, changed and deleted through <strong>Edit rules…</strong> in the settings panel (chapter 11). <strong>Both output modes share this key layout</strong>: Roman mode writes the Roman letters directly, while Devanagari mode takes the decoded IAST text and transliterates it further into Devanagari (chapter 9). The sections below follow the order of the default rule file.</p>
+<p>The rules live in <code>rules.json</code> in the project directory (design: chapter 4) and are added, changed and deleted through <strong>Edit rules…</strong> in the settings panel (chapter 11). <strong>Both output modes share this key layout</strong>: Roman mode writes the Roman letters directly, while Devanagari mode takes the decoded Roman text (IAST or ISO 15919 spellings) and transliterates it further into Devanagari (chapter 9). The sections below follow the order of the default rule file.</p>
 <h4 id="1-dots-below-leading-period">1. Dots below (leading period <code>.</code>)</h4>
 <div class="doc-table"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left"><code>.r</code></td><td style="text-align:left">ṛ</td><td style="text-align:left"><code>.l</code></td><td style="text-align:left">ḷ</td><td style="text-align:left"><code>.t</code></td><td style="text-align:left">ṭ</td><td style="text-align:left"><code>.d</code></td><td style="text-align:left">ḍ</td></tr><tr><td style="text-align:left"><code>.n</code></td><td style="text-align:left">ṇ</td><td style="text-align:left"><code>.s</code></td><td style="text-align:left">ṣ</td><td style="text-align:left"><code>.m</code></td><td style="text-align:left">ṃ</td><td style="text-align:left"><code>.h</code></td><td style="text-align:left">ḥ</td></tr></tbody></table></div>
 <h4 id="2-dots-below-plus-length-leading-period-doubling">2. Dots below plus length (leading period + doubling)</h4>
@@ -528,7 +531,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 </ul>
 <p>Because the whole word is re-laid out repeatedly, you briefly see unconverted Latin characters while typing (for example क while you have typed <code>k</code>, or कa while a pending letter waits); the next key press or space turns it into the final form. This is inherent to delete-and-replace input methods — and it is exactly what makes the formation of conjuncts visible.</p>
 <h4 id="3-explicit-control-keys">3. Explicit control keys</h4>
-<p>See the table in chapter 7, section 8 (<code>_</code> forces a virama, <code>\</code> breaks a conjunct, and so on).</p>
+<p>See the table in chapter 7, section 12 (<code>_</code> forces a virama, <code>\</code> breaks a conjunct, and so on).</p>
 <h4 id="4-smart-backspace">4. Smart backspace</h4>
 <p>In Devanagari mode, Backspace steps back by displayed width — one glyph cluster counts as one character — so a ligature is never broken apart.</p>
 <h4 id="5-examples">5. Examples</h4>
@@ -580,7 +583,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 <li><strong>Language</strong> (directly under the status area): the <code>Auto (system)</code> / <code>中文</code> / <code>English</code> drop-down. The interface is <strong>rebuilt in the chosen language immediately, with no restart</strong>; if the chosen language resolves to the one already in use (for example picking <code>中文</code> on a Chinese system), the choice is only recorded and no window is rebuilt. The <strong>Language</strong> submenu in the tray does the same.</li>
 <li><strong>Rules</strong>: shows the path of the current <code>rules.json</code> (read-only), with <strong>Reload rules</strong> to re-read it from disk and <strong>Edit rules…</strong> to open the graphical editor. Rules are maintained entirely in the GUI; there is no text file to open.</li>
 <ul>
-<li>Rules affect both output modes: the matched result is first treated as IAST text and, in Devanagari mode, transliterated onward.</li>
+<li>Rules affect both output modes: the matched result is Roman text (IAST or ISO 15919 spellings) and, in Devanagari mode, transliterated onward.</li>
 </ul>
 <li><strong>Output mode</strong>: Roman / Devanagari radio buttons, plus the “switch-mode hotkey” and its record button.</li>
 <li><strong>Auto-transcribe selection</strong>: checkbox, hotkey record button, the three-way direction choice, the two-way style choice, and a note on the clipboard policy.</li>
@@ -619,7 +622,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 <p>The program listens to the global keyboard passively (it never intercepts keys and never touches keys that do not match), keeps a buffer of the most recent keystrokes, and performs a “longest suffix match” on every key press.</p>
 <ul>
 <li><strong>Roman mode</strong>: when a rule matches, it instantly sends backspaces to delete the original sequence and injects the Roman character. Rules whose prefixes overlap, such as <code>.r</code> and <code>.rr</code>, wait for the next key to disambiguate: after <code>.r</code>, typing <code>r</code> gives <code>ṝ</code>, while typing Space gives <code>ṛ </code>.</li>
-<li><strong>Devanagari mode</strong>: the matched IAST characters are merged into the “current word”; every key press recomputes the Devanagari spelling of the whole word and replaces only the tail that differs from the previous version (minimal delete-and-replace), so dependent vowel signs, conjuncts and half letters take shape in real time; a word is “finalised” (word-final virama added) at a space, punctuation mark or digit.</li>
+<li><strong>Devanagari mode</strong>: the matched characters (IAST or ISO 15919 spellings) are merged into the “current word”; every key press recomputes the Devanagari spelling of the whole word and replaces only the tail that differs from the previous version (minimal delete-and-replace), so dependent vowel signs, conjuncts and half letters take shape in real time; a word is “finalised” (word-final virama added) at a space, punctuation mark or digit.</li>
 <li><strong>Injection</strong>: <code>SendInput</code> is used to emit “backspaces + Unicode characters” in one batch. Those echoes come back through the program's own keyboard hook, so they are swallowed by <strong>key name within a 1.5-second window</strong> (only keys the program itself injected, such as <code>backspace</code>) — this prevents a conversion loop without ever eating a real keystroke. When the target is one of the program's own windows, the text is written straight into the widget instead.</li>
 </ul>
 </article>
@@ -643,7 +646,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 <p><strong>Q16: How do I switch the interface to English?</strong> Right-click the tray icon → <strong>Language</strong> → <code>English</code>, or pick <code>English</code> in the “Language” drop-down in the settings panel. The switch takes effect immediately and is written to <code>config.json</code>; with <code>Auto (system)</code> the choice follows the Windows display language.</p>
 <p><strong>Q17: When I type very fast, a sequence sometimes is not converted, or characters end up out of order?</strong> Two things were at play:</p>
 <p>① <strong>A fixed defect</strong>: the echoes of the injected backspaces used to be swallowed purely by count, ignoring the key name. When you type fast, your next real keystroke can arrive before those echoes, consume the allowance — that keystroke is dropped (so its sequence never converts) while the injected backspace is treated as a real key. The old log contained exactly that evidence (<code>吞回波: 1</code>, <code>吞回波: left ctrl</code>). Echoes are now accounted <strong>by key name within a 1.5-second window</strong> (only keys the program injected, such as <code>backspace</code>), the allowance expires on its own, and modifier aliases such as <code>left ctrl</code> are recognised.</p>
-<p>② <strong>An inherent ordering limit</strong>: injected keys can only join the end of the system input queue. If you press the next key during the few milliseconds of the callback, the system processes your key first and the injected delete-and-type afterwards, so at extreme speed the order can invert. The most expensive work (log writing) has been moved after the injection and made 41× cheaper (≈427µs → ≈10µs per line), which shrinks the window a lot, but a physical key already queued cannot be reordered from user mode. In practice normal typing (median gap measured at 166 ms; about 17% of keys faster than 50 ms) never hits this; only sustained very fast input occasionally does. For maximum stability set <code>debug</code> to <code>false</code> in <code>config.json</code>. The full story of this item — symptom, cause, what we did, what is still open — is in <strong>chapter 16, item 1</strong>.</p>
+<p>② <strong>An inherent ordering limit</strong>: injected keys can only join the end of the system input queue. If you press the next key during the few milliseconds of the callback, the system processes your key first and the injected delete-and-type afterwards, so at extreme speed the order can invert. The most expensive work (log writing) has been moved after the injection and made 41× cheaper (≈427µs → ≈10µs per line), which shrinks the window a lot, but a physical key already queued cannot be reordered from user mode. In practice normal typing (median gap measured at 166 ms; about 17% of keys faster than 50 ms) never hits this; only sustained very fast input occasionally does. For maximum stability set <code>debug</code> to <code>false</code> in <code>config.json</code>. The full story of this item — symptom, cause, what we did, what is still open — is in <strong>chapter 16, item 2</strong>.</p>
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="14-file-list">14. File list</h3>
@@ -661,12 +664,12 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 <li>By default the hotkeys intercept only the key that fires them; if some software claims the same combination with a driver-level hotkey, pick another one. When AltGr (right Alt) is used for European characters, combinations containing <code>Ctrl+Alt</code> may be mistaken for hotkeys.</li>
 <li>Auto-transcription reads the selection through the clipboard: non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.</li>
 <li>The interface offers Chinese and English only; <code>auto</code> looks at the Windows display language, not at the IME or the regional settings.</li>
-<li>During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q16).</li>
+<li>During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q17).</li>
 </ul>
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="16-real-user-feedback-and-what-we-changed">16. Real user feedback and what we changed</h3>
-<p>These three come up most often. Each is written as symptom → cause we found → what we did → what is still left, so you can match it against your own case; technical details are in chapters 11 and 15 and FAQ Q17.</p>
+<p>Each is written as symptom → cause we found → what we did → what is still left, so you can match it against your own case; technical details are in chapters 11 and 15 and FAQ Q17.</p>
 <h4 id="1-hotkey-combinations-colliding-with-other-software">1. Hotkey combinations colliding with other software</h4>
 <p><strong>Symptom</strong>: something else already owns <code>Ctrl+Alt+I</code>, so both react at once; or the other way round — this program takes a shortcut another tool wanted.</p>
 <p><strong>Cause</strong>: registering hotkeys with <code>keyboard.add_hotkey(suppress=True)</code> suppresses a combination as a whole — too coarse: it interferes with other software owning the same combination, and the letter inside the hotkey leaks into the foreground program.</p>
