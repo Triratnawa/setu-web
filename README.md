@@ -19,7 +19,7 @@ the **`setu`** repository.
 
 ## 页面 / Pages
 
-`index.html`、`styles.css`、`js/`、`ai-log.html` — 直接静态托管即可（本仓库用 GitHub Pages，根目录发布）。
+`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/` — 直接静态托管即可（本仓库用 GitHub Pages，根目录发布）。
 
 ## 与桌面版保持一致 / Staying in sync
 

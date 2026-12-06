@@ -175,8 +175,8 @@
       'log.r3.check': '<code>python -m iast.transcribe_check</code> 67 项：方向判定、IAST / ISO 两种风格、非文本剪贴板跳过、写回路径。',
 
       'log.r4.title': '规则文件与图形化编辑器',
-      'log.r4.problem': '<ul><li>目标：键位不能写死，用户要能自己改，改坏了还要能退回去。</li><li>原来的规则是一张 txt 表格，只有程序看得懂；用户改一次得先弄明白格式，改错后也看不出哪条真正生效。</li><li>规则语义是“同一序列首次出现生效”，多条重名时更需要一眼看清谁在起作用。</li></ul>',
-      'log.r4.change': '<ul><li>规则改为 <code>rules.json</code>（序列 + 结果 + 顺序），数组顺序即语义；旧 <code>rules.txt</code> 首次启动自动导入并改名留档。</li><li>图形化编辑器提供新增 / 修改 / 删除、天城文预览、即时校验（非法序列、空格、重复、前缀等待）与状态列（生效 / 被覆盖 / 待定 / 未保存）。</li><li>保存走“备份 → 临时文件 → 原子替换”，中途失败原文件不动；文件被外部改过会提示先重载。</li><li>「恢复默认」使用随程序附带的基线文件。</li></ul>',
+      'log.r4.problem': '<ul><li>目标：键位不能写死，用户要能自己改，改坏了还要能退回去。</li><li>原来的规则文件只有程序看得懂；用户改一次得先弄明白格式，改错后也看不出哪条真正生效。</li><li>规则语义是“同一序列首次出现生效”，多条重名时更需要一眼看清谁在起作用。</li></ul>',
+      'log.r4.change': '<ul><li>规则改为 <code>rules.json</code>（序列 + 结果 + 顺序），数组顺序即语义。</li><li>图形化编辑器提供新增 / 修改 / 删除、天城文预览、即时校验（非法序列、空格、重复、前缀等待）与状态列（生效 / 被覆盖 / 待定 / 未保存）。</li><li>保存走“备份 → 临时文件 → 原子替换”，中途失败原文件不动；文件被外部改过会提示先重载。</li><li>「恢复默认」使用随程序附带的基线文件。</li></ul>',
       'log.r4.judgement': '规则只由图形界面维护，不鼓励手改 json：让无法验证的输入不进入引擎。备份另外收进独立目录、滚动保留 5 份，不往项目根目录堆文件。',
       'log.r4.check': '<code>python -m iast.rule_store</code> 28 项：载入、序列化幂等、增删改、重复标记、备份与迁移；另有一组界面回归脚本覆盖编辑器的四条主路径。',
 
@@ -362,8 +362,8 @@
       'log.r3.check': '<code>python -m iast.transcribe_check</code> runs 67 cases: direction detection, both IAST and ISO styles, non-text clipboards being skipped, and the write-back paths.',
 
       'log.r4.title': 'The rule file and its editor',
-      'log.r4.problem': '<ul><li>Goal: keys must not be hard-coded — users change them, and a bad change must be reversible.</li><li>The rules used to be a txt table only the program could read; to change one you had to understand the format, and after a bad edit nothing showed which rule really took effect.</li><li>The semantics are “first occurrence of a sequence wins”, so duplicates need to be visible at a glance.</li></ul>',
-      'log.r4.change': '<ul><li>Rules moved to <code>rules.json</code> (sequence + result + order); the array order is the semantics, and an old <code>rules.txt</code> is imported once and renamed for the record.</li><li>The editor offers add / edit / delete, a Devanagari preview, live validation (illegal sequences, spaces, duplicates, prefix waiting) and a status column (effective / overridden / pending / unsaved).</li><li>Saving is “backup → temp file → atomic replace”, so a failed write leaves the old file intact; an external change is detected first.</li><li>“Restore defaults” uses the baseline file shipped with the program.</li></ul>',
+      'log.r4.problem': '<ul><li>Goal: keys must not be hard-coded — users change them, and a bad change must be reversible.</li><li>The rules used to be a plain table only the program could read; to change one you had to understand the format, and after a bad edit nothing showed which rule really took effect.</li><li>The semantics are “first occurrence of a sequence wins”, so duplicates need to be visible at a glance.</li></ul>',
+      'log.r4.change': '<ul><li>Rules moved to <code>rules.json</code> (sequence + result + order); the array order is the semantics.</li><li>The editor offers add / edit / delete, a Devanagari preview, live validation (illegal sequences, spaces, duplicates, prefix waiting) and a status column (effective / overridden / pending / unsaved).</li><li>Saving is “backup → temp file → atomic replace”, so a failed write leaves the old file intact; an external change is detected first.</li><li>“Restore defaults” uses the baseline file shipped with the program.</li></ul>',
       'log.r4.judgement': 'Rules are maintained through the window only — hand-editing the JSON is discouraged, so input that cannot be validated never reaches the engine. Backups live in their own folder with five rolling copies instead of piling up in the project root.',
       'log.r4.check': '<code>python -m iast.rule_store</code> runs 28 checks: loading, idempotent serialisation, add/change/delete, duplicate marking, backup and migration; a window-level regression script covers the editor’s four main paths.',
 
