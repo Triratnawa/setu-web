@@ -92,7 +92,7 @@
 <article class="panel readme-doc readme-chapter">
 <h3 id="二主要特性">二、主要特性</h3>
 <ul>
-<li><strong>零干扰</strong>：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换（例如 <code>hello</code> 这样没有命中规则的拼写不会被改动）。</li>
+<li><strong>零干扰</strong>：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换。</li>
 <li><strong>在任何程序里都能打</strong>：不装键盘、不改输入法，Word、浏览器、VS Code、终端里都能直接把梵语打出来。</li>
 <li><strong>双输出、双规范</strong>：同一套键位既能写罗马字，也能写天城文；罗马字既支持 IAST，也支持 ISO 15919（含 <code>r̥</code> <code>l̥</code> <code>r̥̄</code> <code>l̥̄</code> 这类组合符号写法）。</li>
 <li><strong>连声细节可见</strong>：能如实写出 upadhmanīya（<code>ḫ</code> / 天城文 <code>ᳶ</code>）与 jihvāmūlīya（<code>ẖ</code> / <code>ᳵ</code>）这类连声写法——它们分别是词末 visarga 出现在 p/ph 与 k/kh 之前的变体（键位 <code>,h</code> / <code>,hh</code>，见第七章第 6 节）；天城文模式还会逐键重排整词，让元音附标、隐式连字、半字母与词尾 virama 实时成形，ISO 的组合写法也与 IAST 各自区分。</li>
@@ -133,7 +133,6 @@
 <p><strong>启动</strong>：双击项目目录下的 <code>Start-Setu.bat</code>。启动后会出现一个控制台窗口、系统托盘（屏幕右下角）中的红色「梵」字图标，并<strong>自动弹出设置面板</strong>，可以直接配置或试打。</p>
 <ul>
 <li>关掉设置面板只是回到托盘运行状态；<strong>保持控制台窗口开启（可最小化）程序就持续运行，关闭该窗口即终止程序。</strong></li>
-<li>控制台每行都同时给出中文与英文：首行是双语定位语，其后的快捷键、输出模式、规则条数等也是中英各一行。</li>
 <li>不想每次启动都弹窗，把 <code>config.json</code> 的 <code>open_settings_on_start</code> 设为 <code>false</code>。</li>
 <li>程序有单实例保护：重复启动只提示“已在运行中”，不会叠加（互斥体名为 <code>Setu_SingleInstance</code>，同时占用旧名 <code>IAST_Assistant_SingleInstance</code>，因此升级期间新旧版本也不会双开）。</li>
 </ul>
@@ -226,7 +225,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="十选中文本自动转写">十、选中文本自动转写</h3>
-<p>用鼠标拖选一段文字，松手后本程序把选区<strong>原地换成另一种书写系统</strong>：天城文 → 罗马字，罗马字 → 天城文。功能默认关闭，按 <code>Ctrl+Alt+T</code> 开关。</p>
+<p>用鼠标拖选一段<strong>已经输入的文字</strong>（聊天窗口、浏览器、Word、编辑器等各类程序的输入框与文本区里的文字都算），松手后本程序把选区<strong>原地换成另一种书写系统</strong>：天城文 → 罗马字，罗马字 → 天城文。功能默认关闭，按 <code>Ctrl+Alt+T</code> 开关。</p>
 <h4 id="1-打开方式-2">1. 打开方式</h4>
 <p><code>Ctrl+Alt+T</code>、托盘勾选 <strong>选中文本自动转写</strong>、或设置面板里的同名勾选框（三处状态互通）。</p>
 <h4 id="2-触发条件防误触">2. 触发条件（防误触）</h4>
@@ -307,9 +306,9 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="十三常见问题faq">十三、常见问题（FAQ）</h3>
-<p><strong>Q1：输入 <code>aa</code> 没有转换？</strong> 依次检查：① 是否被停用了（按 <code>Ctrl+Alt+I</code>，或看托盘图标是否变灰）；② 打开 <code>iast_debug.log</code> 看有没有按键记录——完全没有说明全局钩子没生效（启动时控制台应有 <code>[严重]</code> 警告），可尝试以管理员身份运行；③ 日志里若出现“IME 中文模式，跳过转换”，说明输入法在中文模式，切到英文模式即可；④ 目标程序是否以管理员权限运行（管理员窗口收不到模拟按键）。</p>
+<p><strong>Q1：输入后没有转换？</strong> 依次检查：① 是否被停用了（按 <code>Ctrl+Alt+I</code>，或看托盘图标是否变灰）；② 打开 <code>iast_debug.log</code> 看有没有按键记录——完全没有说明全局钩子没生效（启动时控制台应有 <code>[严重]</code> 警告），可尝试以管理员身份运行；③ 日志里若出现“IME 中文模式，跳过转换”，说明输入法在中文模式，切到英文模式即可；④ 目标程序是否以管理员权限运行（管理员窗口收不到模拟按键）。</p>
 <p><strong>Q2：在 Word / 浏览器里替换时位置错乱？</strong> Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，形成竞争。建议在被影响的软件里关掉自动更正，或先在记事本里验证。天城文模式对 Word 的“字形簇整体回删”尤其敏感（见第十五章）。</p>
-<p><strong>Q3：终端里 <code>r̥</code> 显示成两个符号？</strong> 这是终端对组合字符（U+0325 下加圈、U+0304 上加横线）的渲染差异，字符本身是正确的，粘到 Word / 浏览器里就正常。</p>
+<p><strong>Q3：终端里 <code>r̥</code>（或者其他组合字符）显示成两个符号？</strong> 这是终端对组合字符（U+0325 下加圈、U+0304 上加横线）的渲染差异，字符本身是正确的，粘到 Word / 浏览器里就正常。</p>
 <p><strong>Q4：<code>Ctrl+Alt+I</code> / <code>Ctrl+Alt+D</code> 与别的软件冲突？</strong> 在设置面板点对应的 <code>录制…</code> 换一个组合键。</p>
 <p><strong>Q5：想修改或扩充规则？</strong> 托盘 → <strong>打开设置面板</strong> → <strong>编辑规则…</strong>：<code>新增规则…</code> 填序列与结果（右侧字母按钮可插入特殊字符），双击某条即可修改，<code>删除</code> 移除条目，最后点 <strong>保存并应用</strong> 立刻生效（自动备份）。规则全部通过界面维护，不需要、也不建议手工编辑 <code>rules.json</code>。</p>
 <p><strong>Q6：配置文件和规则文件丢了怎么办？</strong> <code>config.json</code> 删除后会自动按默认值重建（默认加载项目目录的 <code>rules.json</code>、三个热键、罗马字输出）。<code>rules.json</code> 丢失时，启动会用随程序附带的 <code>rules.default.json</code> 重新建立一份；若连基线也不存在，则生成一个空规则文件并在编辑器里继续添加。</p>
@@ -341,9 +340,9 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <li>天城文模式依赖编辑器“逐字回删”的行为：若目标程序把字形簇整体回删（Word 等富文本编辑器常见），替换位置可能偏移；出现错位时按一次 <code>Ctrl+Z</code> 撤销后重新输入即可。</li>
 <li>吠陀符号 <code>ᳵ</code> / <code>ᳶ</code> 需要支持 Vedic Extensions 的字体才能显示。</li>
 <li>热键默认只拦截命中的那个按键；若某个软件用驱动级热键抢占同一组合，仍需换组合键。用 AltGr（右 Alt）输入欧洲字符时，含 <code>Ctrl+Alt</code> 的组合可能被判为热键。</li>
-<li>自动转写依赖剪贴板读取选区：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。</li>
+<li>自动转写只处理可复制的文本（各类输入框与文本区里的文字）：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。</li>
 <li>界面语言只有中文 / English；<code>auto</code> 只看 Windows 显示语言，不看输入法或区域格式。</li>
-<li>连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q17）。</li>
+<li>连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 FAQ 的 Q17）。</li>
 </ul>
 </article>
 <article class="panel readme-doc readme-chapter">
@@ -411,7 +410,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <article class="panel readme-doc readme-chapter">
 <h3 id="2-highlights">2. Highlights</h3>
 <ul>
-<li><strong>Zero interference</strong>: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place (a spelling such as <code>hello</code>, which matches no rule, is left alone).</li>
+<li><strong>Zero interference</strong>: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place.</li>
 <li><strong>Sanskrit in any program</strong>: no keyboard to install and no input method to change — type Sanskrit straight into Word, a browser, VS Code or a terminal.</li>
 <li><strong>Two outputs, two conventions</strong>: the same key layout writes Roman transliteration or Devanagari, and Roman output comes in both IAST and ISO 15919 (including the combining forms <code>r̥</code> <code>l̥</code> <code>r̥̄</code> <code>l̥̄</code>).</li>
 <li><strong>Sandhi detail visible</strong>: fine sandhi spellings such as upadhmanīya (<code>ḫ</code> / Devanagari <code>ᳶ</code>) and jihvāmūlīya (<code>ẖ</code> / <code>ᳵ</code>) — the word-final visarga variants before p/ph and k/kh, on the keys <code>,h</code> / <code>,hh</code> (chapter 7, section 6) — are written exactly as they are; Devanagari mode also re-lays out the whole word on every key press, so dependent vowel signs, conjuncts, half letters and the word-final virama take shape live, and the ISO combining forms stay distinct from the IAST spellings.</li>
@@ -452,7 +451,6 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 <p><strong>Starting</strong>: double-click <code>Start-Setu.bat</code>. A console window appears, a red 梵 icon appears in the system tray, and the <strong>settings panel opens automatically</strong> so you can configure the program or try it out right away.</p>
 <ul>
 <li>Closing the settings panel only returns the program to the tray; <strong>the console window must stay open (it may be minimised) for the program to keep running, and closing it quits the program.</strong></li>
-<li>Every console line is bilingual: the first line is the bilingual tagline, and the hotkeys, output mode and rule count that follow each appear once in Chinese and once in English.</li>
 <li>To suppress the popup, set <code>open_settings_on_start</code> to <code>false</code> in <code>config.json</code>.</li>
 <li>The program is single-instance protected: a second start only reports “already running”. The mutex is <code>Setu_SingleInstance</code>, and the legacy name <code>IAST_Assistant_SingleInstance</code> is held as well, so an old and a new version cannot run side by side during an upgrade.</li>
 </ul>
@@ -545,7 +543,7 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="10-auto-transcribe-the-selection">10. Auto-transcribe the selection</h3>
-<p>Drag-select a piece of text, and on release the program <strong>rewrites the selection in the other writing system</strong>: Devanagari → Roman, or Roman → Devanagari. The feature is off by default; toggle it with <code>Ctrl+Alt+T</code>.</p>
+<p>Drag-select text that is <strong>already typed into an input box or text area</strong> (chat windows, browsers, Word, editors — any program), and on release the program <strong>rewrites the selection in the other writing system</strong>: Devanagari → Roman, or Roman → Devanagari. The feature is off by default; toggle it with <code>Ctrl+Alt+T</code>.</p>
 <h4 id="1-turning-it-on">1. Turning it on</h4>
 <p><code>Ctrl+Alt+T</code>, the tray item <strong>Auto-transcribe selection</strong>, or the checkbox of the same name in the settings panel (the three stay in sync).</p>
 <h4 id="2-when-it-triggers-mis-fire-protection">2. When it triggers (mis-fire protection)</h4>
@@ -626,9 +624,9 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 </article>
 <article class="panel readme-doc readme-chapter">
 <h3 id="13-faq">13. FAQ</h3>
-<p><strong>Q1: Typing <code>aa</code> does not convert?</strong> Check in order: (1) is conversion paused (press <code>Ctrl+Alt+I</code>, or see whether the tray icon is grey); (2) open <code>iast_debug.log</code> — if there are no key records at all, the global hook is not working (the console should have printed a <code>[FATAL]</code> warning at startup), so try running the program as administrator; (3) if the log shows “IME 中文模式，跳过转换”, the IME is in Chinese mode — switch it to English; (4) is the target program running as administrator? Administrator windows cannot receive simulated keystrokes.</p>
+<p><strong>Q1: Typing a sequence does not convert?</strong> Check in order: (1) is conversion paused (press <code>Ctrl+Alt+I</code>, or see whether the tray icon is grey); (2) open <code>iast_debug.log</code> — if there are no key records at all, the global hook is not working (the console should have printed a <code>[FATAL]</code> warning at startup), so try running the program as administrator; (3) if the log shows “IME 中文模式，跳过转换”, the IME is in Chinese mode — switch it to English; (4) is the target program running as administrator? Administrator windows cannot receive simulated keystrokes.</p>
 <p><strong>Q2: Replacement behaves strangely in Word or a browser?</strong> Word's AutoCorrect and grammar-style browser extensions may rewrite the text at the very moment of replacement, creating a race. Turn AutoCorrect off in the affected software, or verify in Notepad first. Devanagari mode is especially sensitive to Word's whole-glyph-cluster deletion (chapter 15).</p>
-<p><strong>Q3: In a terminal, <code>r̥</code> shows as two separate symbols?</strong> That is a difference in how the terminal renders combining characters (U+0325 ring below, U+0304 macron). The characters themselves are correct and display properly when pasted into Word or a browser.</p>
+<p><strong>Q3: In a terminal, <code>r̥</code> (or another combining character) shows as two separate symbols?</strong> That is a difference in how the terminal renders combining characters (U+0325 ring below, U+0304 macron). The characters themselves are correct and display properly when pasted into Word or a browser.</p>
 <p><strong>Q4: <code>Ctrl+Alt+I</code> / <code>Ctrl+Alt+D</code> clash with other software?</strong> Click the corresponding <code>Record…</code> in the settings panel and use a different combination.</p>
 <p><strong>Q5: How do I change or extend the rules?</strong> Tray → <strong>Open settings panel</strong> → <strong>Edit rules…</strong>: <code>New rule…</code> takes a sequence and a result (the letter buttons insert special characters), double-clicking an entry edits it, <code>Delete</code> removes it, and <strong>Save &amp; apply</strong> takes effect at once (with automatic backups). Rules are maintained only through the GUI; hand-editing <code>rules.json</code> is neither needed nor recommended.</p>
 <p><strong>Q6: What if the config file or the rules file is lost?</strong> Deleting <code>config.json</code> rebuilds it with the defaults (loading <code>rules.json</code> from the project directory, the three hotkeys, Roman output). If <code>rules.json</code> is missing, the program rebuilds it from the shipped <code>rules.default.json</code>; if even that baseline is gone, it starts with an empty rule file and you can add rules in the editor.</p>
@@ -660,9 +658,9 @@ pythonw main.py    # silent background, no console window (quit via the tray men
 <li>Devanagari mode relies on the editor's “delete one character at a time” behaviour: if the target program deletes a glyph cluster as a whole (common in rich-text editors such as Word), the replacement position may shift — press <code>Ctrl+Z</code> once and retype.</li>
 <li>The Vedic signs <code>ᳵ</code> / <code>ᳶ</code> need a font that covers Vedic Extensions to be visible.</li>
 <li>By default the hotkeys intercept only the key that fires them; if some software claims the same combination with a driver-level hotkey, pick another one. When AltGr (right Alt) is used for European characters, combinations containing <code>Ctrl+Alt</code> may be mistaken for hotkeys.</li>
-<li>Auto-transcription reads the selection through the clipboard: non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.</li>
+<li>Auto-transcription only handles copyable text (text typed into input boxes and text areas): non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.</li>
 <li>The interface offers Chinese and English only; <code>auto</code> looks at the Windows display language, not at the IME or the regional settings.</li>
-<li>During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q17).</li>
+<li>During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see FAQ Q17).</li>
 </ul>
 </article>
 <article class="panel readme-doc readme-chapter">

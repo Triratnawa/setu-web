@@ -235,8 +235,8 @@ a:hover { color: var(--saffron); }
 }
 .name-origin h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 17px; color: var(--indigo); }
 .name-origin p { margin: 0; font-size: 14.5px; color: #4a3626; }
-.name-origin p.name-credit {
-  margin-top: 8px;
+.name-credit {
+  margin: 12px 0 0;
   font-size: 12.5px;
   color: var(--muted);
   letter-spacing: 0.02em;
