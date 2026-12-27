@@ -1,0 +1,7 @@
+# 系统杂项
+.DS_Store
+Thumbs.db
+node_modules/
+
+# 已退役的旧键位留档（不应出现在发布仓库）
+legacy-keymap.json
